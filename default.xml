@@ -20,6 +20,9 @@
   <project name="xlogin"         path="core/xlogin"         />
   <project name="lockscreen"     path="core/lockscreen"     />
 
+  <!-- ── Kernel ───────────────────────────────────────────────────────── -->
+  <project name="xdrm"           path="kernel/xdrm"         />
+
   <!-- ── Services ─────────────────────────────────────────────────────── -->
 
   <!-- ── Apps ──────────────────────────────────────────────────────────── -->
