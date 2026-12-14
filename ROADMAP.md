@@ -155,7 +155,7 @@
 ### Build System & CI
 - [ ] **Meson subproject cleanup** — convert each `path=` repo into a proper `meson.build`-declared subproject with `dependency()` wrappers; eliminate duplicate include paths; add `meson test` target stubs for each subproject
 - [ ] **CI pipeline** — GitHub Actions workflow: FreeBSD 15 runner via cross-compile or `vmactions/freebsd-vm`; build matrix (debug/release); `meson compile` + `meson test`; artifact upload of `.xpkg` bundles per app
-- [ ] **Release packaging** — `scripts/release.sh` that runs `xpkg pack` for every app, signs bundles, generates `catalog.json` for the package repository, and tags the manifest repo
+- [ ] **Release packaging** — `packaging/release.sh` that runs `xpkg pack` for every app, signs bundles, generates `catalog.json` for the package repository, and tags the manifest repo
 
 ### Performance
 - [ ] **Compositor profiling** — integrate `VK_EXT_debug_utils` timestamps around each render pass; log per-frame GPU time to `~/.freebsdx-perf.log`; expose rolling average in a compositor debug overlay (toggle via Super+F3)

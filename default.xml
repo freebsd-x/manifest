@@ -56,6 +56,7 @@
   <!-- ── Tooling + build root ─────────────────────────────────────────── -->
   <project name="tools"   path="tools"   />
   <project name="scripts" path="scripts" />
+  <project name="packaging" path="packaging" />
   <project name="build"   path="build">
     <linkfile src="meson.build"   dest="meson.build"   />
     <linkfile src="meson.options" dest="meson.options" />
