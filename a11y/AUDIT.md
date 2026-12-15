@@ -108,7 +108,8 @@ checklist).
 
 ## Input methods
 
-Korean works (Hangul, switched with the Hangul key or Shift+Space). Japanese
+Korean works (Hangul, switched with the Hangul key or Shift+Space; Hanja with
+the Hanja key or F9). Japanese
 gets as far as hiragana: no katakana and no kanji. There is nothing for
 Chinese. [INPUT-METHODS.md](INPUT-METHODS.md) has what's missing and the plan.
 Keyboard layouts for other languages come from xkb and work.

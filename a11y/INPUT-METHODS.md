@@ -7,14 +7,16 @@ fields). Not tried with someone who types Japanese or Chinese.
 
 | Language | State |
 | --- | --- |
-| Korean | Works: 2-beolsik. Hanja conversion: none |
+| Korean | Works: 2-beolsik. Hanja for a syllable or a word: the Hanja key or F9 (2026-12-16) |
 | Japanese | Romaji to hiragana only. No katakana, no kanji, so no ordinary text |
 | Chinese | Nothing |
+
+Steps 1 and 2 below are done (2026-12-16); 3 to 5 wait for someone who needs them.
 
 The Hangul key or Shift+Space switches a field between Latin and the default
 method, which Quick Settings picks.
 
-## What's missing for Japanese and Chinese
+## What was missing for Japanese and Chinese
 
 Both turn a whole phrase into one of many readings, and the user picks one. The
 input path was made for one Hangul syllable at a time:
@@ -53,4 +55,4 @@ socket, with protobuf messages.
 5. Japanese with Mozc. Until then, take "romaji-kana" off the list, or call it
    what it is.
 
-Steps 1 and 2 also give Korean its Hanja conversion.
+Steps 1 and 2 also gave Korean its Hanja conversion.

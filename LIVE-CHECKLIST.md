@@ -58,6 +58,8 @@ Intel UHD 620, FreeBSD 15.1, unless a row says otherwise.
 | Keyboard, touchpad, clicks | Confirmed | Daily use |
 | Key repeat (held key repeats) | Not checked (db8c2eb) | Hold a letter in Text Editor |
 | Korean input (한/영, Shift+Space) | Not checked | Toggle, type 한글 in Text Editor |
+| Hanja conversion (Hanja key or F9) | Not checked | Type 한 in Text Editor, press F9: a list by the cursor; a number, the arrows or a click picks one. Then in Terminal and the browser |
+| Touchpad swipe and pinch settings | Not checked | Quick Settings > Gestures: off stops three-finger swipes; a higher Swipe needs a shorter one |
 | Natural scrolling and touchpad on/off in Settings | Headless only | Toggle each: scrolling reverses; the touchpad stops |
 | Quick Settings scrolls to its last row | Headless only (2026-12-15) | Open it and scroll: Lock, Sleep, Restart and Shut Down are at the end, and nothing spills over the taskbar |
 | Super+Q closes the focused window | Not recorded | Super+Q in any app |
@@ -89,6 +91,9 @@ Accessibility.
 | A frozen app still closes (second close after 3 s) | Headless only (2026-12-15) | `kill -STOP` an edited Text Editor, close it twice 3 s apart |
 | Settings: Expander, Stepper, DatePicker widgets | Headless only | Settings pages using them look and work right |
 | fbx-screenshot (Settings > Developer access) | Confirmed 2026-12-15 | Turn the switch on, run `fbx-screenshot`: a PNG and a notification |
+| Package Updates: looking for and installing a new FreeBSD-X | Not checked | Needs a package repository, which there isn't yet |
+| Network permission for an outside app | Headless only | An app from outside that lists hosts asks on its first connection; Don't Allow keeps it offline |
+| Clipboard History: Copy | Headless only | Copy two texts, press Copy on the older: it pastes whole, and the list stays |
 | Browser (xweb): pages, video with sound | Not recorded | Open a news site and a video |
 
 ## Hardware services
@@ -98,4 +103,7 @@ Accessibility.
 | Sound out, volume keys | Not recorded | Play a video; volume keys change the level |
 | Wi-Fi from Settings | Not recorded | Join a network |
 | Wi-Fi strength in the taskbar | Headless only (2026-12-15) | The bars drop as you walk away from the router |
+| USB: Eject | Not checked | Plug in a stick, press Eject: "You can pull the drive out", and its light goes off. With a file on it open, it says why not |
+| Saved Wi-Fi: Forget and Auto-connect | Not checked | Forget a network you can join again: it's gone from the list, and after a restart of the computer too |
+| Keyboard light in Quick Settings | Not checked | Shows only if FreeBSD has a light for the keyboard (here: `acpi_asus_wmi` loaded) |
 | Bluetooth (xblued) | Not checked | Needs `iwmbt-firmware` installed (root); then pair a device |
