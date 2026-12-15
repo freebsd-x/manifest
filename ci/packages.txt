@@ -1,0 +1,5 @@
+meson ninja pkgconf python3 shaderc
+vulkan-headers vulkan-loader mesa-libs libglvnd libdrm
+wayland wayland-protocols libinput libudev-devd libxkbcommon
+freetype2 harfbuzz fontconfig png poppler ffmpeg cups curl
+googletest

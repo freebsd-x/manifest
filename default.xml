@@ -61,8 +61,6 @@
     <linkfile src="meson.build"   dest="meson.build"   />
     <linkfile src="meson.options" dest="meson.options" />
   </project>
-  <project name="manifest" path="manifest">
-    <linkfile src=".github/workflows/ci.yml"      dest=".github/workflows/ci.yml" />
-    <linkfile src=".github/workflows/release.yml" dest=".github/workflows/release.yml" />
-  </project>
+  <!-- CI lives in manifest/.github and manifest/ci (see ci/README.md). -->
+  <project name="manifest" path="manifest" />
 </manifest>

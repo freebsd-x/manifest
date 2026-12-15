@@ -1,0 +1,90 @@
+# FreeBSD-X CI: lay out every repo as the manifest does, build on a FreeBSD
+# 15.1 VM and run the tests (all suites but `runtime`, which needs a GPU).
+#
+# Runs here on a manifest push, nightly over every repo's main, and by hand.
+# The other repos call it (workflow_call) with their name and the commit to
+# test, which is checked out in place of that repo's main.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '17 18 * * *'          # 03:17 in Korea
+  workflow_dispatch:
+    inputs:
+      sanitize:
+        description: Also build and test with ASan + UBSan
+        type: boolean
+        default: false
+  workflow_call:
+    inputs:
+      repo:
+        description: The calling repo's name in the manifest
+        type: string
+        required: true
+      sha:
+        description: The commit of that repo to test
+        type: string
+        required: true
+
+concurrency:
+  group: ci-${{ github.repository }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-test:
+    name: Build and test (FreeBSD 15.1)
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - name: Check out the manifest
+        uses: actions/checkout@v4
+        with:
+          repository: freebsd-x/manifest
+          ref: ${{ github.repository == 'freebsd-x/manifest' && github.sha || 'main' }}
+          path: manifest
+
+      - name: Lay out the workspace
+        run: >
+          python3 manifest/ci/checkout.py ws
+          ${{ inputs.repo && format('--repo {0} --sha {1}', inputs.repo, inputs.sha) || '' }}
+
+      - name: Build and test on FreeBSD 15.1
+        uses: vmactions/freebsd-vm@v1
+        with:
+          release: '15.1'
+          cpu: 4
+          mem: 12288
+          usesh: true
+          copyback: false
+          run: |
+            set -e
+            pkg install -y $(cat manifest/ci/packages.txt)
+            sh manifest/ci/build-test.sh ws
+
+  sanitizers:
+    name: ASan + UBSan (FreeBSD 15.1)
+    # Nightly or on request: a debug sanitizer build takes much longer.
+    if: github.event_name == 'schedule' || inputs.sanitize
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: freebsd-x/manifest
+          path: manifest
+      - run: python3 manifest/ci/checkout.py ws
+      - uses: vmactions/freebsd-vm@v1
+        with:
+          release: '15.1'
+          cpu: 4
+          mem: 12288
+          usesh: true
+          copyback: false
+          run: |
+            set -e
+            pkg install -y $(cat manifest/ci/packages.txt)
+            sh manifest/ci/build-test.sh ws --sanitize
