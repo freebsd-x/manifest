@@ -89,6 +89,10 @@ size did anything. Since 2026-12-15 all of them are applied (xserver
 | Reduce motion | **Yes** (headless) | One setting for both switches; windows jump instead of sliding (fades stay), scrolling lands at once, xkit animations jump to the end |
 | Sticky, slow and bounce keys | **Unit-tested** | Filters in the compositor's input; headless key injection bypasses them, so they need checking on screen |
 
+They were hard to reach, though: Quick Settings ran off the bottom of the
+screen without scrolling, and slow and bounce keys had no switch. Now all of
+them are in Settings > Accessibility, and Quick Settings scrolls.
+
 None of these have been checked on the real screen yet (see the live
 checklist).
 
@@ -104,10 +108,10 @@ checklist).
 
 ## Input methods
 
-Only Korean (Hangul, switched with the Hangul key or Shift+Space). The
-input-method service has a constant for Japanese but no Japanese engine, and
-there is nothing for Chinese. Keyboard layouts for other languages come from
-xkb and work.
+Korean works (Hangul, switched with the Hangul key or Shift+Space). Japanese
+gets as far as hiragana: no katakana and no kanji. There is nothing for
+Chinese. [INPUT-METHODS.md](INPUT-METHODS.md) has what's missing and the plan.
+Keyboard layouts for other languages come from xkb and work.
 
 ## What to do next, in order
 
@@ -123,6 +127,7 @@ xkb and work.
    stops that say their whole row.
 5. **Run `audit.sh` in CI** and fail when a control is named after another,
    or has no name: the first pass showed how easily that slips in.
-6. **Input methods**: Japanese and Chinese engines, if those users matter.
+6. **Input methods**: Japanese and Chinese, if those users matter
+   ([INPUT-METHODS.md](INPUT-METHODS.md)).
 7. **Live check** with espeak-ng on the real desktop: the audit heard the
    words, not how they sound.

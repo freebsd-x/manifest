@@ -45,9 +45,9 @@ Intel UHD 620, FreeBSD 15.1, unless a row says otherwise.
 
 | Feature | Status | How to check |
 |---|---|---|
-| Display scale 100%, 150%, 200% (HiDPI) | Headless only; open question | Settings > Display: text stays sharp, windows stay on screen. Open: on 2026-12-15 the desktop came up at 200% unasked |
-| Wallpaper from Settings | Headless only | Pick another picture: it changes at once |
-| Wallpaper fit modes (fill, fit, center) | Not built | Fit modes aren't honored yet: it always stretches |
+| Display scale 100%, 150%, 200% (HiDPI) | Headless only | Settings > Display: text stays sharp, windows stay on screen; restart the desktop and it comes back at the same scale (it was never saved before 2026-12-15) |
+| Wallpaper from Settings, PNG or JPEG | Headless only | Pick a photo from a phone: it shows at once, the right way up |
+| Wallpaper fit modes | Headless only | Change the fit in Settings > Wallpaper: a square picture shows the difference |
 | Night light and colour profiles (CRTC colour matrix) | Headless only | Turn on Night Light: the screen turns warmer. The kernel accepts the matrix (TEST_ONLY commit); the change itself hasn't been seen |
 | External monitor hotplug | Not checked | Plug one in: the desktop extends to it |
 
@@ -59,12 +59,16 @@ Intel UHD 620, FreeBSD 15.1, unless a row says otherwise.
 | Key repeat (held key repeats) | Not checked (db8c2eb) | Hold a letter in Text Editor |
 | Korean input (한/영, Shift+Space) | Not checked | Toggle, type 한글 in Text Editor |
 | Natural scrolling and touchpad on/off in Settings | Headless only | Toggle each: scrolling reverses; the touchpad stops |
+| Quick Settings scrolls to its last row | Headless only (2026-12-15) | Open it and scroll: Lock, Sleep, Restart and Shut Down are at the end, and nothing spills over the taskbar |
 | Super+Q closes the focused window | Not recorded | Super+Q in any app |
 | Sticky keys | Not checked (xserver 1e52235) | Turn on; tap Ctrl, then C in Text Editor copies; tap Ctrl twice locks it, a third tap unlocks |
 | Slow keys | Not checked (1e52235) | Turn on; a quick tap types nothing, a key held past the delay types once |
 | Bounce keys | Not checked (1e52235) | Turn on; a key pressed twice quickly types once |
 
 ## Accessibility
+
+All of these, and the sticky, slow and bounce keys above, are in Settings >
+Accessibility.
 
 | Feature | Status | How to check |
 |---|---|---|
@@ -84,7 +88,7 @@ Intel UHD 620, FreeBSD 15.1, unless a row says otherwise.
 | Text Editor: find, replace, go to line, zoom, save prompts | Headless only (2026-12-15) | Ctrl+F, Ctrl+H, Ctrl+G, Ctrl+=; edit, then close the window: "Save changes?" |
 | A frozen app still closes (second close after 3 s) | Headless only (2026-12-15) | `kill -STOP` an edited Text Editor, close it twice 3 s apart |
 | Settings: Expander, Stepper, DatePicker widgets | Headless only | Settings pages using them look and work right |
-| fbx-screenshot (Settings > Developer access) | Not checked | Turn the switch on, run `fbx-screenshot`: a PNG and a notification. On 2026-12-15 the switch didn't save |
+| fbx-screenshot (Settings > Developer access) | Confirmed 2026-12-15 | Turn the switch on, run `fbx-screenshot`: a PNG and a notification |
 | Browser (xweb): pages, video with sound | Not recorded | Open a news site and a video |
 
 ## Hardware services
@@ -93,4 +97,5 @@ Intel UHD 620, FreeBSD 15.1, unless a row says otherwise.
 |---|---|---|
 | Sound out, volume keys | Not recorded | Play a video; volume keys change the level |
 | Wi-Fi from Settings | Not recorded | Join a network |
+| Wi-Fi strength in the taskbar | Headless only (2026-12-15) | The bars drop as you walk away from the router |
 | Bluetooth (xblued) | Not checked | Needs `iwmbt-firmware` installed (root); then pair a device |
