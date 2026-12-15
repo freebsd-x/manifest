@@ -1,0 +1,82 @@
+# Live checklist
+
+What has been seen working on the real screen, and what has only passed
+headless or VM tests. Headless runs prove the drawing and the logic; they don't
+prove scanout, real input devices, the panel, sleep or the backlight.
+
+Statuses:
+
+- **Confirmed**: seen working on the real screen, on the date given.
+- **Headless only**: passes headless or VM tests; never checked on screen.
+- **Not checked**: never tried on screen.
+- **Not recorded**: probably used, but nobody wrote down that it works.
+- **Not built**: the feature itself is missing.
+
+When you confirm something, change its row (status, date, which build) in the
+same commit as anything else, or on its own. Machine: ASUS ZenBook UX331UAL,
+Intel UHD 620, FreeBSD 15.1, unless a row says otherwise.
+
+## Session and seat
+
+| Feature | Status | How to check |
+|---|---|---|
+| Login screen and password login (xsessiond, PAM) | Confirmed 2026-10 | `fbx-startx`, log in |
+| Desktop draws after login | Confirmed 2026-10-17 | The panel and wallpaper appear, not a black screen |
+| VT switch away and back (Ctrl+Alt+F1, then Ctrl+Alt+F9) | Confirmed 2026-12-13 | The desktop comes back by itself, without moving the mouse |
+| Compositor killed: console comes back | Confirmed 2026-12-08 | `kill -9` the compositor over ssh; the console is readable and takes keys |
+| Clean exit (Ctrl+Alt+Esc) restores the console in one press | Not checked (fix 3292ea9) | One press; the console is readable at once |
+| Typing in the desktop doesn't reach the console's shell | Headless only (VM) | Type in an app, then Ctrl+Alt+F1: nothing was typed there |
+| Long session: no "slow XBus handler", "completion not seen" or "Device busy" in the log | Not checked | After a few hours: `grep -E 'slow XBus\|completion not seen\|Device busy' ~/.local/state/freebsdx/freebsdx.log` |
+| Suspend and wake (`acpiconf -s 3`, lid) | Confirmed 2026-12-14 | The login screen or desktop comes back without moving the mouse |
+
+## Lock, idle and power
+
+| Feature | Status | How to check |
+|---|---|---|
+| Super+L locks; the lock screen covers the desktop | Confirmed 2026-10-22 | Super+L |
+| Unlocking with the password | Not checked | Lock, type the password: the desktop returns |
+| Idle dims the screen | Headless only | Leave it idle for the dim time in Settings: the screen darkens; a key brings it back |
+| Idle locks, then goes dark | Headless only | Leave it idle longer: lock screen, then black with no cursor |
+| The panel actually powers off when dark (DPMS) | Not checked | The backlight goes off, not just a black picture |
+| A key or the mouse wakes the dark screen | Not checked | Press a key: lock screen back |
+| Brightness keys and Settings brightness | Not checked | The backlight changes |
+
+## Display
+
+| Feature | Status | How to check |
+|---|---|---|
+| Display scale 100%, 150%, 200% (HiDPI) | Headless only; open question | Settings > Display: text stays sharp, windows stay on screen. Open: on 2026-12-15 the desktop came up at 200% unasked |
+| Wallpaper from Settings | Headless only | Pick another picture: it changes at once |
+| Wallpaper fit modes (fill, fit, center) | Not built | Fit modes aren't honored yet: it always stretches |
+| Night light and colour profiles (CRTC colour matrix) | Headless only | Turn on Night Light: the screen turns warmer. The kernel accepts the matrix (TEST_ONLY commit); the change itself hasn't been seen |
+| External monitor hotplug | Not checked | Plug one in: the desktop extends to it |
+
+## Input
+
+| Feature | Status | How to check |
+|---|---|---|
+| Keyboard, touchpad, clicks | Confirmed | Daily use |
+| Key repeat (held key repeats) | Not checked (db8c2eb) | Hold a letter in Text Editor |
+| Korean input (한/영, Shift+Space) | Not checked | Toggle, type 한글 in Text Editor |
+| Natural scrolling and touchpad on/off in Settings | Headless only | Toggle each: scrolling reverses; the touchpad stops |
+| Super+Q closes the focused window | Not recorded | Super+Q in any app |
+
+## Apps
+
+| Feature | Status | How to check |
+|---|---|---|
+| Launcher opens apps; their windows stay | Confirmed 2026-10-18 | Click an app in the launcher |
+| Terminal | Confirmed | Daily use (Claude runs in it) |
+| Text Editor: find, replace, go to line, zoom, save prompts | Headless only (2026-12-15) | Ctrl+F, Ctrl+H, Ctrl+G, Ctrl+=; edit, then close the window: "Save changes?" |
+| A frozen app still closes (second close after 3 s) | Headless only (2026-12-15) | `kill -STOP` an edited Text Editor, close it twice 3 s apart |
+| Settings: Expander, Stepper, DatePicker widgets | Headless only | Settings pages using them look and work right |
+| fbx-screenshot (Settings > Developer access) | Not checked | Turn the switch on, run `fbx-screenshot`: a PNG and a notification. On 2026-12-15 the switch didn't save |
+| Browser (xweb): pages, video with sound | Not recorded | Open a news site and a video |
+
+## Hardware services
+
+| Feature | Status | How to check |
+|---|---|---|
+| Sound out, volume keys | Not recorded | Play a video; volume keys change the level |
+| Wi-Fi from Settings | Not recorded | Join a network |
+| Bluetooth (xblued) | Not checked | Needs `iwmbt-firmware` installed (root); then pair a device |
