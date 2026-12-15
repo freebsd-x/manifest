@@ -105,5 +105,7 @@ Accessibility.
 | Wi-Fi strength in the taskbar | Headless only (2026-12-15) | The bars drop as you walk away from the router |
 | USB: Eject | Not checked | Plug in a stick, press Eject: "You can pull the drive out", and its light goes off. With a file on it open, it says why not |
 | Saved Wi-Fi: Forget and Auto-connect | Not checked | Forget a network you can join again: it's gone from the list, and after a restart of the computer too |
+| Restart and Shut Down (2026-12-16) | Asking, headless only | Save your work first. Quick Settings > Restart > Yes restarts the computer; Settings > Power > Shut Down > Shut Down Now powers it off |
+| A joined Wi-Fi network is saved (2026-12-16) | Never joined a real one | Join a network with its password: it appears under Saved Wi-Fi, and the computer joins it by itself after a restart. A wrong password gives a notice and saves nothing |
 | Keyboard light in Quick Settings | Not checked | Shows only if FreeBSD has a light for the keyboard (here: `acpi_asus_wmi` loaded) |
 | Bluetooth (xblued) | Not checked | Needs `iwmbt-firmware` installed (root); then pair a device |
