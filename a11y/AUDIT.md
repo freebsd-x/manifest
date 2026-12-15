@@ -1,0 +1,128 @@
+# Accessibility audit
+
+2026-12-15. What a person who can't see the screen, or can't use a mouse,
+gets from FreeBSD-X today: the screen reader in every app, the
+accessibility settings, keyboard use, and input methods.
+
+## How it was checked
+
+[`audit.sh`](audit.sh) starts each installed app in a compositor of its own
+with no screen, with the screen reader on and its speech written to a file
+instead of spoken (`FBX_READER_LOG`). It presses Tab 25 times and records
+what is said at each stop: the reader's whole view of the app, since it
+speaks only the focused control and announcements.
+
+```sh
+sh manifest/a11y/audit.sh /usr/local /tmp/a11y            # every app
+sh manifest/a11y/audit.sh /usr/local /tmp/a11y Maps Notes # some
+```
+
+It never touches the live desktop. The settings, keyboard and input-method
+findings come from reading the code.
+
+## Fixed during the audit
+
+The first pass found controls with no name, or with the wrong one, in most
+apps. These fixes are in (all pushed):
+
+| Fix | Where | Before → after |
+|---|---|---|
+| A field with no label is named by its placeholder | xkit a655129 | Browser's address field "Back, text field" → "Address, text field" |
+| Nearby-text naming skips other controls' captions | xkit a655129 | Video Player's volume "0:00, slider" → named by the app (below) |
+| A text area is said once | xkit a655129 | "Text area, textarea" → "text area" |
+| A field is announced once per Tab, not twice | xkit 0af6603 | the reader no longer restarts on every field |
+| A caption's leading icon goes unsaid | xkit 6ca4f9d | "↻ Refresh" → "Refresh" |
+| Icon buttons named | Music Player, Video Player, Image Viewer, PDF Viewer, Maps | "No Track, button" → "Play or pause, button"; "z12, button" → "Zoom in, button" |
+| Symbol keys named | Calculator fea40d4 | ⌫ − + = were all "DEG, button" → "delete", "minus", "plus", "equals" |
+
+## Every app now
+
+"Tab reaches" is how many controls Tab visits before it comes round again.
+
+| App | Tab reaches | What the reader says | Left to do |
+|---|---|---|---|
+| App Manager | 8 | "Search packages…", "Require signed packages, switch, off" | — |
+| Archive | 4 | "Open…", "Extract Here" | — |
+| Browser | 5 (toolbar) | "Back", "Address, text field" | The page itself: Tab doesn't go from the toolbar into it. Inside a page wasn't audited |
+| Calculator | 25+ | "SCI", "7", "divided by", "equals" | — |
+| Calendar | 25+ | "December 2026", "Week", each day | — |
+| Camera | 3 | "Device: —", "Capture", "Record" | "Device: —" (no camera here) should say what it is: "Camera, none" |
+| Color Picker | 5 | "H: 200°, slider", "Copy Hex" | — |
+| Contacts | 2 (empty) | "Search contacts…", "Add Contact" | — |
+| Demo App | 1 | one field | (a demo) |
+| Disk Manager | 6 | "Refresh", "nda0", "Mount" | "nda0" is a device name: add its size or label |
+| Files | 2 (empty folder) | "Up", "Snapshots" | The path above the list isn't a stop and isn't said |
+| Font Manager | 25+ | "Search fonts…", "Adobe Courier, button" | A row says only the family, not its style ("Bold Oblique"): many rows sound the same |
+| GPU Demo | 0 | — | (a demo, no controls) |
+| Image Viewer | 8 | "Previous image", "Zoom in", "Image info" | — |
+| Installer | 1 (first page) | "Get Started →" | — |
+| Mail | 7 | "Compose", "INBOX", "Sync" | — |
+| Maps | 6 | "Search place…", "Zoom in", "My location" | The map can't be read; nothing says where it is |
+| Music Player | 8 | "Previous track", "Play or pause", "Volume, slider, 80%" | — |
+| Notes | 2 (empty) | "Search…", "New Note" | — |
+| PDF Viewer | 8 | "Previous page", "Next match" | The document's text isn't read |
+| Settings | 25+ | "Dark Mode, switch, on", "Brightness, slider, 80%" | — |
+| Task Manager | 4 | "Filter by name…", "Sort: CPU", "Kill Process" | The process list isn't reached |
+| Terminal | 1 (the terminal) | nothing | **Nothing in a terminal is ever read**, neither output nor what's typed |
+| Text Editor | 1 (the document) | "text area" | Tab inserts spaces there (Shift+Tab leaves). Lines aren't read as the caret moves |
+| Video Player | 5 | "Play or pause", "Stop", "Position, slider" | — |
+| Weather | 2 | "Enter city…", "Search" | The forecast isn't reached |
+
+The commonest gap left is **content that isn't a control**: a list, a map, a
+document, a terminal, a forecast. The reader says only what takes focus, so
+this content is silent.
+
+## The accessibility settings
+
+The shell's quick settings and its Accessibility panel offer eight
+switches. Most only save a value; nothing reads it.
+
+| Setting | Works? |
+|---|---|
+| Screen reader | **Yes**: speaks focus and announcements with espeak-ng |
+| Cursor size | **Yes**: the compositor draws the larger cursor |
+| High contrast | No: saved, never applied |
+| Magnifier (and its zoom) | No: saved, never applied |
+| Large text | No: saved, never applied |
+| Reduce motion | No. There are two separate switches, saving to two places (`a11y.reduce_motion` and the `reducemotion` toggle), and no animation reads either |
+| Sticky keys, slow keys, bounce keys | No: saved, never applied |
+
+A switch that does nothing is worse than none: someone who needs it turns
+it on and is left to find out it doesn't work.
+
+## Keyboard
+
+- Tab and Shift+Tab move between controls in every app. Enter and Space press
+  the focused one. A focus ring shows where focus is.
+- A field that keeps Tab for itself (Text Editor indents with it, Terminal
+  completes with it) can always be left with Shift+Tab, so it doesn't trap.
+- Alt+Tab switches windows; Super+Q closes one.
+- Not checked: whether every shell panel and menu (launcher, quick settings,
+  notifications) can be reached and left from the keyboard alone.
+
+## Input methods
+
+Only Korean (Hangul, switched with the Hangul key or Shift+Space). The
+input-method service has a constant for Japanese but no Japanese engine, and
+there is nothing for Chinese. Keyboard layouts for other languages come from
+xkb and work.
+
+## What to do next, in order
+
+1. **Take away what doesn't work, or make it work.** Either hide the high
+   contrast, magnifier, large text, reduce motion and key-filter switches
+   until they do something, or implement them. Large text is likely the
+   cheapest, since xkit already draws at any scale for HiDPI. Merge the two
+   reduce-motion switches either way.
+2. **Let the reader read content, not only controls.** A review mode (move
+   through everything on screen, not only focus stops) through the
+   accessibility tree, which apps already send (`UpdateTree`) and nothing
+   reads yet.
+3. **Terminal**: speak new output and the line being typed.
+4. **Lists** (Files, Task Manager, Font Manager, Weather): rows as focus
+   stops that say their whole row.
+5. **Run `audit.sh` in CI** and fail when a control is named after another,
+   or has no name: the first pass showed how easily that slips in.
+6. **Input methods**: Japanese and Chinese engines, if those users matter.
+7. **Live check** with espeak-ng on the real desktop: the audit heard the
+   words, not how they sound.
