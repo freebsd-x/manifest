@@ -75,20 +75,22 @@ this content is silent.
 ## The accessibility settings
 
 The shell's quick settings and its Accessibility panel offer eight
-switches. Most only save a value; nothing reads it.
+switches. When this audit was written, only the screen reader and cursor
+size did anything. Since 2026-12-15 all of them are applied (xserver
+1e52235, xkit beb9b5f):
 
-| Setting | Works? |
-|---|---|
-| Screen reader | **Yes**: speaks focus and announcements with espeak-ng |
-| Cursor size | **Yes**: the compositor draws the larger cursor |
-| High contrast | No: saved, never applied |
-| Magnifier (and its zoom) | No: saved, never applied |
-| Large text | No: saved, never applied |
-| Reduce motion | No. There are two separate switches, saving to two places (`a11y.reduce_motion` and the `reducemotion` toggle), and no animation reads either |
-| Sticky keys, slow keys, bounce keys | No: saved, never applied |
+| Setting | Works? | How |
+|---|---|---|
+| Screen reader | **Yes** | Speaks focus and announcements with espeak-ng |
+| Cursor size | **Yes** | One setting now (`a11y.cursor_size`, 1–4); the cursor tops out at 2× (64×64 hardware cursor) |
+| High contrast | **Yes** (headless) | The compositor's shader: dark goes black, light goes white, colours keep their hue |
+| Magnifier (and its zoom) | **Yes** (headless) | The screen is zoomed around the pointer; clicks land on what is under it |
+| Large text | **Yes** (headless) | xkit draws and lays out all text at 0.875, 1, 1.25 or 1.5×, live; the Display panel's Text Size is the same setting |
+| Reduce motion | **Yes** (headless) | One setting for both switches; windows jump instead of sliding (fades stay), scrolling lands at once, xkit animations jump to the end |
+| Sticky, slow and bounce keys | **Unit-tested** | Filters in the compositor's input; headless key injection bypasses them, so they need checking on screen |
 
-A switch that does nothing is worse than none: someone who needs it turns
-it on and is left to find out it doesn't work.
+None of these have been checked on the real screen yet (see the live
+checklist).
 
 ## Keyboard
 
@@ -109,11 +111,9 @@ xkb and work.
 
 ## What to do next, in order
 
-1. **Take away what doesn't work, or make it work.** Either hide the high
-   contrast, magnifier, large text, reduce motion and key-filter switches
-   until they do something, or implement them. Large text is likely the
-   cheapest, since xkit already draws at any scale for HiDPI. Merge the two
-   reduce-motion switches either way.
+1. ~~Take away what doesn't work, or make it work.~~ Done 2026-12-15: every
+   switch is applied (see the table above). What's left is checking them on
+   the real screen.
 2. **Let the reader read content, not only controls.** A review mode (move
    through everything on screen, not only focus stops) through the
    accessibility tree, which apps already send (`UpdateTree`) and nothing

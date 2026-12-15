@@ -60,6 +60,20 @@ Intel UHD 620, FreeBSD 15.1, unless a row says otherwise.
 | Korean input (한/영, Shift+Space) | Not checked | Toggle, type 한글 in Text Editor |
 | Natural scrolling and touchpad on/off in Settings | Headless only | Toggle each: scrolling reverses; the touchpad stops |
 | Super+Q closes the focused window | Not recorded | Super+Q in any app |
+| Sticky keys | Not checked (xserver 1e52235) | Turn on; tap Ctrl, then C in Text Editor copies; tap Ctrl twice locks it, a third tap unlocks |
+| Slow keys | Not checked (1e52235) | Turn on; a quick tap types nothing, a key held past the delay types once |
+| Bounce keys | Not checked (1e52235) | Turn on; a key pressed twice quickly types once |
+
+## Accessibility
+
+| Feature | Status | How to check |
+|---|---|---|
+| Screen reader | Not recorded | Turn on; Tab through Calculator, each button is spoken |
+| High contrast | Headless only (1e52235) | Turn on; backgrounds go black, text white, the whole screen at once |
+| Magnifier | Headless only (1e52235) | Turn on at 200%; the view follows the pointer and clicks land on what is under it |
+| Large text | Headless only (xkit beb9b5f) | Larger in the Accessibility panel; open apps and the taskbar grow at once |
+| Reduce motion | Headless only (1e52235) | Turn on; windows appear without sliding, a flicked page stops at once |
+| Cursor size | Not checked (1e52235) | Largest: the cursor doubles, and stays sharp |
 
 ## Apps
 
