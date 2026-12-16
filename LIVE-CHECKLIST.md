@@ -116,5 +116,7 @@ Accessibility.
 | Lid: Sleep or Shut Down, and Sleep After (2026-12-16) | Headless only | Settings > Power: lid to Sleep, close the lid; open it again and the lock screen is there |
 | Task Manager: list and End (2026-12-16) | Headless only | The list has your programs; End closes one, and says why if it can't |
 | Dragging a file out of Files (2026-12-16) | Not checked | Drop a text file on Text Editor, a picture on Image Viewer, a video on Video Player: it opens at once, with no picker. A plain click on a file opens it too |
+| Files: copy, move, rename, the Trash (2026-12-16) | Not checked | Right-click a file: Copy, then Paste in another folder; Cut the same way; Rename; Move to Trash, then Trash > Put Back. Ctrl+click and Shift+click pick several. A big copy shows how far it is and can be cancelled |
+| Files: a USB drive (2026-12-16) | Not checked | Mount a stick in Disk Manager: "Drive da0p1" appears in Files; copy a folder to it and back, move one to its Trash and empty it |
 | Apps remember their settings and windows (2026-12-16) | Not checked | Move and resize Text Editor, zoom it, close it, open it: as it was. Music Player and Video Player keep their volume, PDF Viewer its zoom, Color Picker its colours. Again after restarting the computer. Settings > System > Reset App Settings puts all back |
 | Camera: preview, photo, recording (2026-12-16) | No camera here | With a webcam (`webcamd`): the picture moves, a photo appears small at the side, a recording plays |
