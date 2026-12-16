@@ -46,6 +46,7 @@ Intel UHD 620, FreeBSD 15.1, unless a row says otherwise.
 | Feature | Status | How to check |
 |---|---|---|
 | Display scale 100%, 150%, 200% (HiDPI) | Headless only | Settings > Display: text stays sharp, windows stay on screen; restart the desktop and it comes back at the same scale (it was never saved before 2026-12-15) |
+| Sharp at 150% and 200% | Headless only | Open Chromium and a PDF, then change the scale with both open: text and icons stay sharp, Chromium's menus open at their buttons, scrolling a page stays smooth |
 | Wallpaper from Settings, PNG or JPEG | Headless only | Pick a photo from a phone: it shows at once, the right way up |
 | Wallpaper fit modes | Headless only | Change the fit in Settings > Wallpaper: a square picture shows the difference |
 | Night light and colour profiles (CRTC colour matrix) | Headless only | Turn on Night Light: the screen turns warmer. The kernel accepts the matrix (TEST_ONLY commit); the change itself hasn't been seen |
