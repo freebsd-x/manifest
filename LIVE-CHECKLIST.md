@@ -98,6 +98,8 @@ Accessibility.
 | Music Player: a folder of songs, gapless, shuffle, playlists, carries on after closing | Not checked | Choose your music folder; play an album whose songs run into each other; close it and open it again |
 | Video Player: subtitles, full screen, speed, next video | Not checked | Choose a folder with a film and an .srt or .smi beside it; press F; wait 3 s: controls and pointer go; Esc |
 | Folders Apps May Read (Settings > System) | Not checked | Take Back: the open player loses its songs at once |
+| Notifications: a card in the corner, the list that keeps them, Later, Mute | Not checked | Take a screenshot: the card goes by itself, the bell shows 1; restart the desktop: it's still in the list; click it: the picture opens |
+| Search (Super+Space): apps, settings, notes, contacts, events, files, sums | Not checked | Type a note's title, then Enter: that note opens; `5 km in miles`; a file deep in your home folder |
 | Browser (xweb): pages, video with sound | Not recorded | Open a news site and a video |
 
 ## Hardware services
