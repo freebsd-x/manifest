@@ -40,7 +40,6 @@
   <project name="FontManager" path="apps/FontManager.xapp" />
   <project name="GpuDemo" path="apps/GpuDemo.xapp" />
   <project name="ImageViewer" path="apps/ImageViewer.xapp" />
-  <project name="Installer" path="apps/Installer.xapp" />
   <project name="Mail" path="apps/Mail.xapp" />
   <project name="Maps" path="apps/Maps.xapp" />
   <project name="MusicPlayer" path="apps/MusicPlayer.xapp" />

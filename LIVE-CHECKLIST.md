@@ -109,3 +109,9 @@ Accessibility.
 | A joined Wi-Fi network is saved (2026-12-16) | Never joined a real one | Join a network with its password: it appears under Saved Wi-Fi, and the computer joins it by itself after a restart. A wrong password gives a notice and saves nothing |
 | Keyboard light in Quick Settings | Not checked | Shows only if FreeBSD has a light for the keyboard (here: `acpi_asus_wmi` loaded) |
 | Bluetooth (xblued) | Not checked | Needs `iwmbt-firmware` installed (root); then pair a device |
+| Disk Manager: Mount, Unmount, Erase (2026-12-16) | Refusals only | With a USB stick you don't need: Unmount, Erase as FAT32, Mount; it's in /media and files can be put on it. A partition of the computer's own disk gives "The system uses that disk" |
+| Power profile in Settings (2026-12-16) | Not checked | Choose Power Saver: `sysctl dev.hwpstate_intel.0.epp` says 100, Balanced 50, Performance 0; it's kept after a restart |
+| VPN: Import, on, off (2026-12-16) | Refusals only | Needs a WireGuard .conf from a provider. Import it, switch it on: `wg show` (as root) has a handshake and pages load; off: pages still load. One with PostUp in it isn't added |
+| Files: Snapshot (2026-12-16) | Not checked | Snapshots > + Snapshot: it's in the list; open it and the home folder is there as it was |
+| Lid: Sleep or Shut Down, and Sleep After (2026-12-16) | Headless only | Settings > Power: lid to Sleep, close the lid; open it again and the lock screen is there |
+| Task Manager: list and End (2026-12-16) | Headless only | The list has your programs; End closes one, and says why if it can't |

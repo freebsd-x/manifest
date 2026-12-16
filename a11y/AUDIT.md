@@ -55,7 +55,6 @@ apps. These fixes are in (all pushed):
 | Font Manager | 25+ | "Search fonts…", "Adobe Courier, button" | A row says only the family, not its style ("Bold Oblique"): many rows sound the same |
 | GPU Demo | 0 | — | (a demo, no controls) |
 | Image Viewer | 8 | "Previous image", "Zoom in", "Image info" | — |
-| Installer | 1 (first page) | "Get Started →" | — |
 | Mail | 7 | "Compose", "INBOX", "Sync" | — |
 | Maps | 6 | "Search place…", "Zoom in", "My location" | The map can't be read; nothing says where it is |
 | Music Player | 8 | "Previous track", "Play or pause", "Volume, slider, 80%" | — |
