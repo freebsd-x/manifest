@@ -118,7 +118,9 @@ Accessibility.
 | VPN: Import, on, off (2026-12-16) | Refusals only | Needs a WireGuard .conf from a provider. Import it, switch it on: `wg show` (as root) has a handshake and pages load; off: pages still load. One with PostUp in it isn't added |
 | Files: Snapshot (2026-12-16) | Not checked | Snapshots > + Snapshot: it's in the list; open it and the home folder is there as it was |
 | Lid: Sleep or Shut Down, and Sleep After (2026-12-16) | Headless only | Settings > Power: lid to Sleep, close the lid; open it again and the lock screen is there |
-| Task Manager: list and End (2026-12-16) | Headless only | The list has your programs; End closes one, and says why if it can't |
+| Task Manager (2026-12-16) | Headless only | The graphs move when a video plays or a page loads; your apps are there by their names; click each heading. End Process asks, closes an app, and is grey for the system's programs |
+| Calculator (2026-12-16) | Headless only | `200 + 10%`, hexadecimal, inches into centimetres; Copy, then paste elsewhere; the history is there after closing it |
+| Maps (2026-12-16) | Made-up results only | Search for a name there are many of and choose; Save it as Home; measure a walk; close and open: the same view. Pinch to zoom |
 | Dragging a file out of Files (2026-12-16) | Not checked | Drop a text file on Text Editor, a picture on Image Viewer, a video on Video Player: it opens at once, with no picker. A plain click on a file opens it too |
 | Files: copy, move, rename, the Trash (2026-12-16) | Not checked | Right-click a file: Copy, then Paste in another folder; Cut the same way; Rename; Move to Trash, then Trash > Put Back. Ctrl+click and Shift+click pick several. A big copy shows how far it is and can be cancelled |
 | Files: a USB drive (2026-12-16) | Not checked | Mount a stick in Disk Manager: "Drive da0p1" appears in Files; copy a folder to it and back, move one to its Trash and empty it |
