@@ -95,6 +95,9 @@ Accessibility.
 | Package Updates: looking for and installing a new FreeBSD-X | Not checked | Needs a package repository, which there isn't yet |
 | Network permission for an outside app | Headless only | An app from outside that lists hosts asks on its first connection; Don't Allow keeps it offline |
 | Clipboard History: Copy | Headless only | Copy two texts, press Copy on the older: it pastes whole, and the list stays |
+| Music Player: a folder of songs, gapless, shuffle, playlists, carries on after closing | Not checked | Choose your music folder; play an album whose songs run into each other; close it and open it again |
+| Video Player: subtitles, full screen, speed, next video | Not checked | Choose a folder with a film and an .srt or .smi beside it; press F; wait 3 s: controls and pointer go; Esc |
+| Folders Apps May Read (Settings > System) | Not checked | Take Back: the open player loses its songs at once |
 | Browser (xweb): pages, video with sound | Not recorded | Open a news site and a video |
 
 ## Hardware services
