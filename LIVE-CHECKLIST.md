@@ -116,4 +116,5 @@ Accessibility.
 | Lid: Sleep or Shut Down, and Sleep After (2026-12-16) | Headless only | Settings > Power: lid to Sleep, close the lid; open it again and the lock screen is there |
 | Task Manager: list and End (2026-12-16) | Headless only | The list has your programs; End closes one, and says why if it can't |
 | Dragging a file out of Files (2026-12-16) | Not checked | Drop a text file on Text Editor, a picture on Image Viewer, a video on Video Player: it opens at once, with no picker. A plain click on a file opens it too |
+| Apps remember their settings and windows (2026-12-16) | Not checked | Move and resize Text Editor, zoom it, close it, open it: as it was. Music Player and Video Player keep their volume, PDF Viewer its zoom, Color Picker its colours. Again after restarting the computer. Settings > System > Reset App Settings puts all back |
 | Camera: preview, photo, recording (2026-12-16) | No camera here | With a webcam (`webcamd`): the picture moves, a photo appears small at the side, a recording plays |
