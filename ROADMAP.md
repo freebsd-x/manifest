@@ -1,5 +1,76 @@
 # FreeBSD-X Platform Roadmap
 
+## Now: dependable in daily use
+
+*Written 2026-12-18.* The lists below are mostly ticked: the features are there. What
+isn't yet is a desktop that can be used all day without tripping. One evening's ordinary
+use (2026-12-17) found five faults that 169 unit tests and 57 desktop scenarios hadn't:
+the wheel scrolled 15 times too fast, brightness was buried in a scrolling panel with Lock
+under it, a locked screen woke every few minutes all night, the Installer in the launcher
+couldn't start, and a test run took the live desktop's socket and broke sign-in.
+
+So for now: **no new features until 1–4 are done**, and after that a feature is picked
+because daily use showed it missing. In order:
+
+### 1. Everything finished is on main
+Work that exists on one machine only is work that can be lost, and that others rebase onto blind.
+- [ ] round2 (windows, the taskbar, Super opens the launcher, brightness kept across a restart;
+      then the wheel's speed, the wake reason, Ctrl+Space) — tested, pushed
+- [ ] shell-restart (a shell that crashes or freezes is started again, windows kept) — rebased, tested, pushed
+- [ ] whole-messages (messages arrive whole; frozen-shell watch; `buildtype=debugoptimized` by default) — rebased, tested, pushed
+- [ ] The shell batches #21–#41 (the Start menu, Quick Settings, widgets board, snap layouts, Welcome and
+      more) — each rebased onto the above and pushed once it has its pictures and the user's OK.
+      With them: Wi-Fi shows as connected after a scan (the scan-done broadcast was empty), and
+      the taskbar's app icons are drawn again (decoded before the shell's sandbox)
+- [ ] The Browser's animation and redraw fixes (an idle tab uses far less processor), then its tabs
+
+*Done when:* no workspace on the development machine is ahead of `origin/main`, and the nightly run is green on it.
+
+### 2. Used every day, and what's hit is fixed
+- [ ] The desktop starts at boot on the development machine (xsessiond enabled), and is what's used
+- [ ] A short log of what went wrong in use (`LIVE-CHECKLIST.md`), each entry closed by a fix **and a test that would have caught it**
+- [ ] Locked overnight: the screen stays dark (find what wakes it: the log now says, `[Idle] Woken by …`)
+- [ ] Locked 30 minutes and more, then unlocked: still to be checked
+
+*Done when:* a week of daily use adds nothing new to the log.
+
+### 3. A test run can't hurt the live desktop
+- [ ] The compositor doesn't unlink a socket another compositor is listening on (it says so and stops)
+- [ ] A headless run never defaults to the live socket (`/tmp/freebsdx.sock`): it must be given its own
+- [ ] The same for anything else a second instance shares with the first (state files, the session's log)
+
+*Done when:* starting a second compositor by hand, with no environment set, leaves the first one working.
+
+### 4. The log can be read after the fact
+- [ ] Every line carries the time (most have none: wakes couldn't be matched to input events)
+- [ ] What matters is said once, at a level: started, signed in, locked, woke (and why), crashed, restarted
+- [ ] Frame-by-frame lines (`FrameReady`, `Painting frame`) are off unless asked for: they are most of the log
+
+*Done when:* "what happened at 03:10?" can be answered from the log alone.
+
+### 5. Nothing blocks the desktop
+The compositor already reports a handler that holds its loop too long (`slow XBus handler`).
+- [ ] `com.freebsdx.SysLog` op 1: 76–190 ms, several times a session — off the loop
+- [ ] List the rest from a week's logs, and move each off the loop or make it quick
+- [ ] The network service's scan and connect threads broadcast when they finish: check they stay off the loop
+- [ ] Start to a usable taskbar: 0.58 s optimised (2.07 s at `-O0`); keep it under 1 s, measured in CI
+
+*Done when:* a week's logs have no `slow XBus handler` line.
+
+### 6. Proven on a second machine
+Everything is proven on one iMac (Radeon). Graphics drivers are where it will break.
+- [ ] `packaging/ANOTHER-MACHINE.md` followed start to finish on an Intel and on a newer AMD machine
+- [ ] What's found, fixed; the remote-test suite (`scripts/remote-test`) run against each
+
+*Done when:* the same package installs and passes the remote suite on three machines.
+
+### 7. Then features, chosen by use
+Candidates seen so far, none started: the installer as a real front end to `bsdinstall`
+(today it's a mock-up, and out of the launcher); a debug overlay for frame times; per-device
+pointer settings (the trembling mouse).
+
+---
+
 ## Completed
 
 - [x] DRM/KMS direct display server (no X11)
@@ -154,8 +225,8 @@
 
 ### Build System & CI
 - [ ] **Meson subproject cleanup** — convert each `path=` repo into a proper `meson.build`-declared subproject with `dependency()` wrappers; eliminate duplicate include paths; add `meson test` target stubs for each subproject
-- [ ] **CI pipeline** — GitHub Actions workflow: FreeBSD 15 runner via cross-compile or `vmactions/freebsd-vm`; build matrix (debug/release); `meson compile` + `meson test`; artifact upload of `.xpkg` bundles per app
-- [ ] **Release packaging** — `packaging/release.sh` that runs `xpkg pack` for every app, signs bundles, generates `catalog.json` for the package repository, and tags the manifest repo
+- [x] **CI pipeline** (`ci/build-test.sh`: debugoptimized build and tests, and a nightly sanitizer run) — GitHub Actions workflow: FreeBSD 15 runner via cross-compile or `vmactions/freebsd-vm`; build matrix (debug/release); `meson compile` + `meson test`; artifact upload of `.xpkg` bundles per app
+- [x] **Release packaging** (packs each app with the program just built; signing is optional, tagging isn't automatic) — `packaging/release.sh` that runs `xpkg pack` for every app, signs bundles, generates `catalog.json` for the package repository, and tags the manifest repo
 
 ### Performance
 - [ ] **Compositor profiling** — integrate `VK_EXT_debug_utils` timestamps around each render pass; log per-frame GPU time to `~/.freebsdx-perf.log`; expose rolling average in a compositor debug overlay (toggle via Super+F3)
