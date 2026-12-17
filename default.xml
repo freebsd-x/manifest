@@ -28,6 +28,7 @@
   <!-- ── Apps ──────────────────────────────────────────────────────────── -->
   <project name="AppManager" path="apps/AppManager.xapp" />
   <project name="Archive" path="apps/Archive.xapp" />
+  <project name="Assistant" path="apps/Assistant.xapp" />
   <project name="Browser" path="apps/Browser.xapp" />
   <project name="Calculator" path="apps/Calculator.xapp" />
   <project name="Calendar" path="apps/Calendar.xapp" />
