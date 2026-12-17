@@ -64,7 +64,26 @@ Everything is proven on one iMac (Radeon). Graphics drivers are where it will br
 
 *Done when:* the same package installs and passes the remote suite on three machines.
 
-### 7. Then features, chosen by use
+### 7. Files small enough to work in
+Moves only: no behaviour changes, one area a commit, the full test run after each. Each
+waits for the work queued on its file, since a split makes every unpushed change to it
+a rebase by hand.
+- [ ] `scripts/headless-e2e.py` (4,900 lines): a shared helper module and one file per
+      group of scenarios — once the three stacks of item 1 and the shell batches #29–#41 are on
+      main (they add scenarios); #21–#28 move onto the split files afterwards
+- [ ] `core/xshell/src/main.cc` (11,800 lines; the taskbar, launcher, Quick Settings,
+      notifications and app tracking in one file, where sessions collide) into one file per
+      area — after the shell batches #29–#41 have landed; #21–#28 move onto the split files
+- [ ] `sdk/xkit/src/widget.cc` (4,300 lines, every widget) into one file per widget family,
+      and with it: a `Spacer` honours flex grow and basis (it ignores them; Calendar works
+      around it), with each app checked — the Browser work doesn't touch it, so this can go first
+- [ ] `core/wayland-bridge/src/wayland_bridge.cc` (4,100 lines) by protocol
+- [ ] The web engine's largest (`style.cc`, `layout.cc`, `xweb_view.cc`: 6,700–8,300 each)
+      only if the Browser work asks for it: they're self-contained
+
+*Done when:* no file that several people change is over about 3,000 lines.
+
+### 8. Then features, chosen by use
 Candidates seen so far, none started: the installer as a real front end to `bsdinstall`
 (today it's a mock-up, and out of the launcher); a debug overlay for frame times; per-device
 pointer settings (the trembling mouse).
