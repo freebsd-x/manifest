@@ -19,7 +19,7 @@ if [ "$SAN" = --sanitize ]; then
     set -- -Db_sanitize=address,undefined -Db_lundef=false --buildtype=debug
     export ASAN_OPTIONS=detect_leaks=0:abort_on_error=1
     export UBSAN_OPTIONS=print_stacktrace=1:halt_on_error=1
-    TIMEOUT=4
+    TIMEOUT=20   # (the JavaScript fuzz tests: 17 minutes, against 4)
 else
     B=_ci
     set -- --buildtype=debugoptimized
