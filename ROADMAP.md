@@ -136,6 +136,29 @@ element when the *same widget object* comes back. What's missing is the rest:
 After 1–4 and the `widget.cc` split (item 7). Done when: Calculator and a Settings page
 are written this way, and the guide shows a new app built with it.
 
+### 10. One look: a design system every app draws from
+The values are in `sdk/xkit/docs/DESIGN.md`. Today the apps and shell type in 106 colours,
+10 text sizes and 6 corner radii, and the theme offers four colours, so each app picks its own.
+- [ ] The theme carries the guide's colour roles (`surfaceRaised`, `border`, `textSecondary`,
+      `accentFill`, `onAccent`, `success`, `warning`, `danger`) for dark and light and each accent;
+      white on today's Blue and Purple accents is 3.6:1, under the 4.5:1 text needs
+- [ ] Named spacing (4–32), radii (6, 12, pill) and text styles (caption 11 to largeTitle 24),
+      body text moving from 11 to 13
+- [ ] A check that counts typed colours, sizes and radii in apps and the shell, failing when
+      the count rises; then the count brought down, app by app, with the shell first
+- [ ] Shared components: main and secondary buttons, grouped Settings lists, fields with
+      their error line, empty states; Settings and Files converted first
+- [ ] A monochrome icon set drawn by xkit in theme colours, replacing the emoji in the shell
+      (they don't follow the theme and vanish where the emoji font is missing)
+- [ ] Each converted screen looked at in dark and light, the three accents, 100% and 200%,
+      and with the screen reader; `contrast` and `layout-audit` cover the apps, not only the shell
+- [ ] Translucent panels as an option, on only when a graphics chip draws (not in software)
+
+Goes with item 9: an app moved to `build()` is moved to the tokens in the same change.
+
+*Done when:* no app or shell file types a colour, and the `contrast` scenario passes on every
+app in both themes.
+
 ---
 
 ## Completed
