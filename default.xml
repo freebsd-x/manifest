@@ -53,6 +53,7 @@
   <project name="TextEditor" path="apps/TextEditor.xapp" />
   <project name="VideoPlayer" path="apps/VideoPlayer.xapp" />
   <project name="Weather" path="apps/Weather.xapp" />
+  <project name="Welcome" path="apps/Welcome.xapp" />
 
   <!-- ── Tooling + build root ─────────────────────────────────────────── -->
   <project name="tools"   path="tools"   />

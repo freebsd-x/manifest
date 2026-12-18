@@ -60,9 +60,9 @@ Intel UHD 620, FreeBSD 15.1, unless a row says otherwise.
 | Key repeat (held key repeats) | Not checked (db8c2eb) | Hold a letter in Text Editor |
 | Korean input (한/영, Shift+Space) | Not checked | Toggle, type 한글 in Text Editor |
 | Hanja conversion (Hanja key or F9) | Not checked | Type 한 in Text Editor, press F9: a list by the cursor; a number, the arrows or a click picks one. Then in Terminal and the browser |
-| Touchpad swipe and pinch settings | Not checked | Quick Settings > Gestures: off stops three-finger swipes; a higher Swipe needs a shorter one |
+| Touchpad swipe and pinch settings | Not checked | Settings > Keyboard and touchpad > Gestures: off stops three-finger swipes; a higher Swipe needs a shorter one |
 | Natural scrolling and touchpad on/off in Settings | Headless only | Toggle each: scrolling reverses; the touchpad stops |
-| Quick Settings scrolls to its last row | Headless only (2026-12-15) | Open it and scroll: Lock, Sleep, Restart and Shut Down are at the end, and nothing spills over the taskbar |
+| Start menu and Quick Settings (2026-12-17) | Headless only | Start button or the Super key: search box, pinned apps (drag one; right-click for Unpin), Used lately, All apps, and Lock, Sleep, Restart, Shut Down; typing goes on in the search; arrow keys and Enter work. The speaker icon opens Quick Settings: 12 tiles, Choose the tiles (pencil), the arrows on Wi-Fi and Bluetooth list networks and devices. The clock or bell: notifications with the month and today's events. A click next to any of them closes it |
 | Super+Q closes the focused window | Not recorded | Super+Q in any app |
 | Sticky keys | Not checked (xserver 1e52235) | Turn on; tap Ctrl, then C in Text Editor copies; tap Ctrl twice locks it, a third tap unlocks |
 | Slow keys | Not checked (1e52235) | Turn on; a quick tap types nothing, a key held past the delay types once |
@@ -111,9 +111,9 @@ Accessibility.
 | Wi-Fi strength in the taskbar | Headless only (2026-12-15) | The bars drop as you walk away from the router |
 | USB: Eject | Not checked | Plug in a stick, press Eject: "You can pull the drive out", and its light goes off. With a file on it open, it says why not |
 | Saved Wi-Fi: Forget and Auto-connect | Not checked | Forget a network you can join again: it's gone from the list, and after a restart of the computer too |
-| Restart and Shut Down (2026-12-16) | Asking, headless only | Save your work first. Quick Settings > Restart > Yes restarts the computer; Settings > Power > Shut Down > Shut Down Now powers it off |
+| Restart and Shut Down (2026-12-16) | Asking, headless only | Save your work first. Start > Restart > Restart restarts the computer; Settings > Power > Shut Down > Shut Down Now powers it off |
 | A joined Wi-Fi network is saved (2026-12-16) | Never joined a real one | Join a network with its password: it appears under Saved Wi-Fi, and the computer joins it by itself after a restart. A wrong password gives a notice and saves nothing |
-| Keyboard light in Quick Settings | Not checked | Shows only if FreeBSD has a light for the keyboard (here: `acpi_asus_wmi` loaded) |
+| Keyboard light tile | Not checked | Quick Settings > pencil: Keyboard Light is offered only if FreeBSD has a light for the keyboard (here: `acpi_asus_wmi` loaded); also Settings > Keyboard and touchpad |
 | Bluetooth (xblued) | Not checked | Needs `iwmbt-firmware` installed (root); then pair a device |
 | Disk Manager: Mount, Unmount, Erase (2026-12-16) | Refusals only | With a USB stick you don't need: Unmount, Erase as FAT32, Mount; it's in /media and files can be put on it. A partition of the computer's own disk gives "The system uses that disk" |
 | Power profile in Settings (2026-12-16) | Not checked | Choose Power Saver: `sysctl dev.hwpstate_intel.0.epp` says 100, Balanced 50, Performance 0; it's kept after a restart |
@@ -137,3 +137,4 @@ Accessibility.
 | PDF Viewer (2026-12-16) | Headless only | A PDF from a bank or shop with letters in all its pages (Korean too); Ctrl+F finds a word in it and marks it; drag over a line, Ctrl+C, paste; pinch to zoom; close it on page 5 and open it: page 5 |
 | Image Viewer (2026-12-16) | Headless only | See the Folder > Pictures: the strip has your photos, one taken upright is upright. Crop one, Save a Copy: the copy has its date in Info, the original is as it was. Pinch to zoom, swipe to the next |
 | Camera: preview, photo, recording (2026-12-16) | No camera here | With a webcam (`webcamd`): the picture moves, a photo appears small at the side, a recording plays |
+| Icons and the emoji window (2026-12-17) | Headless only | The bell and every icon in the taskbar, Quick Settings and Settings show, sharp, also in the light theme and high contrast. In Text Editor press Super+. : search "heart" or 하트, Enter types it, in colour; Esc gives the keyboard back. In Chromium it says it's copied, and Ctrl+V puts it in |
