@@ -139,9 +139,11 @@ are written this way, and the guide shows a new app built with it.
 ### 10. One look: a design system every app draws from
 The values are in `sdk/xkit/docs/DESIGN.md`. Today the apps and shell type in 106 colours,
 10 text sizes and 6 corner radii, and the theme offers four colours, so each app picks its own.
-- [ ] The theme carries the guide's colour roles (`surfaceRaised`, `border`, `textSecondary`,
-      `accentFill`, `onAccent`, `success`, `warning`, `danger`) for dark and light and each accent;
-      white on today's Blue and Purple accents is 3.6:1, under the 4.5:1 text needs
+- [x] The theme carries the guide's colour roles (`surfaceRaised`, `border`, `textSecondary`,
+      `accentFill`, `onAccent`, `success`, `warning`, `danger`) for dark and light and each accent,
+      with a unit test that every text role reads at 4.5:1 on every surface
+- [ ] An app can set a role, not a copy of its colour, so it follows a switch of dark mode or
+      accent (today only xkit's own controls follow; no app hears `onThemeChanged`)
 - [ ] Named spacing (4–32), radii (6, 12, pill) and text styles (caption 11 to largeTitle 24),
       body text moving from 11 to 13
 - [ ] A check that counts typed colours, sizes and radii in apps and the shell, failing when
