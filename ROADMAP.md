@@ -86,9 +86,8 @@ Graphics drivers are where it will break.
 Moves only: no behaviour changes, one area a commit, the full test run after each. Each
 waits for the work queued on its file, since a split makes every unpushed change to it
 a rebase by hand.
-- [ ] `scripts/headless-e2e.py` (4,900 lines): a shared helper module and one file per
-      group of scenarios — once the three stacks of item 1 and all the shell batches #21–#41 are
-      on main (they add scenarios, and land strictly in order)
+- [x] `scripts/headless-e2e.py` (7,950 lines) into a shared helper module and one file per
+      group of scenarios (scripts 2b4c061: scripts/e2e/, base + fakes + eight areas)
 - [ ] `core/xshell/src/main.cc` (11,800 lines; the taskbar, launcher, Quick Settings,
       notifications and app tracking in one file, where sessions collide) into one file per
       area — after all the shell batches #21–#41 have landed (they land strictly in order)
