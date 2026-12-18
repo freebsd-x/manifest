@@ -62,7 +62,10 @@ The compositor already reports a handler that holds its loop too long (`slow XBu
 *Done when:* a week's logs have no `slow XBus handler` line.
 
 ### 6. Proven on a second machine
-Everything is proven on one iMac (Radeon). Graphics drivers are where it will break.
+Proven on an iMac (Radeon), and used daily on a ZenBook 13 laptop (Intel UHD 620, on our own
+`xdrm_intel`); the laptop's own parts are checked with `scripts/laptop/CHECKLIST.md`.
+Graphics drivers are where it will break.
+- [ ] `scripts/laptop/CHECKLIST.md` run on the ZenBook; what fails, fixed
 - [ ] `packaging/ANOTHER-MACHINE.md` followed start to finish on an Intel and on a newer AMD machine
 - [ ] What's found, fixed; the remote-test suite (`scripts/remote-test`) run against each
 
@@ -91,6 +94,29 @@ a rebase by hand.
 Candidates seen so far, none started: the installer as a real front end to `bsdinstall`
 (today it's a mock-up, and out of the launcher); a debug overlay for frame times; per-device
 pointer settings (the trembling mouse).
+
+### 9. Apps describe their screen from their state (as in Flutter)
+For app developers. Today an app builds its widget tree once and then changes it by hand
+(`label->setText(…)`, rebuilding a list of children itself), and the bugs we keep fixing
+come from that: a button left enabled, a list rebuilt under a click. Instead an app says
+what the screen *is* for its state, and the toolkit works out what changed.
+
+The toolkit already has Flutter's layers (widget → element → render node) and reuses an
+element when the *same widget object* comes back. What's missing is the rest:
+- [ ] Reconcile by widget type and an optional key, not by object, so a freshly built tree
+      keeps its elements, and with them focus, scroll position, the caret and half-typed
+      text; containers update their children in place (today an update rebuilds them all)
+- [ ] `Component`: a widget with state and a `build()`; `setState()` marks it, and the next
+      frame rebuilds that component's subtree only
+- [ ] A short way to write trees: `Column{ Text("Hi"), Button("OK", onOk) }.padding(16)`
+      next to today's `make_shared<FlexColumn>(std::vector<…>{…})`, which keeps working
+- [ ] Proven on Calculator (600 lines, and its layout is on the UI list anyway), then one
+      Settings page: no hand-written `setText`, frame time no worse, its e2e unchanged
+- [ ] A guide in the SDK; new apps use it, old ones move when they're next changed
+- [ ] Maybe later: reloading an app's UI without restarting it (hot reload)
+
+After 1–4 and the `widget.cc` split (item 7). Done when: Calculator and a Settings page
+are written this way, and the guide shows a new app built with it.
 
 ---
 
