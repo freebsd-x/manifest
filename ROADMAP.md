@@ -142,12 +142,15 @@ The values are in `sdk/xkit/docs/DESIGN.md`. Today the apps and shell type in 10
 - [x] The theme carries the guide's colour roles (`surfaceRaised`, `border`, `textSecondary`,
       `accentFill`, `onAccent`, `success`, `warning`, `danger`) for dark and light and each accent,
       with a unit test that every text role reads at 4.5:1 on every surface
-- [ ] An app can set a role, not a copy of its colour, so it follows a switch of dark mode or
-      accent (today only xkit's own controls follow; no app hears `onThemeChanged`)
+- [x] An app can set a role, not a copy of its colour (`setColor(ThemeRole::TextSecondary)`),
+      so it follows a switch of dark mode or accent; the shell's colours are roles, its blues
+      the accent's (`accentText`, `accentFill`, `accentSubtle`), and `contrast` runs with each accent
 - [ ] Named spacing (4–32), radii (6, 12, pill) and text styles (caption 11 to largeTitle 24),
       body text moving from 11 to 13
 - [ ] A check that counts typed colours, sizes and radii in apps and the shell, failing when
       the count rises; then the count brought down, app by app, with the shell first
+      (the shell, rewritten in #21–#41, has 137 left, mostly each new file's own small palette:
+      `kWhite`, `kDim`, `kCard`, `kButton`; its blues are already the accent's roles)
 - [ ] Shared components: main and secondary buttons, grouped Settings lists, fields with
       their error line, empty states; Settings and Files converted first
 - [ ] A monochrome icon set drawn by xkit in theme colours, replacing the emoji in the shell
