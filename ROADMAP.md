@@ -41,7 +41,13 @@ Work that exists on one machine only is work that can be lost, and that others r
 - [ ] Tests don't read the real computer: a headless desktop asks no pkg for updates (done: an
       update pending on the machine made shell-crash fail); look for the rest (Wi-Fi, weather, disks)
 - [ ] Tests pick free ports: the Mail scenario's fake server binds fixed ones, and two runs at
-      once collide ("Address already in use")
+      once collide ("Address already in use"); `assistant-chat` already binds port 0
+- [ ] Window tests wait for what they check, not for time: `taskbar-clicks` ("the window is at
+      360") and `title-bar` ("at 1,0, not filling the screen") failed while two e2e runs shared
+      the machine, and passed alone, twice
+- [ ] Build folders configured before 2026-12-18 are `debug` (-O0), where `xweb js` takes ~120 s,
+      exactly its timeout, and times out under load (38 s in `debugoptimized`, the default now):
+      `meson configure out --buildtype=debugoptimized` in each, or a longer timeout for that test
 
 *Done when:* starting a second compositor by hand, with no environment set, leaves the first one working.
 
@@ -68,6 +74,11 @@ Graphics drivers are where it will break.
 - [ ] `scripts/laptop/CHECKLIST.md` run on the ZenBook; what fails, fixed
 - [ ] `packaging/ANOTHER-MACHINE.md` followed start to finish on an Intel and on a newer AMD machine
 - [ ] What's found, fixed; the remote-test suite (`scripts/remote-test`) run against each
+- [ ] The port (`packaging/ports`) pins a 2026-12-15 snapshot. When `update.sh` moves it on,
+      `pkg-plist` must gain `bin/assistant` and the Assistant's app files,
+      `libexec/freebsdx-update` and `share/freebsdx/hanja.txt` (else the package silently
+      leaves them out: no Assistant, no Hanja, no updating from the desktop), and the
+      post-install `RM` of `freebsdx-*-smoke` can go (not installed since build 4973dd7)
 
 *Done when:* the same package installs and passes the remote suite on three machines.
 
@@ -81,9 +92,10 @@ a rebase by hand.
 - [ ] `core/xshell/src/main.cc` (11,800 lines; the taskbar, launcher, Quick Settings,
       notifications and app tracking in one file, where sessions collide) into one file per
       area — after all the shell batches #21–#41 have landed (they land strictly in order)
-- [ ] `sdk/xkit/src/widget.cc` (4,300 lines, every widget) into one file per widget family,
-      and with it: a `Spacer` honours flex grow and basis (it ignores them; Calendar works
-      around it), with each app checked — the Browser work doesn't touch it, so this can go first
+- [x] `sdk/xkit/src/widget.cc` (4,300 lines, every widget) into one file per widget family
+      (xkit ddb65bb: nine files of 150–850 lines)
+- [ ] A `Spacer` honours flex grow and basis (it ignores them; Calendar works around it), with
+      each app checked (a `ContainerWidget`'s padding, ignored the same way, was fixed: d5d339b)
 - [ ] `core/wayland-bridge/src/wayland_bridge.cc` (4,100 lines) by protocol
 - [ ] The web engine's largest (`style.cc`, `layout.cc`, `xweb_view.cc`: 6,700–8,300 each)
       only if the Browser work asks for it: they're self-contained
@@ -112,6 +124,12 @@ element when the *same widget object* comes back. What's missing is the rest:
       next to today's `make_shared<FlexColumn>(std::vector<…>{…})`, which keeps working
 - [ ] Proven on Calculator (600 lines, and its layout is on the UI list anyway), then one
       Settings page: no hand-written `setText`, frame time no worse, its e2e unchanged
+- [ ] Then the Assistant, whose hand-kept cases it must cover: its Settings panel clears and
+      re-adds every row to swap one field between a dropdown and a text box (focus and caret
+      lost); it copies saved settings into four fields by hand each time Settings opens or the
+      server changes; showing or hiding Settings rebuilds the whole window's column. (Its
+      transcript can already drop its shadow copy: a multi-line field can be read-only, xkit
+      62a4a98.)
 - [ ] A guide in the SDK; new apps use it, old ones move when they're next changed
 - [ ] Maybe later: reloading an app's UI without restarting it (hot reload)
 
