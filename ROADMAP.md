@@ -38,6 +38,10 @@ Work that exists on one machine only is work that can be lost, and that others r
 - [ ] The compositor doesn't unlink a socket another compositor is listening on (it says so and stops)
 - [ ] A headless run never defaults to the live socket (`/tmp/freebsdx.sock`): it must be given its own
 - [ ] The same for anything else a second instance shares with the first (state files, the session's log)
+- [ ] Tests don't read the real computer: a headless desktop asks no pkg for updates (done: an
+      update pending on the machine made shell-crash fail); look for the rest (Wi-Fi, weather, disks)
+- [ ] Tests pick free ports: the Mail scenario's fake server binds fixed ones, and two runs at
+      once collide ("Address already in use")
 
 *Done when:* starting a second compositor by hand, with no environment set, leaves the first one working.
 
@@ -69,11 +73,11 @@ Moves only: no behaviour changes, one area a commit, the full test run after eac
 waits for the work queued on its file, since a split makes every unpushed change to it
 a rebase by hand.
 - [ ] `scripts/headless-e2e.py` (4,900 lines): a shared helper module and one file per
-      group of scenarios — once the three stacks of item 1 and the shell batches #29–#41 are on
-      main (they add scenarios); #21–#28 move onto the split files afterwards
+      group of scenarios — once the three stacks of item 1 and all the shell batches #21–#41 are
+      on main (they add scenarios, and land strictly in order)
 - [ ] `core/xshell/src/main.cc` (11,800 lines; the taskbar, launcher, Quick Settings,
       notifications and app tracking in one file, where sessions collide) into one file per
-      area — after the shell batches #29–#41 have landed; #21–#28 move onto the split files
+      area — after all the shell batches #21–#41 have landed (they land strictly in order)
 - [ ] `sdk/xkit/src/widget.cc` (4,300 lines, every widget) into one file per widget family,
       and with it: a `Spacer` honours flex grow and basis (it ignores them; Calendar works
       around it), with each app checked — the Browser work doesn't touch it, so this can go first
