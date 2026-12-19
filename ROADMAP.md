@@ -165,7 +165,13 @@ The values are in `sdk/xkit/docs/DESIGN.md`. Today the apps and shell type in 10
       their error line, empty states; Settings and Files converted first
 - [ ] A monochrome icon set drawn by xkit in theme colours, replacing the emoji in the shell
   - [x] Icons in four weights, picked by the text's own, and centred on its capitals; a heavier line never closes an icon's holes (2026-12-19; unit xrender icons; the rules are in `sdk/xkit/docs/DESIGN.md`, Icons)
-  - [ ] Layers (a fainter second part), icons that show a value (Wi-Fi, volume, battery), small motion
+  - [x] Colour: icons in layers, each in a colour of the theme (OpenType COLR/CPAL); Files'
+        folders, documents, home, trash, snapshots and drives are such icons now, and follow
+        the accent (2026-12-19, xrender 81e8cc3)
+  - [x] Values: Wi-Fi, volume and battery with their parts lit up to the level, the rest faint
+        (`iconAt`), in the taskbar, Quick Settings and the volume pop-up (2026-12-19)
+  - [ ] Small motion (a bounce when a notice comes, a pulse while connecting; none with
+        Reduce Motion); the Welcome app's Wi-Fi list onto `iconAt` (it still uses wifi-1..3)
   - [ ] Redraw the ones that hold back in bold (file, bed, rocket, showers, battery, thermometer)
       (they don't follow the theme and vanish where the emoji font is missing)
 - [ ] Each converted screen looked at in dark and light, the three accents, 100% and 200%,
