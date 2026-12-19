@@ -103,8 +103,7 @@ a rebase by hand.
 *Done when:* no file that several people change is over about 3,000 lines.
 
 ### 8. Then features, chosen by use
-Candidates seen so far, none started: the installer as a real front end to `bsdinstall`
-(today it's a mock-up, and out of the launcher); a debug overlay for frame times; per-device
+Candidates seen so far, none started: the installer (now step 11); a debug overlay for frame times; per-device
 pointer settings (the trembling mouse).
 
 Started ahead of steps 1–4, picked by the user (2026-12-19): **phones (MTP) and cameras
@@ -179,6 +178,50 @@ Goes with item 9: an app moved to `build()` is moved to the tokens in the same c
 app in both themes.
 
 ---
+
+### 11. A graphical installer: from a USB stick to FreeBSD-X on the disk
+Added 2026-12-19, at the user's request. Today FreeBSD-X goes on an installed FreeBSD
+(`packaging/ANOTHER-MACHINE.md`: FreeBSD first, then the package by hand). The aim: boot
+a USB stick, see the desktop, click Install, answer five questions, restart into
+FreeBSD-X. What's there: `apps/Installer.xapp` is a 343-line mock-up (its pages, and the
+disks from `kern.disks`; it installs nothing, and is out of the launcher);
+`packaging/make-iso.sh` and `make-usb.sh` are old (FreeBSD 15.0, a `--mock` mode).
+
+How it's split: the app only asks and shows. A small root helper (`xinstalld`, started
+on the live image only, spoken to over the seat's socket) does the work, through
+`bsdinstall`'s scripted mode (base system, BSD licence): it writes the installerconfig
+from the answers, runs it, and reports each step. The app stays in Capsicum and never
+touches a disk itself.
+- [ ] **The live image.** `make-usb.sh` (and `make-iso.sh`) build a FreeBSD 15.x image
+      that boots (UEFI and BIOS) straight to the FreeBSD-X desktop as a guest, with the
+      Installer open, and carries the base sets and the FreeBSD-X package, so installing
+      needs no network. Built by a script anyone can run; no `--mock`.
+- [ ] **The questions**, one page each, Back on every one:
+      language and keyboard; Wi-Fi (optional: only for updates afterwards); the disk
+      (each by model, size and what's on it now; never the stick it booted from); name,
+      user, password (and whether it's also root's); time zone (guessed, from the network
+      when there is one)
+- [ ] **One clear warning before anything is written:** the disk's model and size, "everything
+      on it will be erased", and Install / Go Back. Nothing touches the disk before it.
+- [ ] **The install:** whole disk, GPT, ZFS (UFS as a choice; encryption with GELI as a
+      choice), boot loader for UEFI and BIOS; base sets, then the FreeBSD-X package from the
+      stick; the user made, in `wheel` and `video`; `xsessiond` and the login screen enabled.
+      Progress by step, with the log a click away; on failure, what failed in words and
+      the log saved to the stick
+- [ ] **Done:** Restart; the stick can be taken out; first boot reaches the login screen
+- [ ] **Tests:** a dry-run helper (it writes the installerconfig and reports made-up
+      progress, touching no disk) for desktop tests of every page, Back, the warning and a
+      failure; a unit test that the installerconfig is right for each choice; the real
+      thing installed in a bhyve VM by a script (`scripts/install-test`), booted, and the
+      login screen checked, before each release
+- [ ] The open fault (the Installer in the launcher couldn't start, 2026-12-17) gets its test;
+      the Installer is listed again only on the live image
+- Later, not in this step: keeping another system on the disk (dual boot), installing
+  from the running desktop to a second disk, choosing apps to install.
+
+*Done when:* on the iMac's spare disk and in a VM, a stick made by `make-usb.sh` installs
+FreeBSD-X with nothing typed outside the Installer, and the first boot reaches the login
+screen.
 
 ## Completed
 
