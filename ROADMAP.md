@@ -106,6 +106,17 @@ Candidates seen so far, none started: the installer as a real front end to `bsdi
 (today it's a mock-up, and out of the launcher); a debug overlay for frame times; per-device
 pointer settings (the trembling mouse).
 
+Started ahead of steps 1–4, picked by the user (2026-12-19): **phones (MTP) and cameras
+(PTP)** next to USB sticks. Our own MIT client (`ptp.h`, `mtp_session.h`, `mtp_tree.h`)
+over the base system's libusb, run as `xmtp`, one per device, as the user, in Capsicum;
+xsessiond's `media.grant` hands it the device's nodes for the seat owner only, and takes
+them back when the session ends. Files shows it as `/media/<name>`, not on disk: browse,
+copy off and on, new folder, delete (for good: said first), open (a copy in
+~/.cache/freebsdx/devices). Tested on a made-up device (MTP over packets, with and without
+zero-length packets; e2e `phones`). Not yet: a real phone and camera; rename and move on
+the device; GetObjectPropList for folders of thousands of photos (each is asked for now).
+(The GPL FUSE tools, jmtpfs and gphotofs, were set aside for their licences.)
+
 ### 9. Apps describe their screen from their state (as in Flutter)
 For app developers. Today an app builds its widget tree once and then changes it by hand
 (`label->setText(…)`, rebuilding a list of children itself), and the bugs we keep fixing
