@@ -294,6 +294,33 @@ Steps:
 *Done when:* a stick formatted XFAT on FreeBSD-X is read and written on FreeBSD-X and one
 other system, and the power-cut test never leaves it unreadable or with a file that's wrong.
 
+---
+
+### 13. The Browser, as Edge has it
+On our own engine (`sdk/xweb`; the Browser is `sdk/xweb/tools/xweb_view.cc`). The user wants
+it to look and work like Edge on Windows 11. Each step: pictures first, a full verify, then
+pushed with the user's OK.
+- [x] Tabs, a process each, in one window; Ctrl+click opens one behind (xweb cd1594e)
+- [x] A blank New tab page, Ctrl+T and + (xweb d95d22c)
+- [x] Tab row, toolbar and new tab in the theme's navy (xweb 4214721)
+- [x] Find on page: Ctrl+F, Enter or F3, Shift+Enter, Esc (xweb 3797c21)
+- [x] Zoom: Ctrl+plus, minus and 0, Ctrl+wheel, 25–500%, kept for each site (xweb 5f4ba2f)
+- [x] Right-click menu for links, images, fields and the page (xweb 671e977)
+- [x] Downloads: kept by the compositor (closing the tab doesn't end one), streamed to
+      ~/Downloads with no size limit; the list (↓, Ctrl+J) with progress, Cancel, Open and
+      Show in folder (2026-12-19, xweb 46e4f80; e2e `downloads`)
+- [ ] Bookmarks and history: Ctrl+D or a star in the address field, a favourites bar,
+      Ctrl+H, suggestions in the address field (history wants a file of the Browser's own:
+      AppSettings values are 215 bytes at most, 64 an app)
+- [ ] Selecting text on a page (drag, Ctrl+C, right-click Copy), and part of a field's text
+- [ ] Reopen a closed tab (Ctrl+Shift+T), and the session's tabs back on start
+- [ ] Print (Ctrl+P) through the print service, and Save as PDF
+- [ ] PDFs opened in the PDF viewer, not only downloaded
+- [ ] A Settings page for it: default zoom, ask where to save, clear history and cookies
+- Open: no "Save link as…" (downloads always go to Downloads: ask the user); a POST answered
+  with a file still says it can't be shown; a download link on another site is first handed
+  to a new process; zoomed SVG and canvas pictures are a little soft
+
 ## Completed
 
 - [x] DRM/KMS direct display server (no X11)
