@@ -16,6 +16,28 @@ When you confirm something, change its row (status, date, which build) in the
 same commit as anything else, or on its own. Machine: ASUS ZenBook UX331UAL,
 Intel UHD 620, FreeBSD 15.1, unless a row says otherwise.
 
+## What went wrong in use
+
+Faults met in daily use on the iMac (roadmap step 2). Each is closed by a fix **and a
+test that would have caught it**; one without a test stays open. Newest last.
+
+| Seen | What went wrong | Why | Fixed | Test that catches it |
+|---|---|---|---|---|
+| 2026-12-17 | The wheel scrolled 15 times too far | One notch was taken as 7,500 px | xkit 675af28 | e2e WHEEL_NOTCH (scripts fbd762d) |
+| 2026-12-17 | The locked, dark screen woke every few minutes all night | A mouse trembling by one unit counted as a move | xserver 6b33d8e; the log says what woke it | e2e idle-lock (scripts d49dcf9). **Open**: not yet seen dark all night |
+| 2026-12-17 | The Installer in the launcher couldn't start | Listed before it was built | Installer 46fb352 | **Open**: no test yet |
+| 2026-12-17 | A test run took the live desktop's socket and broke sign-in | A headless run defaulted to /tmp/freebsdx.sock | **Open** (roadmap 3); meanwhile every run by hand sets XBUS_SOCKET | **Open** |
+| 2026-12-18 | Black screen, and only half of the pointer drawn | The arrow was drawn without its other half | xserver b8585a3 | The pointer arrow's unit test (build f1a9491) |
+| 2026-12-18 | Wi-Fi scanned round and round once its list was open | Every NetworkChanged asked for a new scan | xserver 5158460, xshell d3f9981 | e2e wifi-scan-once (scripts bdb01a7) |
+| 2026-12-18 | Archive: a wrong password opened the zip, giving garbage | It passed the zip's own one-byte check | xserver 9d67e6a | Unit archive_ops |
+| 2026-12-19 | After a restart, xsessiond refused the seat to the new desktop | Its connection leaked into the programs the desktop starts, which kept the seat | xserver 57f39e9 (in the next xsessiond; meanwhile `sudo service xsessiond restart`) | Unit spawn_util |
+| 2026-12-19 | The chime after signing in kept playing | A stream was never closed | xkit d430222 | e2e chime (scripts d9ea409) |
+| 2026-12-19 | A video's sound repeated after a pause or the end | The sound ring looped what it had played | xkit 95ebd04 | Unit clocked_ring |
+| 2026-12-19 | Terminal: `exit` left the tab stuck | A shell that ended didn't end its session | xserver ac6a5a3, Terminal eba892d | e2e terminal-exit (scripts 3cdfef6) |
+| 2026-12-19 | The update notice was told again at each sign-in, and once as "0" | The count before the first check was announced | xserver 037703b, xshell a9b0c9b | e2e update-notice (scripts 5a1bb62) |
+| 2026-12-19 | Files opened inside a USB stick had no Eject; later it said the wrong "taken out" | The stick list came after the header was drawn; an old eject's words were kept | Files 225e999 | e2e phones (a second phone's Eject), sticks |
+| 2026-12-19 | The unit suite failed beside a build: font_atlas at 213 ms against 200 | Glyphs timed on a wall clock | xrender ceb5824 | font_atlas itself: ten runs at load 11, all pass |
+
 ## Session and seat
 
 | Feature | Status | How to check |
