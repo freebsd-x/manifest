@@ -216,6 +216,24 @@ touches a disk itself.
       login screen checked, before each release
 - [ ] The open fault (the Installer in the launcher couldn't start, 2026-12-17) gets its test;
       the Installer is listed again only on the live image
+- [ ] **A recovery partition** (as macOS Recovery), added 2026-12-19 at the user's request.
+      The installer's live image, about 1 GB, on a partition of its own that the installer
+      makes; reached from "Recovery" in the boot menu, and started by itself when the system
+      has failed to boot twice (the loader's boot-once). Its first screen offers:
+      - *Reinstall over the network:* the newest base sets and FreeBSD-X package, fetched
+        and their signatures checked, installed keeping /home
+      - *Go back to an earlier version:* ZFS boot environments, one made by the update tool
+        before each update, the last three kept; also in the boot menu
+      - *Repair:* check the disk (`zpool scrub`), reset a password, a terminal
+      - *Copy files to a USB stick*, and *erase the disk* (to give the machine away)
+      Nothing there without an administrator's password, or the disk's passphrase when it's
+      encrypted. Wi-Fi as the installed system had it (its networks copied over at each
+      update); Ethernet as it comes. The update tool refreshes the partition only after the
+      new version has booted once, so one bad update can't break both. Tested in the same
+      bhyve VM as the install: each choice, and the start after two failed boots.
+      Not planned: recovery from the firmware over the internet with an empty disk (Macs can,
+      their firmware does it; PCs mostly can't, and iPXE is GPL): a stick from `make-usb.sh`
+      is the answer there.
 - Later, not in this step: keeping another system on the disk (dual boot), installing
   from the running desktop to a second disk, choosing apps to install.
 
