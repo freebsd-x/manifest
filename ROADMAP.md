@@ -256,6 +256,44 @@ touches a disk itself.
 FreeBSD-X with nothing typed outside the Installer, and the first boot reaches the login
 screen.
 
+---
+
+### 12. XFAT: a light exchange file system of our own (MIT)
+Added 2026-12-19, at the user's request, to be considered later. exFAT's drivers on FreeBSD
+are GPL and its patents are licensed around Linux (OIN); XFAT is a format of our own instead,
+FAT in name and simplicity only, not compatible with exFAT on disk, and made to survive a
+stick pulled out or the power cut. (Cameras, phones and TVs will still write FAT32 or exFAT:
+reading those stays a separate question.)
+
+Design (v0.1 draft, 4 KB blocks):
+- Two superblocks, A and B, written in turn (ping-pong): magic `XFATv1\0\0`, version,
+  block size, a generation counted up at each commit, total and free blocks, where the
+  bitmap and the root directory are, CRC32C. Mounting takes the valid one with the higher
+  generation. Metadata checksummed (CRC32C), no full journal.
+- An allocation bitmap, a bit a block (32 MB for 1 TB), kept in memory once mounted.
+- Files as extents (start block, length), not cluster chains: a few inline in the entry,
+  an indirect extent block only for a fragmented file. Sizes 64-bit.
+- Directory entries: a 64-byte fixed header (type, id, size, UTC times in ns, mode bits),
+  then the name in UTF-8, padded to 4 bytes. Names compared byte for byte (case-sensitive),
+  no up-case table. Owner and group overridable at mount (`-o uid=,gid=`).
+
+Steps:
+- [ ] A spec (`docs/xfat.md`): every structure byte by byte, and how a commit is ordered so
+      a cut at any point leaves either the old state or the new one
+- [ ] `libxfat`: the core in plain C/C++, no OS in it, under MIT
+- [ ] In user space first: `newfs_xfat`, `fsck_xfat` (bitmap, extents and checksums checked)
+      and `mount_xfat` over fusefs; tests that cut the power at every write of a commit
+      (on an image), fill the disk, write very large files and clashing names
+- [ ] Files: format a stick as XFAT, and open one
+- [ ] Then a kernel module (`xfat.ko`, vfsops and vnodeops) once the format is settled
+- [ ] Other systems through `libxfat`: Linux libfuse, macFUSE, WinFsp (and what case-sensitive
+      names mean where the system's aren't)
+- To check first: fusefs from our own code (FreeBSD's `/dev/fuse`) or libfuse (LGPL), so that
+  XFAT's tools stay MIT; that the name XFAT isn't taken
+
+*Done when:* a stick formatted XFAT on FreeBSD-X is read and written on FreeBSD-X and one
+other system, and the power-cut test never leaves it unreadable or with a file that's wrong.
+
 ## Completed
 
 - [x] DRM/KMS direct display server (no X11)
