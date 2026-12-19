@@ -88,9 +88,10 @@ waits for the work queued on its file, since a split makes every unpushed change
 a rebase by hand.
 - [x] `scripts/headless-e2e.py` (7,950 lines) into a shared helper module and one file per
       group of scenarios (scripts 2b4c061: scripts/e2e/, base + fakes + eight areas)
-- [ ] `core/xshell/src/main.cc` (11,800 lines; the taskbar, launcher, Quick Settings,
+- [x] `core/xshell/src/main.cc` (11,800 lines; the taskbar, launcher, Quick Settings,
       notifications and app tracking in one file, where sessions collide) into one file per
-      area — after all the shell batches #21–#41 have landed (they land strictly in order)
+      area (xshell d73ce38, 2e54105, b91918e: 3,052 lines to 1,131, eleven new shell_*.cc
+      files plus shell_tiles.h and shell_taskbar_theme.h; what's left is putting it together)
 - [x] `sdk/xkit/src/widget.cc` (4,300 lines, every widget) into one file per widget family
       (xkit ddb65bb: nine files of 150–850 lines)
 - [ ] A `Spacer` honours flex grow and basis (it ignores them; Calendar works around it), with
