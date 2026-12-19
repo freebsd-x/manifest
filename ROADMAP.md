@@ -165,6 +165,9 @@ The values are in `sdk/xkit/docs/DESIGN.md`. Today the apps and shell type in 10
 - [ ] Shared components: main and secondary buttons, grouped Settings lists, fields with
       their error line, empty states; Settings and Files converted first
 - [ ] A monochrome icon set drawn by xkit in theme colours, replacing the emoji in the shell
+  - [x] Icons in four weights, picked by the text's own, and centred on its capitals; a heavier line never closes an icon's holes (2026-12-19; unit xrender icons; the rules are in `sdk/xkit/docs/DESIGN.md`, Icons)
+  - [ ] Layers (a fainter second part), icons that show a value (Wi-Fi, volume, battery), small motion
+  - [ ] Redraw the ones that hold back in bold (file, bed, rocket, showers, battery, thermometer)
       (they don't follow the theme and vanish where the emoji font is missing)
 - [ ] Each converted screen looked at in dark and light, the three accents, 100% and 200%,
       and with the screen reader; `contrast` and `layout-audit` cover the apps, not only the shell
