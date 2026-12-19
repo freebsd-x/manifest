@@ -28,15 +28,15 @@ Work that exists on one machine only is work that can be lost, and that others r
 
 ### 2. Used every day, and what's hit is fixed
 - [ ] The desktop starts at boot on the development machine (xsessiond enabled), and is what's used
-- [ ] A short log of what went wrong in use (`LIVE-CHECKLIST.md`, "What went wrong in use"), each entry closed by a fix **and a test that would have caught it**: started 2026-12-19 with 14; three still open
+- [ ] A short log of what went wrong in use (`LIVE-CHECKLIST.md`, "What went wrong in use"), each entry closed by a fix **and a test that would have caught it**: started 2026-12-19 with 14; two still open
 - [ ] Locked overnight: the screen stays dark (find what wakes it: the log now says, `[Idle] Woken by …`)
 - [ ] Locked 30 minutes and more, then unlocked: still to be checked
 
 *Done when:* a week of daily use adds nothing new to the log.
 
 ### 3. A test run can't hurt the live desktop
-- [ ] The compositor doesn't unlink a socket another compositor is listening on (it says so and stops)
-- [ ] A headless run never defaults to the live socket (`/tmp/freebsdx.sock`): it must be given its own
+- [x] The compositor doesn't unlink a socket another compositor is listening on (it says so and stops): checked before the seat or the screen is touched (`socket_claim.h`); only a dead socket is removed, never a file, and at the end only its own (2026-12-19; e2e socket-kept, unit socket_claim)
+- [x] A headless run never defaults to the live socket (`/tmp/freebsdx.sock`): it must be given its own; `tools/check.sh` and `scripts/runtime_smoke_test.sh` now take one (the smoke test used to `pkill` every freebsdx) (2026-12-19)
 - [ ] The same for anything else a second instance shares with the first (state files, the session's log)
 - [ ] Tests don't read the real computer: a headless desktop asks no pkg for updates (done: an
       update pending on the machine made shell-crash fail); look for the rest (Wi-Fi, weather, disks)
