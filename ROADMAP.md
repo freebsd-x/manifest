@@ -37,11 +37,17 @@ Work that exists on one machine only is work that can be lost, and that others r
 ### 3. A test run can't hurt the live desktop
 - [x] The compositor doesn't unlink a socket another compositor is listening on (it says so and stops): checked before the seat or the screen is touched (`socket_claim.h`); only a dead socket is removed, never a file, and at the end only its own (2026-12-19; e2e socket-kept, unit socket_claim)
 - [x] A headless run never defaults to the live socket (`/tmp/freebsdx.sock`): it must be given its own; `tools/check.sh` and `scripts/runtime_smoke_test.sh` now take one (the smoke test used to `pkill` every freebsdx) (2026-12-19)
-- [ ] The same for anything else a second instance shares with the first (state files, the session's log)
-- [ ] Tests don't read the real computer: a headless desktop asks no pkg for updates (done: an
-      update pending on the machine made shell-crash fail); look for the rest (Wi-Fi, weather, disks)
-- [ ] Tests pick free ports: the Mail scenario's fake server binds fixed ones, and two runs at
-      once collide ("Address already in use"); `assistant-chat` already binds port 0
+- [x] The same for anything else a second instance shares with the first (state files, the session's log):
+      fbx-startx runs one at a time (a lock: a second says so and touches nothing; it no longer
+      removes the socket); the GPU timings go to the session log, not `~/.freebsdx-perf.log`; the
+      Vulkan pipeline cache is per GPU and written whole (xserver 6aeb5e8)
+- [x] Tests don't read the real computer: a headless desktop asks no pkg for updates (done: an
+      update pending on the machine made shell-crash fail); look for the rest (Wi-Fi, weather, disks).
+      Headless: no weather fetched; Wi-Fi only read (scan, join, forget aren't sent); disks were
+      only listed; root actions were already refused (xserver 6aeb5e8)
+- [x] Tests pick free ports: the Mail scenario's fake server binds fixed ones, and two runs at
+      once collide ("Address already in use"); `assistant-chat` already binds port 0. Now the
+      fake server asks for free ones (scripts 3816104)
 - [x] Window tests wait for what they check, not for time: `taskbar-clicks` ("the window is at
       360") and `title-bar` ("at 1,0, not filling the screen") failed while two e2e runs shared
       the machine, and passed alone, twice. Now `locate_until` (title-bar, taskbar-clicks, snap),
