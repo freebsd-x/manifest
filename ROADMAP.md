@@ -363,10 +363,23 @@ What there is (2026-12-20):
   assumed). Its feature bits have Secure Simple Pairing, SCO with CVSD, transparent SCO
   data, and eSCO (EV3–EV5, EDR 2/3 Mb/s). It drops some devices' answers to extended
   inquiry (mode 2), the T13's among them: xblued asks for results with RSSI (mode 1)
-- No kernel changes needed so far: FreeBSD 15's `ng_hci`, `ng_l2cap` and `ng_btsocket`
-  carry pairing and A2DP as they are. xblued's reset leaves `ng_hci` "not ready" (every
+- Pairing and A2DP need no kernel change: FreeBSD 15's `ng_hci`, `ng_l2cap` and
+  `ng_btsocket` carry them as they are. xblued's reset leaves `ng_hci` "not ready" (every
   L2CAP connection refused) until the node is marked initialized again, as
   `rc.d/bluetooth` does: xblued does that now
+- The microphone (SCO) does need kernel work (found 2026-12-21):
+  - `rc.d/bluetooth` never wires the voice sockets to the adapter (`btsock_sco`):
+    connecting one gives "No route to host". xblued wires them now
+  - `ng_ubt` sets the voice interface's largest USB setting once, at attach, instead of
+    the one for the voice links open (as the USB Bluetooth spec and Linux have it): with
+    one link, its data came through misframed, and sending to the earbuds crashed the
+    adapter off the USB bus
+  - `ng_ubt` copies each USB frame's second SCO packet from the frame's start, not from
+    where the first ended: every packet began with its own header and lost its last 3
+    bytes. FreeBSD's stock driver can't have carried a headset microphone's audio
+  - Both fixed in a patched `ng_ubt` (about 170 lines, tested on the iMac, loaded by hand
+    for now; the patch not in a repo yet). To be offered to FreeBSD; till it's in a
+    release, FreeBSD-X would ship the module
 - `hcsecd` can't do Secure Simple Pairing, which current headsets expect: it stays off
   (xblued replaces it)
 - The T13 takes SBC up to bitpool 38 (44.1 kHz joint stereo) and has a second endpoint
@@ -378,16 +391,23 @@ Steps:
       (in xblued's device list, 0600), reconnecting with the key; only the device asked for
       may pair (2026-12-20)
 - [ ] 3. Listening. Done: our own SBC encoder (`sbc.h`, MIT, checked against ffmpeg's
-      decoder) and AVDTP (`avdtp.h`); a test tone played to the T13 (2026-12-20). Written,
-      tested against a fake sink, not yet on the T13: the compositor streams to a connected
-      paired audio device (`A2dpSource`, no root) and the default output moves to it while it
-      plays. Next: the live test (new xblued installed, a desktop with it), the output shown
-      in Quick Settings and Settings, the T13 reconnecting by itself out of its case, volume
-      (AVRCP absolute volume)
-- [ ] 4. The microphone: HFP, the RFCOMM handshake, then SCO audio (CVSD, 8 kHz) into a
-      recording the Assistant can use; first a test program, then compared with the built-in
-      microphone through whisper.cpp. To try after: mSBC (16 kHz) over eSCO, if ng_ubt's
-      transparent SCO data carries it (it may need a driver fix: the least tested path)
+      decoder) and AVDTP (`avdtp.h`); a test tone played to the T13 (2026-12-20); the
+      compositor streams to a connected paired audio device (`A2dpSource`, no root), the
+      default output moves to it while it plays, and it's in Quick Settings' and Settings'
+      output lists by its name. Installed: xblued (2026-12-21), and round2 has the desktop
+      side. xblued also drops a key the earbuds have forgotten (paired with a phone since)
+      and carries on when they connect to us by themselves. Next: the live test on the
+      desktop, the T13 reconnecting by itself out of its case, volume (AVRCP absolute
+      volume)
+- [ ] 4. The microphone. Done (2026-12-21, test program): SDP finds the T13's Hands-Free
+      channel; our HFP audio gateway (`hfp_ag.h`) does the handshake (its battery, gains,
+      and voice recognition, so its button can start the Assistant); a SCO link opens and,
+      with the patched `ng_ubt`, 8 kHz 16-bit speech arrives at the right rate. Open: the
+      samples come in one byte off (whole-stream, once; being traced). Next: the earbuds'
+      microphone as a desktop input ("bt:" and its address, as the output), the button's
+      AT+BVRA=1 to the Assistant and its end back (both agreed with the Assistant session),
+      then compared with the built-in microphone through whisper.cpp. To try after: mSBC
+      (16 kHz) over eSCO
 - Open: how well whisper.cpp hears 8 kHz call audio; whether the T13 keeps music playing
   while its microphone is in use (most earbuds drop to call quality for both)
 
