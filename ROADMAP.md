@@ -334,6 +334,41 @@ pushed with the user's OK.
   with a file still says it can't be shown; a download link on another site is first handed
   to a new process; zoomed SVG and canvas pictures are a little soft
 
+---
+
+### 14. Bluetooth audio: headphones and the headset microphone (xblued)
+Added 2026-12-20, at the user's request: their QCY T13 earbuds (Bluetooth 5.1, music and
+calls) for listening and for talking to the Assistant. Planned with the other session: it
+takes xblued and the sound service (steps 1–3), this one the microphone and the Assistant
+(step 4). Each step ends with a live test on the T13; root steps are the user's to run.
+
+What there is (2026-12-20):
+- The adapter is a Broadcom, HCI/LMP 2.1 (`ubt0`, not the Intel 8265 xblued's design
+  assumed). Its feature bits have Secure Simple Pairing, SCO with CVSD, transparent SCO
+  data, and eSCO (EV3–EV5, EDR 2/3 Mb/s)
+- xblued (`core/xserver/daemons/xblued`, design in `docs/xblued-design.md`) is phase 1 only:
+  power, discovery, the device list; tested headless, never on a real adapter, not installed
+- `hcsecd` can't do Secure Simple Pairing, which current headsets expect: it stays off
+  (xblued replaces it)
+- `virtual_oss_bluetooth` is installed; it has A2DP (AVDTP, SBC) only: music, no microphone.
+  Nothing on FreeBSD does the headset side (HFP)
+
+Steps:
+- [ ] 1. xblued on this Broadcom: power, discovery, the T13 found by its name
+- [ ] 2. Pairing: Secure Simple Pairing (Just Works: the T13 has no screen), link keys kept,
+      the T13 reconnecting when it's taken out of its case
+- [ ] 3. Listening: A2DP to the T13 through `virtual_oss` on a test device first, then a
+      sound output to choose (speakers or the T13) in Quick Settings and Settings
+- [ ] 4. The microphone: HFP, the RFCOMM handshake, then SCO audio (CVSD, 8 kHz) into a
+      recording the Assistant can use; first a test program, then compared with the built-in
+      microphone through whisper.cpp. To try after: mSBC (16 kHz) over eSCO, if ng_ubt's
+      transparent SCO data carries it
+- Open: how well whisper.cpp hears 8 kHz call audio; whether the T13 keeps music playing
+  while its microphone is in use (most earbuds drop to call quality for both)
+
+*Done when:* the T13 pairs from Settings, music plays through it, and a question asked into
+its microphone is answered by the Assistant, all after a reboot without a command typed.
+
 ## Completed
 
 - [x] DRM/KMS direct display server (no X11)
