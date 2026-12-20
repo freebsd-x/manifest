@@ -437,6 +437,28 @@ What it could become:
 
 *Done when:* (to be decided when it's started)
 
+---
+
+### 16. Each person's own desktop, as on Windows and macOS
+Added 2026-12-21, at the user's request ("it is our goal"). Today the desktop runs as
+whoever started it, and signing in as someone else only changes the name: their apps run
+as the first user, can read that user's files, and may use every root action. After this,
+the sign-in screen comes up at boot, and whoever signs in gets a desktop that is their own
+account. The design is core/xserver/docs/xsessiond-design.md §17.
+
+- [ ] The sign-in screen at boot, from xsessiond, as its own account (`xgreeter`)
+- [ ] The desktop as the person who signed in: their own processes, environment, files
+      and socket; the seat handed over from the sign-in screen
+- [ ] Signing out goes back to the sign-in screen; a restart keeps the same person; a
+      desktop that keeps crashing stops and leaves the text console
+- [ ] Root actions (Wi-Fi, updates, disks, accounts, time) for administrators only; anyone
+      else is told to ask an administrator
+- [ ] Later: switching user without signing out
+
+*Done when:* two accounts on the laptop, one an administrator and one not, each sign in at
+boot, see only their own files and settings, and the second can't do the first's root
+actions; Ctrl+Alt+F1 always reaches the text console.
+
 ## Completed
 
 - [x] DRM/KMS direct display server (no X11)
