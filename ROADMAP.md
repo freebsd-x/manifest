@@ -352,31 +352,42 @@ pushed with the user's OK.
 
 ### 14. Bluetooth audio: headphones and the headset microphone (xblued)
 Added 2026-12-20, at the user's request: their QCY T13 earbuds (Bluetooth 5.1, music and
-calls) for listening and for talking to the Assistant. Planned with the other session: it
-takes xblued and the sound service (steps 1–3), this one the microphone and the Assistant
-(step 4). Each step ends with a live test on the T13; root steps are the user's to run.
+calls) for listening and for talking to the Assistant. Who does it (since 2026-12-20, the
+user's choice): the "FreeBSD-x development" session all of it, xblued, sound and the
+microphone (steps 1–4); the Assistant session the Assistant's side, once the earbuds'
+microphone is an input like any other. Each step ends with a live test on the T13; root
+steps are the user's to run.
 
 What there is (2026-12-20):
 - The adapter is a Broadcom, HCI/LMP 2.1 (`ubt0`, not the Intel 8265 xblued's design
   assumed). Its feature bits have Secure Simple Pairing, SCO with CVSD, transparent SCO
-  data, and eSCO (EV3–EV5, EDR 2/3 Mb/s)
-- xblued (`core/xserver/daemons/xblued`, design in `docs/xblued-design.md`) is phase 1 only:
-  power, discovery, the device list; tested headless, never on a real adapter, not installed
+  data, and eSCO (EV3–EV5, EDR 2/3 Mb/s). It drops some devices' answers to extended
+  inquiry (mode 2), the T13's among them: xblued asks for results with RSSI (mode 1)
+- No kernel changes needed so far: FreeBSD 15's `ng_hci`, `ng_l2cap` and `ng_btsocket`
+  carry pairing and A2DP as they are. xblued's reset leaves `ng_hci` "not ready" (every
+  L2CAP connection refused) until the node is marked initialized again, as
+  `rc.d/bluetooth` does: xblued does that now
 - `hcsecd` can't do Secure Simple Pairing, which current headsets expect: it stays off
   (xblued replaces it)
-- `virtual_oss_bluetooth` is installed; it has A2DP (AVDTP, SBC) only: music, no microphone.
-  Nothing on FreeBSD does the headset side (HFP)
+- The T13 takes SBC up to bitpool 38 (44.1 kHz joint stereo) and has a second endpoint
+  (likely AAC, unused)
 
 Steps:
-- [ ] 1. xblued on this Broadcom: power, discovery, the T13 found by its name
-- [ ] 2. Pairing: Secure Simple Pairing (Just Works: the T13 has no screen), link keys kept,
-      the T13 reconnecting when it's taken out of its case
-- [ ] 3. Listening: A2DP to the T13 through `virtual_oss` on a test device first, then a
-      sound output to choose (speakers or the T13) in Quick Settings and Settings
+- [x] 1. xblued on this Broadcom: power, discovery, the T13 found by its name (2026-12-20)
+- [x] 2. Pairing: Secure Simple Pairing (Just Works: the T13 has no screen), link keys kept
+      (in xblued's device list, 0600), reconnecting with the key; only the device asked for
+      may pair (2026-12-20)
+- [ ] 3. Listening. Done: our own SBC encoder (`sbc.h`, MIT, checked against ffmpeg's
+      decoder) and AVDTP (`avdtp.h`); a test tone played to the T13 (2026-12-20). Written,
+      tested against a fake sink, not yet on the T13: the compositor streams to a connected
+      paired audio device (`A2dpSource`, no root) and the default output moves to it while it
+      plays. Next: the live test (new xblued installed, a desktop with it), the output shown
+      in Quick Settings and Settings, the T13 reconnecting by itself out of its case, volume
+      (AVRCP absolute volume)
 - [ ] 4. The microphone: HFP, the RFCOMM handshake, then SCO audio (CVSD, 8 kHz) into a
       recording the Assistant can use; first a test program, then compared with the built-in
       microphone through whisper.cpp. To try after: mSBC (16 kHz) over eSCO, if ng_ubt's
-      transparent SCO data carries it
+      transparent SCO data carries it (it may need a driver fix: the least tested path)
 - Open: how well whisper.cpp hears 8 kHz call audio; whether the T13 keeps music playing
   while its microphone is in use (most earbuds drop to call quality for both)
 
