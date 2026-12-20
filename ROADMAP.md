@@ -320,7 +320,9 @@ pushed with the user's OK.
       Ctrl+C and the menu's Copy; part of a field's text by drag, Shift+click and Shift+arrows,
       with Cut and Copy on it (2026-12-20, xweb 87f18a8; e2e `select`)
 - [ ] Print (Ctrl+P) through the print service, and Save as PDF
-- [ ] PDFs opened in the PDF viewer, not only downloaded
+- [x] PDFs opened in the PDF Viewer: a PDF gone to is kept in Downloads and opened there
+      once it's here; one sent as an attachment is only downloaded (2026-12-20, core 51e2086,
+      xkit 8830ea4, xweb 701367d; e2e `webpdf`)
 - [ ] A Settings page for it: default zoom, ask where to save, clear history and cookies
 - Open: an app that set a pointer shape doesn't set it again when the pointer comes back
   into its window from outside (every app, not only the Browser)
