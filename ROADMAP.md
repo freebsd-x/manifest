@@ -52,9 +52,9 @@ Work that exists on one machine only is work that can be lost, and that others r
 *Done when:* starting a second compositor by hand, with no environment set, leaves the first one working.
 
 ### 4. The log can be read after the fact
-- [ ] Every line carries the time (most have none: wakes couldn't be matched to input events)
+- [x] Every line carries the time (most have none: wakes couldn't be matched to input events): xlogd, one log per session with the shell and apps in it, the last 5 sessions kept; `xlogs` reads it (xserver 21ae83f)
 - [ ] What matters is said once, at a level: started, signed in, locked, woke (and why), crashed, restarted
-- [ ] Frame-by-frame lines (`FrameReady`, `Painting frame`) are off unless asked for: they are most of the log
+- [x] Frame-by-frame lines (`FrameReady`, `Painting frame`) are off unless asked for: they are most of the log (first frame only; `FBX_LOG_FRAMES=1`; xkit 2fde7f9)
 
 *Done when:* "what happened at 03:10?" can be answered from the log alone.
 
