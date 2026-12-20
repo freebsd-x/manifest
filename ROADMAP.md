@@ -319,7 +319,11 @@ pushed with the user's OK.
 - [x] Selecting text: a drag, a double-click's word, a triple-click's paragraph, Ctrl+A;
       Ctrl+C and the menu's Copy; part of a field's text by drag, Shift+click and Shift+arrows,
       with Cut and Copy on it (2026-12-20, xweb 87f18a8; e2e `select`)
-- [ ] Print (Ctrl+P) through the print service, and Save as PDF
+- [x] Print (Ctrl+P, or Print… in the menu) through the print service, and Save as PDF: laid
+      out again for the paper with the page's print rules, no line cut between pages, text
+      kept as text, backgrounds not printed, date, title, address and "1 / 3" on each page
+      (2026-12-20, xkit 50189ac, xweb 6fc3298; e2e `webprint`). Not yet: links in the PDF,
+      iframes, fixed headers on every page
 - [x] PDFs opened in the PDF Viewer: a PDF gone to is kept in Downloads and opened there
       once it's here; one sent as an attachment is only downloaded (2026-12-20, core 51e2086,
       xkit 8830ea4, xweb 701367d; e2e `webpdf`)
