@@ -369,6 +369,29 @@ Steps:
 *Done when:* the T13 pairs from Settings, music plays through it, and a question asked into
 its microphone is answered by the Assistant, all after a reboot without a command typed.
 
+---
+
+### 15. An AI server for the home (an idea, for when there's hardware for it)
+Added 2026-12-20, at the user's request, as an idea only: nothing is to be done until the
+user has a machine for it (a graphics card with enough memory for a bigger model). Like
+Apple's Private Cloud Compute on a small scale: what the Assistant can't do well on its own
+computer goes to a stronger one in the home, and still never leaves it.
+
+What works already, with no new code: the Assistant talks to any OpenAI-style server chosen
+in its Settings, one on the local network too (`llama-server` on that machine, the address
+`http://<its address>:8080/v1`); the desktop asks once before it may connect.
+
+What it could become:
+- Found by itself on the home network (mDNS), instead of an address typed in
+- Only the household's computers let in (a key each), and the connection encrypted (TLS)
+- Work split as Siri splits it: timers, volume and the like on the computer's own model,
+  harder questions to the server; and the server's model used when it's there, the local
+  one when it isn't (a laptop away from home)
+- Speech on the server too (whisper.cpp, Piper), for computers too slow for it
+- A FreeBSD-X package for the server machine: the models, the service, its key
+
+*Done when:* (to be decided when it's started)
+
 ## Completed
 
 - [x] DRM/KMS direct display server (no X11)
