@@ -42,9 +42,10 @@ Work that exists on one machine only is work that can be lost, and that others r
       update pending on the machine made shell-crash fail); look for the rest (Wi-Fi, weather, disks)
 - [ ] Tests pick free ports: the Mail scenario's fake server binds fixed ones, and two runs at
       once collide ("Address already in use"); `assistant-chat` already binds port 0
-- [ ] Window tests wait for what they check, not for time: `taskbar-clicks` ("the window is at
+- [x] Window tests wait for what they check, not for time: `taskbar-clicks` ("the window is at
       360") and `title-bar` ("at 1,0, not filling the screen") failed while two e2e runs shared
-      the machine, and passed alone, twice
+      the machine, and passed alone, twice. Now `locate_until` (title-bar, taskbar-clicks, snap),
+      and `tab-session`/`websettings` wait for the Browser's processes to end (scripts 49997fb)
 - [ ] Build folders configured before 2026-12-18 are `debug` (-O0), where `xweb js` takes ~120 s,
       exactly its timeout, and times out under load (38 s in `debugoptimized`, the default now):
       `meson configure out --buildtype=debugoptimized` in each, or a longer timeout for that test
@@ -53,7 +54,7 @@ Work that exists on one machine only is work that can be lost, and that others r
 
 ### 4. The log can be read after the fact
 - [x] Every line carries the time (most have none: wakes couldn't be matched to input events): xlogd, one log per session with the shell and apps in it, the last 5 sessions kept; `xlogs` reads it (xserver 21ae83f)
-- [ ] What matters is said once, at a level: started, signed in, locked, woke (and why), crashed, restarted
+- [x] What matters is said once, at a level: started, signed in, locked, woke (and why), crashed, restarted: `[event]` lines, `xlogs --events` (xserver 72baf13, include dfa8b83, xshell d29891f)
 - [x] Frame-by-frame lines (`FrameReady`, `Painting frame`) are off unless asked for: they are most of the log (first frame only; `FBX_LOG_FRAMES=1`; xkit 2fde7f9)
 
 *Done when:* "what happened at 03:10?" can be answered from the log alone.
