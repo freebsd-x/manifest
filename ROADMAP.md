@@ -309,14 +309,21 @@ pushed with the user's OK.
 - [x] Downloads: kept by the compositor (closing the tab doesn't end one), streamed to
       ~/Downloads with no size limit; the list (↓, Ctrl+J) with progress, Cancel, Open and
       Show in folder (2026-12-19, xweb 46e4f80; e2e `downloads`)
-- [ ] Bookmarks and history: Ctrl+D or a star in the address field, a favourites bar,
-      Ctrl+H, suggestions in the address field (history wants a file of the Browser's own:
-      AppSettings values are 215 bytes at most, 64 an app)
-- [ ] Selecting text on a page (drag, Ctrl+C, right-click Copy), and part of a field's text
-- [ ] Reopen a closed tab (Ctrl+Shift+T), and the session's tabs back on start
+- [x] Favourites and history: Ctrl+D or the star in the address field, the Favourites panel
+      (Ctrl+Shift+O, Ctrl+H) with search and Clear all, suggestions under the address field
+      from both; kept by the compositor's WebData service in ~/.freebsdx/browser (core b7c1b7c,
+      xweb e59ac6a; e2e `bookmarks`). Not yet: a favourites bar under the toolbar
+- [x] Reopen a closed tab (Ctrl+Shift+T), and the session's tabs back on start (web pages and
+      new tabs only); Alt+D and F6 to the address field, Esc puts it back; what's typed in it
+      comes before the page's own work (core 6be3496, xweb 0d271c4 and 5af00d2; e2e `tab-session`)
+- [x] Selecting text: a drag, a double-click's word, a triple-click's paragraph, Ctrl+A;
+      Ctrl+C and the menu's Copy; part of a field's text by drag, Shift+click and Shift+arrows,
+      with Cut and Copy on it (2026-12-20, xweb 87f18a8; e2e `select`)
 - [ ] Print (Ctrl+P) through the print service, and Save as PDF
 - [ ] PDFs opened in the PDF viewer, not only downloaded
 - [ ] A Settings page for it: default zoom, ask where to save, clear history and cookies
+- Open: an app that set a pointer shape doesn't set it again when the pointer comes back
+  into its window from outside (every app, not only the Browser)
 - Open: no "Save link as…" (downloads always go to Downloads: ask the user); a POST answered
   with a file still says it can't be shown; a download link on another site is first handed
   to a new process; zoomed SVG and canvas pictures are a little soft
