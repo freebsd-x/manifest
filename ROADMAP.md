@@ -59,9 +59,10 @@ Work that exists on one machine only is work that can be lost, and that others r
 *Done when:* starting a second compositor by hand, with no environment set, leaves the first one working.
 
 ### 4. The log can be read after the fact
-- [x] Every line carries the time (most have none: wakes couldn't be matched to input events): xlogd, one log per session with the shell and apps in it, the last 5 sessions kept; `xlogs` reads it (xserver 21ae83f)
-- [x] What matters is said once, at a level: started, signed in, locked, woke (and why), crashed, restarted: `[event]` lines, `xlogs --events` (xserver 72baf13, include dfa8b83, xshell d29891f)
+- [x] Every line carries the time (most have none: wakes couldn't be matched to input events): xlogd, one log per session with the shell and apps in it, the last 5 sessions kept; `xlog` reads it (xserver 21ae83f)
+- [x] What matters is said once, at a level: started, signed in, locked, woke (and why), crashed, restarted: `[event]` lines, `xlog --events` (xserver 72baf13, include dfa8b83, xshell d29891f)
 - [x] Frame-by-frame lines (`FrameReady`, `Painting frame`) are off unless asked for: they are most of the log (first frame only; `FBX_LOG_FRAMES=1`; xkit 2fde7f9)
+- [x] The computer's own record, beside each person's: the events and xsessiond (whose output was thrown away) also go through syslog to `/var/log/freebsdx.log` (root and wheel, kept by newsyslog); `xlog --system`. The reader is `xlog` now (was `xlogs`) (xserver fa8960e, include 19e9ea9, packaging f578344)
 
 *Done when:* "what happened at 03:10?" can be answered from the log alone.
 
@@ -77,6 +78,12 @@ The compositor already reports a handler that holds its loop too long (`slow XBu
 ### 6. Proven on a second machine
 Proven on an iMac (Radeon), and used daily on a ZenBook 13 laptop (Intel UHD 620, on our own
 `xdrm_intel`); the laptop's own parts are checked with `scripts/laptop/CHECKLIST.md`.
+- [x] The battery doesn't surprise: told at 20% and 10%, Battery Saver on by itself at 10% (off
+      again plugged in), and nearly empty it locks and sleeps a minute later unless plugged in;
+      time left and to full from the battery's own rate; charging and critical were misread
+      (FreeBSD's state is bits) (xserver fa8960e, xshell b08b482; e2e `battery`)
+- [ ] Three-finger swipes for the desktop: show the desktop, switch apps, all windows
+- [ ] Battery and plugged-in settings apart: screen off, sleep, brightness
 Graphics drivers are where it will break.
 - [ ] `scripts/laptop/CHECKLIST.md` run on the ZenBook; what fails, fixed
 - [ ] `packaging/ANOTHER-MACHINE.md` followed start to finish on an Intel and on a newer AMD machine
