@@ -25,7 +25,7 @@ test that would have caught it**; one without a test stays open. Newest last.
 |---|---|---|---|---|
 | 2026-12-17 | The wheel scrolled 15 times too far | One notch was taken as 7,500 px | xkit 675af28 | e2e WHEEL_NOTCH (scripts fbd762d) |
 | 2026-12-17 | The locked, dark screen woke every few minutes all night | A mouse trembling by one unit counted as a move | xserver 6b33d8e; the log says what woke it | e2e idle-lock (scripts d49dcf9). **Open**: not yet seen dark all night |
-| 2026-12-17 | The Installer in the launcher couldn't start | Listed before it was built | Installer 46fb352 | **Open**: no test yet |
+| 2026-12-17 | The Installer in the launcher couldn't start | Listed from an old copy left in its bundle | Installer 46fb352; xshell 737eea1 (only a program that can be run is listed) | Unit xshell app discovery (build 1270bb8) |
 | 2026-12-17 | A test run took the live desktop's socket and broke sign-in | A headless run defaulted to /tmp/freebsdx.sock, and the compositor removed whatever was there | xserver: a socket something answers on is never taken, and a headless run needs XBUS_SOCKET; check.sh and the smoke script take their own | e2e socket-kept (fails on the build before), unit socket_claim |
 | 2026-12-18 | Black screen, and only half of the pointer drawn | The arrow was drawn without its other half | xserver b8585a3 | The pointer arrow's unit test (build f1a9491) |
 | 2026-12-18 | Wi-Fi scanned round and round once its list was open | Every NetworkChanged asked for a new scan | xserver 5158460, xshell d3f9981 | e2e wifi-scan-once (scripts bdb01a7) |
