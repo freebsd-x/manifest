@@ -113,7 +113,7 @@ Accessibility.
 | Text Editor: find, replace, go to line, zoom, save prompts | Headless only (2026-12-15) | Ctrl+F, Ctrl+H, Ctrl+G, Ctrl+=; edit, then close the window: "Save changes?" |
 | A frozen app still closes (second close after 3 s) | Headless only (2026-12-15) | `kill -STOP` an edited Text Editor, close it twice 3 s apart |
 | Settings: Expander, Stepper, DatePicker widgets | Headless only | Settings pages using them look and work right |
-| fbx-screenshot (Settings > Developer access) | Confirmed 2026-12-15 | Turn the switch on, run `fbx-screenshot`: a PNG and a notification |
+| xscreenshot (Settings > Developer access) | Confirmed 2026-12-15 | Turn the switch on, run `xscreenshot`: a PNG and a notification |
 | Package Updates: looking for and installing a new FreeBSD-X | Not checked | Needs a package repository, which there isn't yet |
 | Network permission for an outside app | Headless only | An app from outside that lists hosts asks on its first connection; Don't Allow keeps it offline |
 | Clipboard History: Copy | Headless only | Copy two texts, press Copy on the older: it pastes whole, and the list stays |
