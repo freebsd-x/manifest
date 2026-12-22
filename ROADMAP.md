@@ -68,9 +68,19 @@ Work that exists on one machine only is work that can be lost, and that others r
 
 ### 5. Nothing blocks the desktop
 The compositor already reports a handler that holds its loop too long (`slow XBus handler`).
-- [ ] `com.freebsdx.SysLog` op 1: 76–190 ms, several times a session — off the loop
-- [ ] List the rest from a week's logs, and move each off the loop or make it quick
-- [ ] The network service's scan and connect threads broadcast when they finish: check they stay off the loop
+- [x] `com.freebsdx.SysLog` op 1: 76–190 ms, several times a session — off the loop, its lines kept
+      (xserver 6aec238; Disk, Network and Bluetooth too, each on a worker of its own). The e2e
+      runs fail if one of them is slow on the loop again (scripts c9e4f74).
+- [x] List the rest from a week's logs, and move each off the loop or make it quick. Left, each
+      seen once in a week: AppSettings Get 121 ms (as the desktop started), Shown 277 ms, Fetch
+      TabList 56/95 ms (in-memory work only), Audio SetVolume, Window op 1, BatteryHealth (86 ms
+      each); the machine busy, not slow code (reading every manifest, which identifying an app
+      does, measured: 1 ms). Lock Unlock 59–78 ms on every unlock is the password hash, slow on
+      purpose; unlocking changes the screen anyway, so it stays. Look again if one repeats.
+- [x] The network service's scan and connect threads broadcast when they finish: checked
+      (2026-12-22): the status (wpa_cli, ifconfig: ~90 ms) is read on that thread; the broadcast
+      holds the clients' lock only to send, each socket's send has its own lock and never
+      blocks (accepted non-blocking), and the GetStatus that follows is on the network worker.
 - [ ] Start to a usable taskbar: 0.58 s optimised (2.07 s at `-O0`); keep it under 1 s, measured in CI
 
 *Done when:* a week's logs have no `slow XBus handler` line.
