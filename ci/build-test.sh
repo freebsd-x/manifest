@@ -32,6 +32,17 @@ meson setup "$B" -Dtests=enabled "$@"
 echo "=== compile ==="
 meson compile -C "$B" -j "$(sysctl -n hw.ncpu)"
 
-echo "=== test (all but runtime) ==="
-meson test -C "$B" --no-rebuild --no-suite runtime --print-errorlogs \
+echo "=== test (all but runtime and startup) ==="
+meson test -C "$B" --no-rebuild --no-suite runtime --no-suite startup --print-errorlogs \
     --timeout-multiplier "$TIMEOUT" --num-processes "$(sysctl -n hw.ncpu)"
+
+# Start to a drawn taskbar (headless, on Mesa's lavapipe: mesa-dri). Said, not yet
+# failing the run: a VM's times have to be seen before a limit can hold there.
+# Not with the sanitizers, whose build is several times slower.
+if [ "$SAN" != --sanitize ]; then
+    echo "=== startup time (reported, not failing yet) ==="
+    if ! meson test -C "$B" --no-rebuild --suite startup --print-errorlogs; then
+        echo "::warning::startup time: over the limit or didn't run (see the log above)"
+    fi
+    grep -h "start to a drawn taskbar" "$B/meson-logs/testlog.txt" || true
+fi

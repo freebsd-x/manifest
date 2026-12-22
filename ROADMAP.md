@@ -81,7 +81,11 @@ The compositor already reports a handler that holds its loop too long (`slow XBu
       (2026-12-22): the status (wpa_cli, ifconfig: ~90 ms) is read on that thread; the broadcast
       holds the clients' lock only to send, each socket's send has its own lock and never
       blocks (accepted non-blocking), and the GetStatus that follows is on the network worker.
-- [ ] Start to a usable taskbar: 0.58 s optimised (2.07 s at `-O0`); keep it under 1 s, measured in CI
+- [ ] Start to a usable taskbar: 0.58 s optimised (2.07 s at `-O0`); keep it under 1 s, measured in CI.
+      The compositor logs "Taskbar drawn N ms after the desktop started" (the shell's first
+      frame); e2e `startup-time` and meson `startup time` hold the middle of three headless
+      starts under 1 s (734 ms on the iMac, lavapipe, 2026-12-22). CI runs it apart and only
+      warns until its VM's times are seen; then it fails the run.
 
 *Done when:* a week's logs have no `slow XBus handler` line.
 
