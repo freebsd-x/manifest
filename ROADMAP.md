@@ -81,11 +81,13 @@ The compositor already reports a handler that holds its loop too long (`slow XBu
       (2026-12-22): the status (wpa_cli, ifconfig: ~90 ms) is read on that thread; the broadcast
       holds the clients' lock only to send, each socket's send has its own lock and never
       blocks (accepted non-blocking), and the GetStatus that follows is on the network worker.
-- [ ] Start to a usable taskbar: 0.58 s optimised (2.07 s at `-O0`); keep it under 1 s, measured in CI.
+- [ ] Start to a usable taskbar: 0.58 s optimised (2.07 s at `-O0`); keep it under 1 s, measured locally.
       The compositor logs "Taskbar drawn N ms after the desktop started" (the shell's first
-      frame); e2e `startup-time` and meson `startup time` hold the middle of three headless
-      starts under 1 s (734 ms on the iMac, lavapipe, 2026-12-22). CI runs it apart and only
-      warns until its VM's times are seen; then it fails the run.
+      frame), so every real start shows it in the desktop's log; e2e `startup-time` and meson
+      `startup time` hold the middle of three headless starts under 1 s (734 ms on the iMac,
+      lavapipe, 2026-12-22). GitHub Actions is off in every repo (2026-12-19, by choice), so
+      the local test runs are the check; `ci/build-test.sh` keeps a warn-only step for it in
+      case CI comes back.
 
 *Done when:* a week's logs have no `slow XBus handler` line.
 
@@ -628,7 +630,7 @@ actions; Ctrl+Alt+F1 always reaches the text console.
 
 ### Build System & CI
 - [ ] **Meson subproject cleanup** — convert each `path=` repo into a proper `meson.build`-declared subproject with `dependency()` wrappers; eliminate duplicate include paths; add `meson test` target stubs for each subproject
-- [x] **CI pipeline** (`ci/build-test.sh`: debugoptimized build and tests, and a nightly sanitizer run) — GitHub Actions workflow: FreeBSD 15 runner via cross-compile or `vmactions/freebsd-vm`; build matrix (debug/release); `meson compile` + `meson test`; artifact upload of `.xpkg` bundles per app
+- [x] **CI pipeline** (`ci/build-test.sh`: debugoptimized build and tests, and a nightly sanitizer run; the GitHub Actions workflows are turned off since 2026-12-19, and the script runs the same on a developer machine) — GitHub Actions workflow: FreeBSD 15 runner via cross-compile or `vmactions/freebsd-vm`; build matrix (debug/release); `meson compile` + `meson test`; artifact upload of `.xpkg` bundles per app
 - [x] **Release packaging** (packs each app with the program just built; signing is optional, tagging isn't automatic) — `packaging/release.sh` that runs `xpkg pack` for every app, signs bundles, generates `catalog.json` for the package repository, and tags the manifest repo
 
 ### Performance
