@@ -106,7 +106,8 @@ Graphics drivers are where it will break.
 - [ ] What's found, fixed; the remote-test suite (`scripts/remote-test`) run against each
 - [ ] The port (`packaging/ports`) pins a 2026-12-15 snapshot. When `update.sh` moves it on,
       `pkg-plist` must gain `bin/assistant` and the Assistant's app files,
-      `libexec/freebsdx-update` and `share/freebsdx/hanja.txt` (else the package silently
+      `libexec/freebsdx-update`, `share/freebsdx/hanja.txt`, `share/freebsdx/locale/ko.lang`
+      and `share/freebsdx/fonts/` (NanumGothic, OFL.txt) (else the package silently
       leaves them out: no Assistant, no Hanja, no updating from the desktop), and the
       post-install `RM` of `freebsdx-*-smoke` can go (not installed since build 4973dd7)
 
