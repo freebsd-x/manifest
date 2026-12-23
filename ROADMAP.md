@@ -204,11 +204,12 @@ The values are in `sdk/xkit/docs/DESIGN.md`. Today the apps and shell type in 10
         Reduce Motion); the Welcome app's Wi-Fi list onto `iconAt` (it still uses wifi-1..3)
   - [ ] Redraw the ones that hold back in bold (file, bed, rocket, showers, battery, thermometer)
       (they don't follow the theme and vanish where the emoji font is missing)
-- [ ] Korean text that never depends on a package (today, with no Korean font installed,
-      every Hangul letter is drawn as nothing, in every app)
-  - [ ] Now: an open Korean font shipped with the desktop (Pretendard, Noto Sans KR or Nanum
-        Gothic, all SIL OFL), `ko-nanum-gothic` in the installer's packages, and a log warning
-        when Korean text has no font to draw with
+- [ ] Korean text that never depends on a package (before, with no Korean font installed,
+      every Hangul letter was drawn as nothing, in every app)
+  - [x] An open Korean font shipped with the desktop: NanumGothic Regular and Bold (SIL OFL),
+        in `share/freebsdx/fonts`, used only when the system has no font with Hangul; a log
+        warning when Korean text has no font at all (sdk/xrender/fonts)
+  - [ ] `ko-nanum-gothic` in the GUI installer's packages, when the installer is built
   - [ ] To consider: a Korean font of our own, in the weights the icons have. All 11,172
         syllables are needed; built by rule from the jamo (initial, vowel, final, as the icons
         are drawn from `icons.txt`) they come out uneven, as each jamo's shape changes with the
