@@ -215,8 +215,10 @@ The values are in `sdk/xkit/docs/DESIGN.md`. Today the apps and shell type in 10
         syllables are needed; built by rule from the jamo (initial, vowel, final, as the icons
         are drawn from `icons.txt`) they come out uneven, as each jamo's shape changes with the
         syllable it is in, so it would want a designer's hand per jamo set, not only code
-- [ ] Each converted screen looked at in dark and light, the three accents, 100% and 200%,
+- [x] Each converted screen looked at in dark and light, the three accents, 100% and 200%,
       and with the screen reader; `contrast` and `layout-audit` cover the apps, not only the shell
+      (2026-12-23: `layout-audit-200` in English and Korean, text that wraps; the screen
+      reader's role and state words and the compositor's own in Korean; the login screen)
 - [ ] Translucent panels as an option, on only when a graphics chip draws (not in software)
 
 Goes with item 9: an app moved to `build()` is moved to the tokens in the same change.
