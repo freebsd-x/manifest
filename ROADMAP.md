@@ -28,7 +28,7 @@ Work that exists on one machine only is work that can be lost, and that others r
 
 ### 2. Used every day, and what's hit is fixed
 - [ ] The desktop starts at boot on the development machine (xsessiond enabled), and is what's used
-- [x] A short log of what went wrong in use (`LIVE-CHECKLIST.md`, "What went wrong in use"), each entry closed by a fix **and a test that would have caught it**: started 2026-12-19 with 14; all closed (the last, the screen waking while locked overnight, on 2026-12-24)
+- [x] A short log of what went wrong in use (`LIVE-CHECKLIST.md`, "What went wrong in use"), each entry closed by a fix **and a test that would have caught it**: started 2026-12-19 with 14, now 15; all closed (the overnight wake on 2026-12-24)
 - [x] Locked overnight: the screen stays dark (2026-12-23/24: locked at 00:37, dark until the 06:10 restart;
       the log says what wakes it, `Screen on, woken by …`)
 - [ ] Locked 30 minutes and more, then unlocked: still to be checked (on 2026-12-23, 28 minutes locked,

@@ -37,6 +37,7 @@ test that would have caught it**; one without a test stays open. Newest last.
 | 2026-12-19 | The update notice was told again at each sign-in, and once as "0" | The count before the first check was announced | xserver 037703b, xshell a9b0c9b | e2e update-notice (scripts 5a1bb62) |
 | 2026-12-19 | Files opened inside a USB stick had no Eject; later it said the wrong "taken out" | The stick list came after the header was drawn; an old eject's words were kept | Files 225e999 | e2e phones (a second phone's Eject), sticks |
 | 2026-12-19 | The unit suite failed beside a build: font_atlas at 213 ms against 200 | Glyphs timed on a wall clock | xrender ceb5824 | font_atlas itself: ten runs at load 11, all pass |
+| 2026-12-23 | Settings' Bluetooth list stayed empty after Scan (the earbuds seemed not connected) | Scan emptied the list and nothing filled it again; the device list repeated its first device | Settings 3eeb942, xserver 9148b01, xshell 525aea8 | e2e bluetooth (scripts 6ca4af0; fails with the old Scan put back) |
 
 ## Session and seat
 
