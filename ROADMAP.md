@@ -28,9 +28,11 @@ Work that exists on one machine only is work that can be lost, and that others r
 
 ### 2. Used every day, and what's hit is fixed
 - [ ] The desktop starts at boot on the development machine (xsessiond enabled), and is what's used
-- [ ] A short log of what went wrong in use (`LIVE-CHECKLIST.md`, "What went wrong in use"), each entry closed by a fix **and a test that would have caught it**: started 2026-12-19 with 14; one still open (the screen waking while locked overnight)
-- [ ] Locked overnight: the screen stays dark (find what wakes it: the log now says, `[Idle] Woken by …`)
-- [ ] Locked 30 minutes and more, then unlocked: still to be checked
+- [x] A short log of what went wrong in use (`LIVE-CHECKLIST.md`, "What went wrong in use"), each entry closed by a fix **and a test that would have caught it**: started 2026-12-19 with 14; all closed (the last, the screen waking while locked overnight, on 2026-12-24)
+- [x] Locked overnight: the screen stays dark (2026-12-23/24: locked at 00:37, dark until the 06:10 restart;
+      the log says what wakes it, `Screen on, woken by …`)
+- [ ] Locked 30 minutes and more, then unlocked: still to be checked (on 2026-12-23, 28 minutes locked,
+      then unlocked at the second try: the first was refused as a wrong password)
 
 *Done when:* a week of daily use adds nothing new to the log.
 
@@ -125,8 +127,9 @@ a rebase by hand.
       files plus shell_tiles.h and shell_taskbar_theme.h; what's left is putting it together)
 - [x] `sdk/xkit/src/widget.cc` (4,300 lines, every widget) into one file per widget family
       (xkit ddb65bb: nine files of 150–850 lines)
-- [ ] A `Spacer` honours flex grow and basis (it ignores them; Calendar works around it), with
-      each app checked (a `ContainerWidget`'s padding, ignored the same way, was fixed: d5d339b)
+- [x] A `Spacer` honours flex grow and basis (xkit 19d9aeb: grow, basis and margin, as any widget's;
+      every app checked: only Settings' accounts row set them, and its Remove now sits at the right;
+      a `ContainerWidget`'s padding, ignored the same way, was fixed: d5d339b)
 - [ ] `core/wayland-bridge/src/wayland_bridge.cc` (4,100 lines) by protocol
 - [ ] The web engine's largest (`style.cc`, `layout.cc`, `xweb_view.cc`: 6,700–8,300 each)
       only if the Browser work asks for it: they're self-contained
