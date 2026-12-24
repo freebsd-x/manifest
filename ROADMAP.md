@@ -189,8 +189,9 @@ The values are in `sdk/xkit/docs/DESIGN.md`. Today the apps and shell type in 10
 - [x] An app can set a role, not a copy of its colour (`setColor(ThemeRole::TextSecondary)`),
       so it follows a switch of dark mode or accent; the shell's colours are roles, its blues
       the accent's (`accentText`, `accentFill`, `accentSubtle`), and `contrast` runs with each accent
-- [ ] Named spacing (4–32), radii (6, 12, pill) and text styles (caption 11 to largeTitle 24),
-      body text moving from 11 to 13
+- [x] Named spacing (4–32), radii (6, 12, pill) and text styles (caption 11 to largeTitle 24)
+      (xkit 602b78f: `space::`, `radius::`, `TextRole`, `textSize()`); body text 12 to 13 goes
+      with each app below
 - [x] A check that counts typed colours, sizes and radii in apps and the shell, failing when
       the count rises (`scripts/lint-design.py`, the unit test `design lint`, counts in
       `scripts/design-counts.txt`: on 2026-12-24, 567 colours, 741 sizes, 138 radii)
@@ -198,7 +199,14 @@ The values are in `sdk/xkit/docs/DESIGN.md`. Today the apps and shell type in 10
       shows each
   - [x] The shell's colours: 131 down to 6 (xshell 9e50595; the theme's new `hover` and `pressed`,
         xkit 465c4fb). Left: the sticky notes' five and the network chart's line, categories
-  - [ ] The shell's 197 sizes and 52 radii, once the named ones exist (the item above)
+  - [x] The shell's sizes and radii: 197 to 2 and 52 to 6 (xshell 30a36fb, 9fc8347). Left: the
+        two display numbers (34, 44) and the marks and thin bars (1.5–4)
+  - [x] Settings: 128 sizes to 1, its 5 colours and 4 radii to none (Settings b71ff9d)
+  - [x] Calendar and Mail: 82 colours to 2 (birthdays' and events' own), their sizes and radii
+        to none; both follow light mode now (Calendar 9324d33, Mail dbacdc6). On 2026-12-24
+        what's left is 353 colours, 373 sizes, 80 radii
+  - [ ] Next: DiskManager, Installer and FontManager's colours; the toolkit's own widgets
+        (ListTile's subtitle line and others), which the check doesn't count yet
 - [ ] Shared components: main and secondary buttons, grouped Settings lists, fields with
       their error line, empty states; Settings and Files converted first
 - [ ] A monochrome icon set drawn by xkit in theme colours, replacing the emoji in the shell
