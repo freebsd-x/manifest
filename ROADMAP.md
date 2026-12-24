@@ -194,9 +194,11 @@ The values are in `sdk/xkit/docs/DESIGN.md`. Today the apps and shell type in 10
 - [x] A check that counts typed colours, sizes and radii in apps and the shell, failing when
       the count rises (`scripts/lint-design.py`, the unit test `design lint`, counts in
       `scripts/design-counts.txt`: on 2026-12-24, 567 colours, 741 sizes, 138 radii)
-- [ ] Then the count brought down, app by app, with the shell first (131 colours, 197 sizes,
-      52 radii, mostly each new file's own small palette: `kWhite`, `kDim`, `kCard`, `kButton`;
-      its blues are already the accent's roles); `lint-design.py --list xshell` shows each
+- [ ] Then the count brought down, app by app, with the shell first; `lint-design.py --list xshell`
+      shows each
+  - [x] The shell's colours: 131 down to 6 (xshell 9e50595; the theme's new `hover` and `pressed`,
+        xkit 465c4fb). Left: the sticky notes' five and the network chart's line, categories
+  - [ ] The shell's 197 sizes and 52 radii, once the named ones exist (the item above)
 - [ ] Shared components: main and secondary buttons, grouped Settings lists, fields with
       their error line, empty states; Settings and Files converted first
 - [ ] A monochrome icon set drawn by xkit in theme colours, replacing the emoji in the shell
