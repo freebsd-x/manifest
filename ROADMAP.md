@@ -106,6 +106,14 @@ Graphics drivers are where it will break.
 - [ ] `scripts/laptop/CHECKLIST.md` run on the ZenBook; what fails, fixed
 - [ ] `packaging/ANOTHER-MACHINE.md` followed start to finish on an Intel and on a newer AMD machine
 - [ ] What's found, fixed; the remote-test suite (`scripts/remote-test`) run against each
+- [ ] The text console draws through xdrm, as Linux's fbcon does on a DRM driver's fbdev and
+      FreeBSD's drm-kmod does with vt_fb: xdrm gives vt(4) a framebuffer of its own instead of
+      the firmware's picture, so the console keeps working once a driver changes the mode or
+      the firmware's picture can't be kept (xdrm_intel first; on the iMac the console already
+      shares the firmware's mode). Done when: a VT switch and back, a panic message and sleep
+      from the console, on the iMac and the ZenBook; `set xdrm_*.skip=1` still boots without;
+      the iMac's VT switch (xdrm_radeon handing the firmware's mode back) never regresses on
+      the way. Laptop session; the lead reviews how the compositor gives the console back.
 - [ ] The port (`packaging/ports`) pins a 2026-12-15 snapshot. When `update.sh` moves it on,
       `pkg-plist` must gain `bin/assistant` and the Assistant's app files,
       `libexec/freebsdx-update`, `share/freebsdx/hanja.txt`, `share/freebsdx/locale/ko.lang`
