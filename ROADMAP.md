@@ -191,10 +191,12 @@ The values are in `sdk/xkit/docs/DESIGN.md`. Today the apps and shell type in 10
       the accent's (`accentText`, `accentFill`, `accentSubtle`), and `contrast` runs with each accent
 - [ ] Named spacing (4–32), radii (6, 12, pill) and text styles (caption 11 to largeTitle 24),
       body text moving from 11 to 13
-- [ ] A check that counts typed colours, sizes and radii in apps and the shell, failing when
-      the count rises; then the count brought down, app by app, with the shell first
-      (the shell, rewritten in #21–#41, has 137 left, mostly each new file's own small palette:
-      `kWhite`, `kDim`, `kCard`, `kButton`; its blues are already the accent's roles)
+- [x] A check that counts typed colours, sizes and radii in apps and the shell, failing when
+      the count rises (`scripts/lint-design.py`, the unit test `design lint`, counts in
+      `scripts/design-counts.txt`: on 2026-12-24, 567 colours, 741 sizes, 138 radii)
+- [ ] Then the count brought down, app by app, with the shell first (131 colours, 197 sizes,
+      52 radii, mostly each new file's own small palette: `kWhite`, `kDim`, `kCard`, `kButton`;
+      its blues are already the accent's roles); `lint-design.py --list xshell` shows each
 - [ ] Shared components: main and secondary buttons, grouped Settings lists, fields with
       their error line, empty states; Settings and Files converted first
 - [ ] A monochrome icon set drawn by xkit in theme colours, replacing the emoji in the shell
