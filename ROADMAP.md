@@ -120,12 +120,10 @@ Graphics drivers are where it will break.
       2026-12-25: in xdrm, off by default (`hw.xdrm.fbcon=1`); switching, reloading and a
       panic message pass in a bhyve VM with xdrm_fb, xdrm_intel only against the simulator.
       Left: the ZenBook, then on by default, then xdrm_radeon.
-- [ ] The port (`packaging/ports`) pins a 2026-12-15 snapshot. When `update.sh` moves it on,
-      `pkg-plist` must gain `bin/assistant` and the Assistant's app files,
-      `libexec/freebsdx-update`, `share/freebsdx/hanja.txt`, `share/freebsdx/locale/ko.lang`
-      and `share/freebsdx/fonts/` (NanumGothic, OFL.txt) (else the package silently
-      leaves them out: no Assistant, no Hanja, no updating from the desktop), and the
-      post-install `RM` of `freebsdx-*-smoke` can go (not installed since build 4973dd7)
+- [ ] The port (`packaging/ports`): pinned to 2026-12-25, with a complete `pkg-plist` (32
+      files were missing, `freebsdx-session` among them), the same post-install step as
+      `mkpkg.sh` (one file), and a note from `mkpkg.sh` when the list falls behind. It
+      configures from the GitHub sources alone. Left: a whole build of it, and poudriere
 
 *Done when:* the same package installs and passes the remote suite on three machines.
 
