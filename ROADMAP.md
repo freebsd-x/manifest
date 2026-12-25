@@ -566,8 +566,8 @@ library of the SDK on Vulkan, our own MIT code: meshes, cameras, lights, texture
 materials, glTF 2.0 models, and a widget that shows a scene in an app's window. It runs on
 the laptop's graphics card today and, slowly, drawn by the processor.
 
-- [ ] A device of its own, meshes, a camera, a light; pixel tests drawn by the processor
-- [ ] The scene widget and a demo app (Scene3D)
+- [x] A device of its own, meshes, a camera, a light; pixel tests drawn by the processor
+- [x] The scene widget and a demo app (Scene3D)
 - [ ] Materials and textures; glTF models; shadows and see-through parts
 - [ ] Animations and skins; a guide page and an app template
 

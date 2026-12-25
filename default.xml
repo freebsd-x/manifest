@@ -16,6 +16,7 @@
   <project name="xkit"           path="sdk/xkit"            />
   <project name="xrender"        path="sdk/xrender"         />
   <project name="xweb"           path="sdk/xweb"            />
+  <project name="x3d"            path="sdk/x3d"             />
   <project name="xshell"         path="core/xshell"         />
   <project name="xlogin"         path="core/xlogin"         />
   <project name="lockscreen"     path="core/lockscreen"     />
@@ -50,6 +51,7 @@
   <project name="MusicPlayer" path="apps/MusicPlayer.xapp" />
   <project name="Notes" path="apps/Notes.xapp" />
   <project name="PDFViewer" path="apps/PDFViewer.xapp" />
+  <project name="Scene3D" path="apps/Scene3D.xapp" />
   <project name="Settings" path="apps/Settings.xapp" />
   <project name="TaskManager" path="apps/TaskManager.xapp" />
   <project name="Terminal" path="apps/Terminal.xapp" />
