@@ -54,9 +54,12 @@ Work that exists on one machine only is work that can be lost, and that others r
       360") and `title-bar` ("at 1,0, not filling the screen") failed while two e2e runs shared
       the machine, and passed alone, twice. Now `locate_until` (title-bar, taskbar-clicks, snap),
       and `tab-session`/`websettings` wait for the Browser's processes to end (scripts 49997fb)
-- [ ] Build folders configured before 2026-12-18 are `debug` (-O0), where `xweb js` takes ~120 s,
+- [x] Build folders configured before 2026-12-18 are `debug` (-O0), where `xweb js` takes ~120 s,
       exactly its timeout, and times out under load (38 s in `debugoptimized`, the default now):
-      `meson configure out --buildtype=debugoptimized` in each, or a longer timeout for that test
+      `meson configure out --buildtype=debugoptimized` in each, or a longer timeout for that test.
+      Now 480 s for `xweb js` in a `debug` folder (xweb meson.build). On the development
+      machine on 2026-12-25 four were still `debug`: freebsd-x-next (`out`, `out-base`),
+      freebsd-x-shellback and freebsd-x-split (`out`); each is its owner's to reconfigure
 
 *Done when:* starting a second compositor by hand, with no environment set, leaves the first one working.
 
