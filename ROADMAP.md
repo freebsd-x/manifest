@@ -362,8 +362,8 @@ Steps:
       (2026-12-25: 62 of 62 checks on real mounts in a virtual machine; 46 of 46 on a real card in a USB reader, pulled out three times; all of it in `freebsd-x/xtfs`)
 - [ ] Files: format a stick as XTFS, and open one
 - [x] Then a kernel module (`xtfs.ko`, vfsops and vnodeops; 2026-12-25: 51 of 51 on a real card, 106 of 106 checks in a
-      virtual machine, on FreeBSD's kernel and on one with INVARIANTS and WITNESS). Left: a real
-      stick, NFS export, read-only to writable without an unmount, read-ahead
+      virtual machine, on FreeBSD's kernel and on one with INVARIANTS and WITNESS). Left:
+      NFS export, read-only to writable without an unmount, read-ahead
 - [ ] Other systems through `libxtfs`: Linux libfuse, macFUSE, WinFsp (and what case-sensitive
       names mean where the system's aren't)
 - `mount_xtfs` speaks to `/dev/fuse` from our own code: no libfuse (LGPL), so the tools stay MIT
