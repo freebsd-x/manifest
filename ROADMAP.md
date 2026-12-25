@@ -359,9 +359,11 @@ Steps:
 - [x] In user space first: `newfs_xtfs`, `fsck_xtfs` (bitmap, extents and checksums checked)
       and `mount_xtfs` over fusefs; tests that cut the power at every write of a commit
       (on an image), fill the disk, write very large files and clashing names
-      (2026-12-25: 39 of 39 checks on real mounts in a virtual machine; not in a repository yet)
+      (2026-12-25: 62 of 62 checks on real mounts in a virtual machine; not in a repository yet)
 - [ ] Files: format a stick as XTFS, and open one
-- [ ] Then a kernel module (`xtfs.ko`, vfsops and vnodeops) once the format is settled
+- [x] Then a kernel module (`xtfs.ko`, vfsops and vnodeops; 2026-12-25: 106 of 106 checks in a
+      virtual machine, on FreeBSD's kernel and on one with INVARIANTS and WITNESS). Left: a real
+      stick, NFS export, read-only to writable without an unmount, read-ahead
 - [ ] Other systems through `libxtfs`: Linux libfuse, macFUSE, WinFsp (and what case-sensitive
       names mean where the system's aren't)
 - `mount_xtfs` speaks to `/dev/fuse` from our own code: no libfuse (LGPL), so the tools stay MIT
