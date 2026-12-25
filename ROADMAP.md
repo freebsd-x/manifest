@@ -281,27 +281,36 @@ touches a disk itself.
       needs no network. Built by a script anyone can run; no `--mock`.
       Begun 2026-12-25: `packaging/make-live.sh` makes the stick without root, UEFI only;
       in a bhyve VM it starts to the sign-in screen, signs in and shows the desktop
-      (`test-live.sh`). Left: BIOS, signing in by itself, the Installer open, the
-      packages for installing, a smaller image (6 GB now), a start on a real computer.
-- [ ] **The questions**, one page each, Back on every one:
+      (`test-live.sh`). Since then: it signs "live" in by itself, lists the Installer, and
+      carries the 389 packages to install from (3 GB). Left: BIOS, the Installer opened by
+      itself, a start on a real computer, firmware for newer Intel Wi-Fi.
+- [x] **The questions**, one page each, Back on every one:
       language and keyboard; Wi-Fi (optional: only for updates afterwards); the disk
       (each by model, size and what's on it now; never the stick it booted from); name,
       user, password (and whether it's also root's); time zone (guessed, from the network
-      when there is one)
-- [ ] **One clear warning before anything is written:** the disk's model and size, "everything
+      when there is one). (No Wi-Fi page yet; the time zone isn't guessed.)
+- [x] **One clear warning before anything is written:** the disk's model and size, "everything
       on it will be erased", and Install / Go Back. Nothing touches the disk before it.
 - [ ] **The install:** whole disk, GPT, ZFS (UFS as a choice; encryption with GELI as a
       choice), boot loader for UEFI and BIOS; base sets, then the FreeBSD-X package from the
       stick; the user made, in `wheel` and `video`; `xsessiond` and the login screen enabled.
       Progress by step, with the log a click away; on failure, what failed in words and
-      the log saved to the stick
-- [ ] **Done:** Restart; the stick can be taken out; first boot reaches the login screen
+      the log saved to the stick.
+      2026-12-25: whole disk, GPT, ZFS, UEFI, by `xinstalld` with `pkg --rootdir` from the
+      stick's packages (not bsdinstall); the language and keyboard chosen are the installed
+      system's. Left: BIOS, UFS and GELI as choices, the log saved to the stick, and the
+      clock: the installed system takes the computer's clock as UTC, wrong after Windows
+      until the network sets it.
+- [x] **Done:** Restart; the stick can be taken out; first boot reaches the login screen
 - [ ] **Tests:** a dry-run helper (it writes the installerconfig and reports made-up
       progress, touching no disk) for desktop tests of every page, Back, the warning and a
       failure; a unit test that the installerconfig is right for each choice; the real
       thing installed in a bhyve VM by a script (`scripts/install-test`), booted, and the
-      login screen checked, before each release
-- [ ] The open fault (the Installer in the launcher couldn't start, 2026-12-17) gets its test;
+      login screen checked, before each release.
+      2026-12-25: all there but in other places: `FBX_INSTALL_DRY` and the `installer` e2e,
+      `install_plan_test`, and `packaging/test-install.sh` (passed in bhyve: installed,
+      started from the disk alone, sign-in screen, signed in, desktop).
+- [x] The open fault (the Installer in the launcher couldn't start, 2026-12-17) gets its test;
       the Installer is listed again only on the live image
 - [ ] **A recovery partition** (as macOS Recovery), added 2026-12-19 at the user's request.
       The installer's live image, about 1 GB, on a partition of its own that the installer
@@ -318,6 +327,9 @@ touches a disk itself.
       update); Ethernet as it comes. The update tool refreshes the partition only after the
       new version has booted once, so one bad update can't break both. Tested in the same
       bhyve VM as the install: each choice, and the start after two failed boots.
+      Begun 2026-12-25, not on main yet: the boot menu entry and the failed-start count,
+      the Recovery app (github.com/freebsd-x/Recovery, empty still) with its root helper,
+      and the partition's making; releases and its download will be GitHub Releases.
       Not planned: recovery from the firmware over the internet with an empty disk (Macs can,
       their firmware does it; PCs mostly can't, and iPXE is GPL): a stick from `make-usb.sh`
       is the answer there.
