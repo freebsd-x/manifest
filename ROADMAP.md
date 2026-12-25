@@ -243,7 +243,10 @@ The values are in `sdk/xkit/docs/DESIGN.md`. Today the apps and shell type in 10
   - [x] An open Korean font shipped with the desktop: NanumGothic Regular and Bold (SIL OFL),
         in `share/freebsdx/fonts`, used only when the system has no font with Hangul; a log
         warning when Korean text has no font at all (sdk/xrender/fonts)
-  - [ ] `ko-nanum-gothic` in the GUI installer's packages, when the installer is built
+  - [x] Korean fonts on a system the installer made, with no network: nothing more to add.
+        The desktop's package brings NanumGothic and X Hangul itself and depends on
+        `noto-sans-kr`, which is among the stick's 389 packages (2026-12-25; checked in the
+        installed system of the virtual machine test: `pkg check -d -a` clean)
   - [ ] To consider: a Korean font of our own, in the weights the icons have. All 11,172
         syllables are needed; built by rule from the jamo (initial, vowel, final, as the icons
         are drawn from `icons.txt`) they come out uneven, as each jamo's shape changes with the
