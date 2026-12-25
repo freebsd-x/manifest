@@ -33,8 +33,10 @@ Work that exists on one machine only is work that can be lost, and that others r
 - [x] A short log of what went wrong in use (`LIVE-CHECKLIST.md`, "What went wrong in use"), each entry closed by a fix **and a test that would have caught it**: started 2026-12-19 with 14, now 15; all closed (the overnight wake on 2026-12-24)
 - [x] Locked overnight: the screen stays dark (2026-12-23/24: locked at 00:37, dark until the 06:10 restart;
       the log says what wakes it, `Screen on, woken by …`)
-- [ ] Locked 30 minutes and more, then unlocked: still to be checked (on 2026-12-23, 28 minutes locked,
-      then unlocked at the second try: the first was refused as a wrong password)
+- [x] Locked 30 minutes and more, then unlocked (the ZenBook's own log, 2026-12-25: locked 1 hour
+      53 minutes, and 46 minutes with the lid closed; each time unlocked seconds after waking, with
+      no "Unlock refused" line, so at the first try. On 2026-12-23, after 28 minutes, the first
+      try had been refused as a wrong password)
 
 *Done when:* a week of daily use adds nothing new to the log.
 
