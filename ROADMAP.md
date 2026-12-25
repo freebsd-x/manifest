@@ -276,19 +276,19 @@ app in both themes.
 Added 2026-12-19, at the user's request. Today FreeBSD-X goes on an installed FreeBSD
 (`packaging/ANOTHER-MACHINE.md`: FreeBSD first, then the package by hand). The aim: boot
 a USB stick, see the desktop, click Install, answer five questions, restart into
-FreeBSD-X. What's there: `apps/Installer.xapp` is a 343-line mock-up (its pages, and the
-disks from `kern.disks`; it installs nothing, and is out of the launcher);
-`packaging/make-iso.sh` and `make-usb.sh` are old (FreeBSD 15.0, a `--mock` mode).
+FreeBSD-X. `packaging/make-live.sh` makes the stick (it replaced the old `make-iso.sh`
+and `make-usb.sh`), and `packaging/test-installer.sh` installs from it in a virtual
+machine and starts what was installed.
 
-How it's split: the app only asks and shows. A small root helper (`xinstalld`, started
-on the live image only, spoken to over the seat's socket) does the work, through
-`bsdinstall`'s scripted mode (base system, BSD licence): it writes the installerconfig
-from the answers, runs it, and reports each step. The app stays in Capsicum and never
-touches a disk itself.
-- [ ] **The live image.** `make-usb.sh` (and `make-iso.sh`) build a FreeBSD 15.x image
-      that boots (UEFI and BIOS) straight to the FreeBSD-X desktop as a guest, with the
-      Installer open, and carries the base sets and the FreeBSD-X package, so installing
-      needs no network. Built by a script anyone can run; no `--mock`.
+How it's split: the app only asks and shows. A small root helper (`xinstalld`, on the
+live stick only, started by xsessiond) makes the partitions and the ZFS pool, installs
+FreeBSD, the desktop and the Wi-Fi firmware from the packages on the stick, and reports
+each step. What it does is a plan (`install_plan.h`), checked by unit tests. The app
+stays in Capsicum and never touches a disk itself.
+- [ ] **The live image.** `make-live.sh` builds a FreeBSD 15.x image that boots (UEFI
+      today; BIOS too in the end) straight to the FreeBSD-X desktop as a guest, with the
+      Installer open, and carries FreeBSD's and FreeBSD-X's packages, so installing needs
+      no network. Built by a script anyone can run; no `--mock`.
       Begun 2026-12-25: `packaging/make-live.sh` makes the stick without root, UEFI only;
       in a bhyve VM it starts to the sign-in screen, signs in and shows the desktop
       (`test-live.sh`). Since then: it signs "live" in by itself, lists the Installer, and
@@ -344,12 +344,12 @@ touches a disk itself.
       the Recovery app (github.com/freebsd-x/Recovery, empty still) with its root helper,
       and the partition's making; releases and its download will be GitHub Releases.
       Not planned: recovery from the firmware over the internet with an empty disk (Macs can,
-      their firmware does it; PCs mostly can't, and iPXE is GPL): a stick from `make-usb.sh`
+      their firmware does it; PCs mostly can't, and iPXE is GPL): a stick from `make-live.sh`
       is the answer there.
 - Later, not in this step: keeping another system on the disk (dual boot), installing
   from the running desktop to a second disk, choosing apps to install.
 
-*Done when:* on the iMac's spare disk and in a VM, a stick made by `make-usb.sh` installs
+*Done when:* on the iMac's spare disk and in a VM, a stick made by `make-live.sh` installs
 FreeBSD-X with nothing typed outside the Installer, and the first boot reaches the login
 screen.
 
