@@ -213,8 +213,14 @@ The values are in `sdk/xkit/docs/DESIGN.md`. Today the apps and shell type in 10
   - [x] Calendar and Mail: 82 colours to 2 (birthdays' and events' own), their sizes and radii
         to none; both follow light mode now (Calendar 9324d33, Mail dbacdc6). On 2026-12-24
         what's left is 353 colours, 373 sizes, 80 radii
-  - [ ] Next: DiskManager, Installer and FontManager's colours; the toolkit's own widgets
-        (ListTile's subtitle line and others), which the check doesn't count yet
+  - [x] The toolkit's own widgets on named sizes and radii, and the check counts them now
+        (xkit 9054ecf); menus, drop-down lists, tooltips and dialogs on a raised card with an
+        edge and shadow (xkit 53d89d4); buttons and menu rows lit under the pointer (xkit
+        aca0859, xserver f4e031d)
+  - [x] Disk Manager, Installer and Font Manager: 87 colours and 48 sizes to none, but for
+        the Installer's five display headings (DiskManager c83d181, Installer 4f2fb97,
+        FontManager cb0c1ea). On 2026-12-25 what's left is 303 colours, 331 sizes, 80 radii
+  - [ ] Next: the remaining apps, largest count first (`lint-design.py` lists them)
 - [ ] Shared components: main and secondary buttons, grouped Settings lists, fields with
       their error line, empty states; Settings and Files converted first
 - [ ] A monochrome icon set drawn by xkit in theme colours, replacing the emoji in the shell
