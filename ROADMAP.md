@@ -541,6 +541,55 @@ account. The design is core/xserver/docs/xsessiond-design.md §17.
 boot, see only their own files and settings, and the second can't do the first's root
 actions; Ctrl+Alt+F1 always reaches the text console.
 
+### 17. Drawing on the iMac's graphics card (Radeon 3D in xdrm_radeon)
+Added 2026-12-25, at the user's request. The iMac's Radeon HD 6770M shows the screen
+through our driver, but everything is drawn by the processor. Its copy engine was tried on
+the machine (kernel/xdrm docs/radeon.md, step 5) and is no faster than the processor, so
+the desktop isn't built on it. The 3D engine needs AMD's firmware files: free to pass on,
+not open source, kept as files of their own beside our MIT code. The desktop keeps drawing
+with the processor whenever a step here fails.
+
+- [ ] The firmware loaded and the 3D engine started from a test boot; one command run and
+      its result read back
+- [ ] In the kernel driver: buffers the card can use, its page table, commands taken from
+      programs and checked, interrupts and "done" signals
+- [ ] Mesa's own driver for this card on top of it, unchanged, as with xdrm_intel
+- [ ] The desktop on it: Mesa has OpenGL for this card and no Vulkan, so either Vulkan
+      over OpenGL or an OpenGL path in the compositor and toolkit; chosen by measuring
+
+*Done when:* the iMac's desktop draws on the Radeon, moving a window and scrolling use less
+of the processor than they do drawn by it, and a card that stops leaves the desktop running.
+
+### 18. A 3D engine for apps and games (x3d)
+Added 2026-12-25, at the user's request; built by the "Building a web browser" session. A
+library of the SDK on Vulkan, our own MIT code: meshes, cameras, lights, textures and
+materials, glTF 2.0 models, and a widget that shows a scene in an app's window. It runs on
+the laptop's graphics card today and, slowly, drawn by the processor.
+
+- [ ] A device of its own, meshes, a camera, a light; pixel tests drawn by the processor
+- [ ] The scene widget and a demo app (Scene3D)
+- [ ] Materials and textures; glTF models; shadows and see-through parts
+- [ ] Animations and skins; a guide page and an app template
+
+*Done when:* the demo app shows a glTF model turning, in a window among the others, on the
+laptop's graphics card and drawn by the processor, and only its own part of the window is
+redrawn while it plays.
+
+### 19. A 2D canvas for apps
+Added 2026-12-25, at the user's request. The toolkit draws rectangles, pictures and text;
+an app that wants anything else (a chart, a drawing, a game's board) fills a picture by
+itself and hands it over. A canvas of the SDK, our own MIT code, draws for it.
+
+- [ ] Paths: lines, curves and arcs, filled and stroked, with joins, caps and dashes
+- [ ] Fills: one colour, gradients along a line and round a point, a picture as a pattern
+- [ ] Transforms (move, turn, scale), clipping to a path, layers with opacity
+- [ ] Text and pictures on the canvas, placed by the same transforms
+- [ ] A canvas widget that redraws only what the app says changed; pixel tests
+- [ ] Charts in Task Manager and the drawing in Notes or Image Viewer moved onto it
+
+*Done when:* an app draws a chart and a freehand drawing with it and no pixel code of its
+own, the same on a graphics card and drawn by the processor.
+
 ## Completed
 
 - [x] DRM/KMS direct display server (no X11)
