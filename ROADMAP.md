@@ -14,20 +14,22 @@ because daily use showed it missing. In order:
 
 ### 1. Everything finished is on main
 Work that exists on one machine only is work that can be lost, and that others rebase onto blind.
-- [ ] round2 (windows, the taskbar, Super opens the launcher, brightness kept across a restart;
+- [x] round2 (windows, the taskbar, Super opens the launcher, brightness kept across a restart;
       then the wheel's speed, the wake reason, Ctrl+Space) — tested, pushed
-- [ ] shell-restart (a shell that crashes or freezes is started again, windows kept) — rebased, tested, pushed
-- [ ] whole-messages (messages arrive whole; frozen-shell watch; `buildtype=debugoptimized` by default) — rebased, tested, pushed
-- [ ] The shell batches #21–#41 (the Start menu, Quick Settings, widgets board, snap layouts, Welcome and
+- [x] shell-restart (a shell that crashes or freezes is started again, windows kept) — rebased, tested, pushed
+- [x] whole-messages (messages arrive whole; frozen-shell watch; `buildtype=debugoptimized` by default) — rebased, tested, pushed
+- [x] The shell batches #21–#41 (the Start menu, Quick Settings, widgets board, snap layouts, Welcome and
       more) — each rebased onto the above and pushed once it has its pictures and the user's OK.
       With them: Wi-Fi shows as connected after a scan (the scan-done broadcast was empty), and
       the taskbar's app icons are drawn again (decoded before the shell's sandbox)
-- [ ] The Browser's animation and redraw fixes (an idle tab uses far less processor), then its tabs
+      (2026-12-18, up to xserver 6239143 and xshell 716597d; used daily since)
+- [x] The Browser's animation and redraw fixes (an idle tab uses far less processor), then its tabs (2026-12-18, xweb cd1594e)
 
 *Done when:* no workspace on the development machine is ahead of `origin/main`, and the nightly run is green on it.
 
 ### 2. Used every day, and what's hit is fixed
-- [ ] The desktop starts at boot on the development machine (xsessiond enabled), and is what's used
+- [x] The desktop starts at boot on the development machine (xsessiond enabled), and is what's used
+      (the ZenBook, since 2026-12-21: the sign-in screen comes up by itself)
 - [x] A short log of what went wrong in use (`LIVE-CHECKLIST.md`, "What went wrong in use"), each entry closed by a fix **and a test that would have caught it**: started 2026-12-19 with 14, now 15; all closed (the overnight wake on 2026-12-24)
 - [x] Locked overnight: the screen stays dark (2026-12-23/24: locked at 00:37, dark until the 06:10 restart;
       the log says what wakes it, `Screen on, woken by …`)
@@ -103,8 +105,11 @@ Proven on an iMac (Radeon), and used daily on a ZenBook 13 laptop (Intel UHD 620
       again plugged in), and nearly empty it locks and sleeps a minute later unless plugged in;
       time left and to full from the battery's own rate; charging and critical were misread
       (FreeBSD's state is bits) (xserver fa8960e, xshell b08b482; e2e `battery`)
-- [ ] Three-finger swipes for the desktop: show the desktop, switch apps, all windows
-- [ ] Battery and plugged-in settings apart: screen off, sleep, brightness
+- [x] Three-finger swipes for the desktop: show the desktop, switch apps, all windows (2026-12-21,
+      xserver f786d7f and 1c247c9, xshell 9a28de8; e2e `swipes`; by hand on the ZenBook: the checklist)
+- [x] Battery and plugged-in settings apart: screen off, sleep, brightness (2026-12-21, xserver
+      6ebc2b1, Settings 0972867; e2e `power-each`; by hand on the ZenBook: the checklist)
+
 Graphics drivers are where it will break.
 - [ ] `scripts/laptop/CHECKLIST.md` run on the ZenBook; what fails, fixed
 - [ ] `packaging/ANOTHER-MACHINE.md` followed start to finish on an Intel and on a newer AMD machine
@@ -118,8 +123,10 @@ Graphics drivers are where it will break.
       the iMac's VT switch (xdrm_radeon handing the firmware's mode back) never regresses on
       the way. Laptop session; the lead reviews how the compositor gives the console back.
       2026-12-25: in xdrm, off by default (`hw.xdrm.fbcon=1`); switching, reloading and a
-      panic message pass in a bhyve VM with xdrm_fb, xdrm_intel only against the simulator.
-      Left: the ZenBook, then on by default, then xdrm_radeon.
+      panic message pass in a bhyve VM with xdrm_fb. On the ZenBook (xdrm_intel) the same day:
+      sharp text, there and back twice, the lid, and one sleep of 2 minutes, with no driver
+      errors; it stays on there. Left: a panic message on the ZenBook, then on by default for
+      Intel, then xdrm_radeon.
 - [ ] The port (`packaging/ports`): pinned to 2026-12-25, with a complete `pkg-plist` (32
       files were missing, `freebsdx-session` among them), the same post-install step as
       `mkpkg.sh` (one file), and a note from `mkpkg.sh` when the list falls behind. It
@@ -522,20 +529,24 @@ What it could become:
 ---
 
 ### 16. Each person's own desktop, as on Windows and macOS
-Added 2026-12-21, at the user's request ("it is our goal"). Today the desktop runs as
-whoever started it, and signing in as someone else only changes the name: their apps run
-as the first user, can read that user's files, and may use every root action. After this,
+Added 2026-12-21, at the user's request ("it is our goal"). Before it, the desktop ran as
+whoever started it, and signing in as someone else only changed the name: their apps ran
+as the first user, could read that user's files, and might use every root action. Now
 the sign-in screen comes up at boot, and whoever signs in gets a desktop that is their own
-account. The design is core/xserver/docs/xsessiond-design.md §17.
+account. In use on the ZenBook since 2026-12-21, with two people. The design is core/xserver/docs/xsessiond-design.md §17.
 
-- [ ] The sign-in screen at boot, from xsessiond, as its own account (`xgreeter`)
-- [ ] The desktop as the person who signed in: their own processes, environment, files
+- [x] The sign-in screen at boot, from xsessiond, as its own account (`xgreeter`) (2026-12-21,
+      xserver 50ba7ad; e2e `own-desktop`)
+- [x] The desktop as the person who signed in: their own processes, environment, files
       and socket; the seat handed over from the sign-in screen
-- [ ] Signing out goes back to the sign-in screen; a restart keeps the same person; a
+- [x] Signing out goes back to the sign-in screen; a restart keeps the same person; a
       desktop that keeps crashing stops and leaves the text console
-- [ ] Root actions (Wi-Fi, updates, disks, accounts, time) for administrators only; anyone
-      else is told to ask an administrator
-- [ ] Later: switching user without signing out
+- [x] Root actions (Wi-Fi, updates, disks, accounts, time) for administrators only; anyone
+      else is told to ask an administrator (xserver 95a7627; e2e `root-asks`)
+- [x] Switching user without signing out: up to three desktops, the ones behind silent
+      (2026-12-22, xserver be756e9, 75025fb and f0adea5; e2e `switch-user`)
+- [ ] By hand: the second person, a standard account, is told "Ask an administrator" when they
+      try a root action
 
 *Done when:* two accounts on the laptop, one an administrator and one not, each sign in at
 boot, see only their own files and settings, and the second can't do the first's root
