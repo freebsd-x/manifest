@@ -126,10 +126,12 @@ fontTools (MIT, Python) writes them, at the cost of a Python step in the build.
 1. **A test sheet first** (done 2026-12-25: `sdk/xrender/tools/font_sheet`, below): one page that draws the 2,350 KS X 1001 syllables and a
    Latin pangram in the four weights, from whatever font is chosen. It's how any font will
    be judged here, ours or another, and it's useful now.
-2. **Latin in monoline** (one to two weeks): letter skeletons in a text file like
+2. **Latin in monoline** (done with X Hangul 0.6, 2026-12-25: `sdk/xrender/hangul/latin.txt`, ASCII,
+   Western European letters and kerning) (one to two weeks): letter skeletons in a text file like
    `icons.txt`, built by an extended `icon_font` (side-bearings, overshoot), a–z, A–Z, 0–9
    and basic punctuation. Judged on the test sheet beside DejaVu and Inter.
-3. **Hangul from 8/4/4 sets** (two to four weeks): the 344 jamo as skeletons, all 11,172
+3. **Hangul from 8/4/4 sets** (X Hangul 0.6, 2026-12-25: `sdk/xrender/hangul`, all 11,172 from
+   rules and one or two forms of each jamo a place, and the check, `hangul_check`) (two to four weeks): the 344 jamo as skeletons, all 11,172
    composed, then a check that finds the uneven syllables (each one's ink and middle
    against its row's) and lists the worst.
 4. **A designer's review**: the sets redrawn where the check and the eye disagree, more sets
