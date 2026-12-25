@@ -149,7 +149,8 @@ a rebase by hand.
 - [x] A `Spacer` honours flex grow and basis (xkit 19d9aeb: grow, basis and margin, as any widget's;
       every app checked: only Settings' accounts row set them, and its Remove now sits at the right;
       a `ContainerWidget`'s padding, ignored the same way, was fixed: d5d339b)
-- [ ] `core/wayland-bridge/src/wayland_bridge.cc` (4,100 lines) by protocol
+- [x] `core/wayland-bridge/src/wayland_bridge.cc` (4,100 lines) by protocol (2026-12-26: nine
+      files, the largest of 844 lines)
 - [ ] The web engine's largest (`style.cc`, `layout.cc`, `xweb_view.cc`: 6,700–8,300 each)
       only if the Browser work asks for it: they're self-contained
 
@@ -340,9 +341,14 @@ stays in Capsicum and never touches a disk itself.
       update); Ethernet as it comes. The update tool refreshes the partition only after the
       new version has booted once, so one bad update can't break both. Tested in the same
       bhyve VM as the install: each choice, and the start after two failed boots.
-      Begun 2026-12-25, not on main yet: the boot menu entry and the failed-start count,
-      the Recovery app (github.com/freebsd-x/Recovery, empty still) with its root helper,
-      and the partition's making; releases and its download will be GitHub Releases.
+      2026-12-26: the installer makes the partition (3 GB, on disks of 20 GB and more), with
+      "Recovery" in the boot menu; it starts by itself after two starts that failed. The
+      Recovery app and its root helper (`xrecoverd`) check the disk, go back to an earlier
+      version and set a new password, after an administrator's password. Tested in bhyve by
+      `packaging/test-installer.sh`, four starts: installed, two failures made up, repaired
+      by itself in Recovery, started again. Left: a real computer; reinstalling (written, but
+      nothing to download until there's a release on GitHub Releases); copying files to a
+      stick, erasing, a terminal; refreshing the partition after an update; its Wi-Fi.
       Not planned: recovery from the firmware over the internet with an empty disk (Macs can,
       their firmware does it; PCs mostly can't, and iPXE is GPL): a stick from `make-live.sh`
       is the answer there.

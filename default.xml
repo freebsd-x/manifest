@@ -51,6 +51,7 @@
   <project name="MusicPlayer" path="apps/MusicPlayer.xapp" />
   <project name="Notes" path="apps/Notes.xapp" />
   <project name="PDFViewer" path="apps/PDFViewer.xapp" />
+  <project name="Recovery" path="apps/Recovery.xapp" />
   <project name="Scene3D" path="apps/Scene3D.xapp" />
   <project name="Settings" path="apps/Settings.xapp" />
   <project name="TaskManager" path="apps/TaskManager.xapp" />
