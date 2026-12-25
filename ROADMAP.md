@@ -282,13 +282,14 @@ touches a disk itself.
       Begun 2026-12-25: `packaging/make-live.sh` makes the stick without root, UEFI only;
       in a bhyve VM it starts to the sign-in screen, signs in and shows the desktop
       (`test-live.sh`). Since then: it signs "live" in by itself, lists the Installer, and
-      carries the 389 packages to install from (3 GB). Left: BIOS, the Installer opened by
-      itself, a start on a real computer, firmware for newer Intel Wi-Fi.
+      carries the 389 packages to install from (3 GB), and the Installer is open when the
+      desktop comes up. Left: BIOS, a start on a real computer, firmware for newer Wi-Fi
+      cards.
 - [x] **The questions**, one page each, Back on every one:
       language and keyboard; Wi-Fi (optional: only for updates afterwards); the disk
       (each by model, size and what's on it now; never the stick it booted from); name,
       user, password (and whether it's also root's); time zone (guessed, from the network
-      when there is one). (No Wi-Fi page yet; the time zone isn't guessed.)
+      when there is one). (No Wi-Fi page yet; the time zone starts from the language's country.)
 - [x] **One clear warning before anything is written:** the disk's model and size, "everything
       on it will be erased", and Install / Go Back. Nothing touches the disk before it.
 - [ ] **The install:** whole disk, GPT, ZFS (UFS as a choice; encryption with GELI as a
@@ -298,9 +299,9 @@ touches a disk itself.
       the log saved to the stick.
       2026-12-25: whole disk, GPT, ZFS, UEFI, by `xinstalld` with `pkg --rootdir` from the
       stick's packages (not bsdinstall); the language and keyboard chosen are the installed
-      system's. Left: BIOS, UFS and GELI as choices, the log saved to the stick, and the
-      clock: the installed system takes the computer's clock as UTC, wrong after Windows
-      until the network sets it.
+      system's; where Windows was, the computer's clock is taken as local time, as Windows
+      kept it. Left: BIOS, UFS and GELI as choices; the log is on the stick
+      (/var/log/freebsdx-install.log), not yet a click away.
 - [x] **Done:** Restart; the stick can be taken out; first boot reaches the login screen
 - [ ] **Tests:** a dry-run helper (it writes the installerconfig and reports made-up
       progress, touching no disk) for desktop tests of every page, Back, the warning and a
@@ -308,7 +309,7 @@ touches a disk itself.
       thing installed in a bhyve VM by a script (`scripts/install-test`), booted, and the
       login screen checked, before each release.
       2026-12-25: all there but in other places: `FBX_INSTALL_DRY` and the `installer` e2e,
-      `install_plan_test`, and `packaging/test-install.sh` (passed in bhyve: installed,
+      `install_plan_test`, and `packaging/test-installer.sh` (passed in bhyve: installed,
       started from the disk alone, sign-in screen, signed in, desktop).
 - [x] The open fault (the Installer in the launcher couldn't start, 2026-12-17) gets its test;
       the Installer is listed again only on the live image
