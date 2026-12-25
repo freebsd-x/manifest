@@ -117,6 +117,9 @@ Graphics drivers are where it will break.
       from the console, on the iMac and the ZenBook; `set xdrm_*.skip=1` still boots without;
       the iMac's VT switch (xdrm_radeon handing the firmware's mode back) never regresses on
       the way. Laptop session; the lead reviews how the compositor gives the console back.
+      2026-12-25: in xdrm, off by default (`hw.xdrm.fbcon=1`); switching, reloading and a
+      panic message pass in a bhyve VM with xdrm_fb, xdrm_intel only against the simulator.
+      Left: the ZenBook, then on by default, then xdrm_radeon.
 - [ ] The port (`packaging/ports`) pins a 2026-12-15 snapshot. When `update.sh` moves it on,
       `pkg-plist` must gain `bin/assistant` and the Assistant's app files,
       `libexec/freebsdx-update`, `share/freebsdx/hanja.txt`, `share/freebsdx/locale/ko.lang`
@@ -277,6 +280,10 @@ touches a disk itself.
       that boots (UEFI and BIOS) straight to the FreeBSD-X desktop as a guest, with the
       Installer open, and carries the base sets and the FreeBSD-X package, so installing
       needs no network. Built by a script anyone can run; no `--mock`.
+      Begun 2026-12-25: `packaging/make-live.sh` makes the stick without root, UEFI only;
+      in a bhyve VM it starts to the sign-in screen, signs in and shows the desktop
+      (`test-live.sh`). Left: BIOS, signing in by itself, the Installer open, the
+      packages for installing, a smaller image (6 GB now), a start on a real computer.
 - [ ] **The questions**, one page each, Back on every one:
       language and keyboard; Wi-Fi (optional: only for updates afterwards); the disk
       (each by model, size and what's on it now; never the stick it booted from); name,
