@@ -430,7 +430,8 @@ pushed with the user's OK.
 - [x] PDFs opened in the PDF Viewer: a PDF gone to is kept in Downloads and opened there
       once it's here; one sent as an attachment is only downloaded (2026-12-20, core 51e2086,
       xkit 8830ea4, xweb 701367d; e2e `webpdf`)
-- [ ] A Settings page for it: default zoom, ask where to save, clear history and cookies
+- [x] A Settings page for it (the panel's third part): the search engine, default zoom, ask
+      where to save, clear history and cookies (e2e `websettings`; its notes wrap, xweb 8f4f7b0)
 - Open: an app that set a pointer shape doesn't set it again when the pointer comes back
   into its window from outside (every app, not only the Browser)
 - Open: no "Save link as…" (downloads always go to Downloads: ask the user); a POST answered
@@ -560,7 +561,7 @@ the desktop isn't built on it. The 3D engine needs AMD's firmware files: free to
 not open source, kept as files of their own beside our MIT code. The desktop keeps drawing
 with the processor whenever a step here fails.
 
-- [ ] The firmware loaded and the 3D engine started from a test boot; one command run and
+- [x] The firmware loaded and the 3D engine started from a test boot; one command run and
       its result read back
 - [ ] In the kernel driver: buffers the card can use, its page table, commands taken from
       programs and checked, interrupts and "done" signals
