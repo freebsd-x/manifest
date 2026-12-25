@@ -332,15 +332,16 @@ screen.
 
 ---
 
-### 12. XFAT: a light exchange file system of our own (MIT)
-Added 2026-12-19, at the user's request, to be considered later. exFAT's drivers on FreeBSD
-are GPL and its patents are licensed around Linux (OIN); XFAT is a format of our own instead,
-FAT in name and simplicity only, not compatible with exFAT on disk, and made to survive a
+### 12. XTFS, the X Transfer File System: a light exchange file system of our own (MIT)
+Added 2026-12-19, at the user's request, to be considered later;
+started 2026-12-25, and called XFAT until then. exFAT's drivers on FreeBSD
+are GPL and its patents are licensed around Linux (OIN); XTFS is a format of our own instead,
+as simple as FAT, not compatible with FAT32 or exFAT on disk, and made to survive a
 stick pulled out or the power cut. (Cameras, phones and TVs will still write FAT32 or exFAT:
 reading those stays a separate question.)
 
 Design (v0.1 draft, 4 KB blocks):
-- Two superblocks, A and B, written in turn (ping-pong): magic `XFATv1\0\0`, version,
+- Two superblocks, A and B, written in turn (ping-pong): magic `XTFSv1\0\0`, version,
   block size, a generation counted up at each commit, total and free blocks, where the
   bitmap and the root directory are, CRC32C. Mounting takes the valid one with the higher
   generation. Metadata checksummed (CRC32C), no full journal.
@@ -352,20 +353,21 @@ Design (v0.1 draft, 4 KB blocks):
   no up-case table. Owner and group overridable at mount (`-o uid=,gid=`).
 
 Steps:
-- [ ] A spec (`docs/xfat.md`): every structure byte by byte, and how a commit is ordered so
+- [x] A spec (`docs/xtfs.md`): every structure byte by byte, and how a commit is ordered so
       a cut at any point leaves either the old state or the new one
-- [ ] `libxfat`: the core in plain C/C++, no OS in it, under MIT
-- [ ] In user space first: `newfs_xfat`, `fsck_xfat` (bitmap, extents and checksums checked)
-      and `mount_xfat` over fusefs; tests that cut the power at every write of a commit
+- [x] `libxtfs`: the core in plain C, no OS in it, under MIT
+- [x] In user space first: `newfs_xtfs`, `fsck_xtfs` (bitmap, extents and checksums checked)
+      and `mount_xtfs` over fusefs; tests that cut the power at every write of a commit
       (on an image), fill the disk, write very large files and clashing names
-- [ ] Files: format a stick as XFAT, and open one
-- [ ] Then a kernel module (`xfat.ko`, vfsops and vnodeops) once the format is settled
-- [ ] Other systems through `libxfat`: Linux libfuse, macFUSE, WinFsp (and what case-sensitive
+      (2026-12-25: 39 of 39 checks on real mounts in a virtual machine; not in a repository yet)
+- [ ] Files: format a stick as XTFS, and open one
+- [ ] Then a kernel module (`xtfs.ko`, vfsops and vnodeops) once the format is settled
+- [ ] Other systems through `libxtfs`: Linux libfuse, macFUSE, WinFsp (and what case-sensitive
       names mean where the system's aren't)
-- To check first: fusefs from our own code (FreeBSD's `/dev/fuse`) or libfuse (LGPL), so that
-  XFAT's tools stay MIT; that the name XFAT isn't taken
+- `mount_xtfs` speaks to `/dev/fuse` from our own code: no libfuse (LGPL), so the tools stay MIT
+- To check before it's published: that the name XTFS isn't taken
 
-*Done when:* a stick formatted XFAT on FreeBSD-X is read and written on FreeBSD-X and one
+*Done when:* a stick formatted XTFS on FreeBSD-X is read and written on FreeBSD-X and one
 other system, and the power-cut test never leaves it unreadable or with a file that's wrong.
 
 ---
