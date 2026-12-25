@@ -286,8 +286,10 @@ touches a disk itself.
       in a bhyve VM it starts to the sign-in screen, signs in and shows the desktop
       (`test-live.sh`). Since then: it signs "live" in by itself, lists the Installer, and
       carries the 389 packages to install from (3 GB), and the Installer is open when the
-      desktop comes up. Left: BIOS, a start on a real computer, firmware for newer Wi-Fi
-      cards.
+      desktop comes up. Firmware for newer Wi-Fi cards (Intel iwlwifi, Realtek rtw88 and
+      rtw89, MediaTek mt76, Qualcomm ath10k) is on the stick and installed to the disk
+      (2026-12-25, virtual machine: 394 packages installed; no such card tried). Left: BIOS,
+      a start on a real computer.
 - [x] **The questions**, one page each, Back on every one:
       language and keyboard; Wi-Fi (optional: only for updates afterwards); the disk
       (each by model, size and what's on it now; never the stick it booted from); name,
