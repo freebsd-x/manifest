@@ -250,6 +250,7 @@ The values are in `sdk/xkit/docs/DESIGN.md`. Today the apps and shell type in 10
         syllables are needed; built by rule from the jamo (initial, vowel, final, as the icons
         are drawn from `icons.txt`) they come out uneven, as each jamo's shape changes with the
         syllable it is in, so it would want a designer's hand per jamo set, not only code
+        (studied 2026-12-25, with an English font too: `OWN-FONTS.md`)
 - [x] Each converted screen looked at in dark and light, the three accents, 100% and 200%,
       and with the screen reader; `contrast` and `layout-audit` cover the apps, not only the shell
       (2026-12-23: `layout-audit-200` in English and Korean, text that wraps; the screen
