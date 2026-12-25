@@ -22,6 +22,7 @@
 
   <!-- ── Kernel ───────────────────────────────────────────────────────── -->
   <project name="xdrm"           path="kernel/xdrm"         />
+  <project name="xtfs"           path="kernel/xtfs"         />
   <project name="ng_ubt"         path="kernel/ng_ubt"       />
 
   <!-- ── Services ─────────────────────────────────────────────────────── -->

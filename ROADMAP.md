@@ -370,8 +370,10 @@ Steps:
       and `mount_xtfs` over fusefs; tests that cut the power at every write of a commit
       (on an image), fill the disk, write very large files and clashing names
       (2026-12-25: 62 of 62 checks on real mounts in a virtual machine; 46 of 46 on a real card in a USB reader, pulled out three times; all of it in `freebsd-x/xtfs`)
-- [ ] Files: format a stick as XTFS, and open one
-- [x] Then a kernel module (`xtfs.ko`, vfsops and vnodeops; 2026-12-25: 51 of 51 on a real card, 106 of 106 checks in a
+- [x] Format a stick as XTFS (in Disk Manager, not from Files), and open one, by the root
+      service (2026-12-25: 56 of 56 checks in a virtual machine; not yet on a real stick)
+- [ ] An XTFS stick's name where sticks are listed (its size is shown)
+- [x] Then a kernel module (`xtfs.ko`, vfsops and vnodeops; 2026-12-25: 51 of 51 on a real card, 115 of 115 checks in a
       virtual machine, on FreeBSD's kernel and on one with INVARIANTS and WITNESS). Left:
       NFS export, read-only to writable without an unmount, read-ahead
 - [ ] Other systems through `libxtfs`: Linux libfuse, macFUSE, WinFsp (and what case-sensitive
