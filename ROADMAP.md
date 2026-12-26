@@ -409,7 +409,8 @@ Steps:
       (2026-12-25: 62 of 62 checks on real mounts in a virtual machine; 46 of 46 on a real card in a USB reader, pulled out three times; all of it in `freebsd-x/xtfs`)
 - [x] Format a stick as XTFS (in Disk Manager, not from Files), and open one, by the root
       service (2026-12-25: 56 of 56 checks in a virtual machine; not yet on a real stick)
-- [ ] An XTFS stick's name where sticks are listed (its size is shown)
+- [x] An XTFS stick's name where sticks are listed (2026-12-26; root reads it, `disk.name`; not
+      yet on a real stick: the next package)
 - [x] Then a kernel module (`xtfs.ko`, vfsops and vnodeops; 2026-12-25: 51 of 51 on a real card, 115 of 115 checks in a
       virtual machine, on FreeBSD's kernel and on one with INVARIANTS and WITNESS). Left:
       NFS export, read-only to writable without an unmount, read-ahead
