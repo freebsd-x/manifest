@@ -135,7 +135,7 @@ Graphics drivers are where it will break.
       sharp text, there and back twice, the lid, and one sleep of 2 minutes, with no driver
       errors; it stays on there. Left: a panic message on the ZenBook, then on by default for
       Intel, then xdrm_radeon.
-- [ ] The port (`packaging/ports`): pinned to the 202612261505 package (2026-12-26), with a complete `pkg-plist` (32
+- [ ] The port (`packaging/ports`): pinned to the 202612261945 package (2026-12-26), with a complete `pkg-plist` (32
       files were missing, `freebsdx-session` among them), the same post-install step as
       `mkpkg.sh` (one file), and a note from `mkpkg.sh` when the list falls behind. It
       configures from the GitHub sources alone. Left: a whole build of it, and poudriere
