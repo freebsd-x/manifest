@@ -116,6 +116,10 @@ Proven on an iMac (Radeon), and used daily on a ZenBook 13 laptop (Intel UHD 620
 
 Graphics drivers are where it will break.
 - [ ] `scripts/laptop/CHECKLIST.md` run on the ZenBook; what fails, fixed
+      (Its log answers three of the fifteen, 2026-12-26: the lid, asleep and awake four
+      times; dark by itself, 36 times, woken only by a key or the lid; Bluetooth earbuds
+      paired and playing. By hand still: the battery, sleep from the menu, the keys, an
+      external screen, the touchpad, headphones, Wi-Fi off and on, battery against plugged in)
 - [ ] `packaging/ANOTHER-MACHINE.md` followed start to finish on an Intel and on a newer AMD machine
 - [ ] What's found, fixed; the remote-test suite (`scripts/remote-test`) run against each
 - [ ] The text console draws through xdrm, as Linux's fbcon does on a DRM driver's fbdev and
@@ -131,7 +135,7 @@ Graphics drivers are where it will break.
       sharp text, there and back twice, the lid, and one sleep of 2 minutes, with no driver
       errors; it stays on there. Left: a panic message on the ZenBook, then on by default for
       Intel, then xdrm_radeon.
-- [ ] The port (`packaging/ports`): pinned to 2026-12-25, with a complete `pkg-plist` (32
+- [ ] The port (`packaging/ports`): pinned to the 202612261002 package (2026-12-26), with a complete `pkg-plist` (32
       files were missing, `freebsdx-session` among them), the same post-install step as
       `mkpkg.sh` (one file), and a note from `mkpkg.sh` when the list falls behind. It
       configures from the GitHub sources alone. Left: a whole build of it, and poudriere
