@@ -656,6 +656,18 @@ itself and hands it over. A canvas of the SDK, our own MIT code, draws for it.
 - [x] The charts in Task Manager moved onto it (2026-12-26)
 - [x] The drawing in Image Viewer (pen, arrow, box) moved onto it (2026-12-26)
 - [x] Out of the toolkit into `sdk/x2d`; `xkit/painter.h` keeps the old names (2026-12-26)
+- [ ] Drawn by the graphics card, on Vulkan (added 2026-12-26, at the user's request). Today
+      the processor fills a picture and the card only shows it, which is enough for charts
+      and pen strokes but not for a large canvas redrawn every frame (a 2D game). The same
+      Painter API on a second back end, as Flutter's Impeller does it:
+  - [ ] Paths cut into triangles, filled and stroked by shaders built with the system; one
+        colour, gradients and patterns
+  - [ ] Clips and layers on the card (stencil, pictures drawn off screen); text from the
+        toolkit's glyph atlas
+  - [ ] The canvas widget draws straight into the window's frame, with no picture between
+  - [ ] The processor's drawing stays, as the reference and as the fallback: pixel tests
+        compare the two, and a machine without a card draws as today
+  - [ ] Measured: a full-window canvas at 60 frames a second on the laptop's card
 
 *Done when:* an app draws a chart and a freehand drawing with it and no pixel code of its
 own, the same on a graphics card and drawn by the processor.
