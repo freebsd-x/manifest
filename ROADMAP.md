@@ -633,7 +633,8 @@ the laptop's graphics card today and, slowly, drawn by the processor.
       normals and glow, with smaller copies made here; PNG and JPEG files
 - [x] glTF 2.0 models, .gltf and .glb (2026-12-26): shapes, materials, nodes, cameras;
       what a file has that isn't shown yet is listed, not guessed
-- [ ] Shadows; cut-out alpha; a glTF model opened in the demo app
+- [x] Shadows from one sun, and cut-out alpha for leaves and fences (2026-12-26)
+- [ ] A glTF model opened in the demo app (a file chooser, a sample model); glTF lights
 - [ ] Animations and skins; a guide page and an app template
 
 *Done when:* the demo app shows a glTF model turning, in a window among the others, on the
