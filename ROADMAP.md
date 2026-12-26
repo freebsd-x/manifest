@@ -328,9 +328,13 @@ stays in Capsicum and never touches a disk itself.
       /var/log/freebsdx-install.log), and the time zone page asks whether the computer's
       own clock keeps local time, for where no Windows gives it away.
       A failed try's log is kept beside the next one's (.1).
-      Left: UFS and GELI as choices; BIOS (the boot code is put on the disk but was never
-      tried, and FreeBSD's loader there shows no graphics), and until then the installer
-      saying so on such a computer before anything is erased.
+      2026-12-26: "Encrypt the disk" on the page where the disk is chosen (GELI, swap too;
+      the loader asks for its password at each start, and Recovery before anything else),
+      passed in bhyve with `packaging/test-installer.sh -e`. The installer says so on a
+      computer with a BIOS, before anything is erased.
+      Left: UFS as a choice; changing the disk's password in Settings (`geli setkey`); BIOS
+      (the boot code is put on the disk but was never tried, and FreeBSD's loader there
+      shows no graphics).
 - [x] **Done:** Restart; the stick can be taken out; first boot reaches the login screen
 - [ ] **Tests:** a dry-run helper (it writes the installerconfig and reports made-up
       progress, touching no disk) for desktop tests of every page, Back, the warning and a
