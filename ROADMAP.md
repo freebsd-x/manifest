@@ -636,7 +636,8 @@ the laptop's graphics card today and, slowly, drawn by the processor.
 - [x] Shadows from one sun, and cut-out alpha for leaves and fences (2026-12-26)
 - [x] glTF lamps (2026-12-26)
 - [ ] A glTF model opened in the demo app (written; to be built, tried and shown)
-- [ ] Animations and skins; a guide page and an app template
+- [x] Animations of nodes: keyframes for place, turn and size, read from glTF (2026-12-26)
+- [ ] Skins (shapes bent by bones) and morph targets; a guide page and an app template
 
 *Done when:* the demo app shows a glTF model turning, in a window among the others, on the
 laptop's graphics card and drawn by the processor, and only its own part of the window is
