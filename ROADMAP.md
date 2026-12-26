@@ -663,10 +663,12 @@ itself and hands it over. A canvas of the SDK, our own MIT code, draws for it.
       the processor fills a picture and the card only shows it, which is enough for charts
       and pen strokes but not for a large canvas redrawn every frame (a 2D game). The same
       Painter API on a second back end, as Flutter's Impeller does it:
-  - [ ] Paths cut into triangles, filled and stroked by shaders built with the system; one
-        colour, gradients and patterns
-  - [ ] Clips and layers on the card (stencil, pictures drawn off screen); text from the
-        toolkit's glyph atlas
+  - [x] Paths cut into triangles, filled and stroked by shaders built with the system; one
+        colour, gradients and patterns (2026-12-27: `x2d/drawing.h` keeps what a Painter
+        drew, `x2d/gpu.h` draws it; tried on the processor's Vulkan only so far)
+  - [x] Clips and layers on the card (stencil, pictures drawn off screen); text as lines
+        kept as pictures, which with the app's own pictures stay on the card between
+        frames (2026-12-27; not from the toolkit's glyph atlas)
   - [ ] The canvas widget draws straight into the window's frame, with no picture between
   - [ ] The processor's drawing stays, as the reference and as the fallback: pixel tests
         compare the two, and a machine without a card draws as today
