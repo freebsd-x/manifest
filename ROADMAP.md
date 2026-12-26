@@ -91,6 +91,8 @@ The compositor already reports a handler that holds its loop too long (`slow XBu
       holds the clients' lock only to send, each socket's send has its own lock and never
       blocks (accepted non-blocking), and the GetStatus that follows is on the network worker.
 - [ ] Start to a usable taskbar: 0.58 s optimised (2.07 s at `-O0`); keep it under 1 s, measured locally.
+      (The ZenBook's log, 2026-12-25 and 26: 0.52 to 0.57 s; 0.9 to 1.5 s only at the first
+      start after a package was installed, fonts and graphics read anew.)
       The compositor logs "Taskbar drawn N ms after the desktop started" (the shell's first
       frame), so every real start shows it in the desktop's log; e2e `startup-time` and meson
       `startup time` hold the middle of three headless starts under 1 s (734 ms on the iMac,
@@ -245,7 +247,8 @@ The values are in `sdk/xkit/docs/DESIGN.md`. Today the apps and shell type in 10
   - [x] Values: Wi-Fi, volume and battery with their parts lit up to the level, the rest faint
         (`iconAt`), in the taskbar, Quick Settings and the volume pop-up (2026-12-19)
   - [ ] Small motion (a bounce when a notice comes, a pulse while connecting; none with
-        Reduce Motion); the Welcome app's Wi-Fi list onto `iconAt` (it still uses wifi-1..3)
+        Reduce Motion). (The Welcome app's Wi-Fi list and the lock screen's Wi-Fi icon are on
+        `iconAt` since 2026-12-26.)
   - [ ] Redraw the ones that hold back in bold (file, bed, rocket, showers, battery, thermometer)
       (they don't follow the theme and vanish where the emoji font is missing)
 - [ ] Korean text that never depends on a package (before, with no Korean font installed,
@@ -315,8 +318,11 @@ stays in Capsicum and never touches a disk itself.
       2026-12-25: whole disk, GPT, ZFS, UEFI, by `xinstalld` with `pkg --rootdir` from the
       stick's packages (not bsdinstall); the language and keyboard chosen are the installed
       system's; where Windows was, the computer's clock is taken as local time, as Windows
-      kept it. Left: BIOS, UFS and GELI as choices; the log is on the stick
-      (/var/log/freebsdx-install.log), not yet a click away.
+      kept it. 2026-12-26: the log is a click away ("Show details": the last steps while it
+      installs, the last 200 lines when it fails or is stopped; it stays on the stick in
+      /var/log/freebsdx-install.log), and the time zone page asks whether the computer's
+      own clock keeps local time, for where no Windows gives it away.
+      Left: BIOS, UFS and GELI as choices; a failed try's log kept when it's tried again.
 - [x] **Done:** Restart; the stick can be taken out; first boot reaches the login screen
 - [ ] **Tests:** a dry-run helper (it writes the installerconfig and reports made-up
       progress, touching no disk) for desktop tests of every page, Back, the warning and a
@@ -326,6 +332,8 @@ stays in Capsicum and never touches a disk itself.
       2026-12-25: all there but in other places: `FBX_INSTALL_DRY` and the `installer` e2e,
       `install_plan_test`, and `packaging/test-installer.sh` (passed in bhyve: installed,
       started from the disk alone, sign-in screen, signed in, desktop).
+      2026-12-26: the `installer` e2e goes Back and forward, and has a step fail (what
+      failed in words, the log a click away), then installs to the end.
 - [x] The open fault (the Installer in the launcher couldn't start, 2026-12-17) gets its test;
       the Installer is listed again only on the live image
 - [ ] **A recovery partition** (as macOS Recovery), added 2026-12-19 at the user's request.
