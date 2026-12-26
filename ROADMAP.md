@@ -667,6 +667,33 @@ same names, so that apps notice nothing (fetching and sign-in already work so):
 - [ ] Then the same question for the hardware services (Bluetooth, battery, backlight, camera)
 - [ ] Measured before and after: the server's memory, and what a fault in a helper costs the person
 
+### 21. Starting afresh: my settings, or the whole computer
+Added 2026-12-26 at the user's request. After the next package, and before section 20's
+bookmarks: first "Reset my settings", then the factory reset.
+
+**Reset my settings** (one person, in Settings, on any computer)
+
+- [ ] The desktop's and the apps' settings go back to how they were at first (taskbar, wallpaper,
+      shortcuts, window places); documents, pictures and other files stay
+- [ ] A list first of what counts as a setting and what as the person's own (notes, calendar,
+      contacts, mail, bookmarks and saved passwords are their own: they stay)
+- [ ] It asks for the person's password, and says what goes and what stays
+- [ ] The old settings are set aside for 30 days, and can be put back
+- [ ] A desktop test: settings changed, reset, files still there, put back
+
+**Reset this computer** (in Recovery, for an administrator; a button in Settings restarts into it)
+
+- [ ] The installer keeps a snapshot of the freshly installed system. Before the first public
+      release: a computer installed without it can't be reset this way
+- [ ] *Keep my files:* the system as it was after installing; people's files and their accounts
+      stay (accounts are in the system's /etc, so they're carried over); programs added later go
+- [ ] *Remove everything:* people and files erased, and the first start asks who you are, as on a
+      new computer. On an encrypted disk its key is destroyed; on another the page says that
+      special tools may still recover files
+- [ ] It looks for updates right afterwards: the system is as old as its installation
+- [ ] Both in `packaging/test-installer.sh`, with and without encryption
+- Only on computers installed from the stick (ZFS, the Recovery partition).
+
 ## Completed
 
 - [x] DRM/KMS direct display server (no X11)
