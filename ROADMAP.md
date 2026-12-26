@@ -604,11 +604,19 @@ with the processor whenever a step here fails.
       (2026-12-26: it drew a rectangle and a triangle of a texture, right to the pixel, and
       its page table let it read and write the computer's memory; kernel/xdrm
       docs/radeon.md, steps 7 and 8)
-- [ ] In the kernel driver: buffers the card can use, its page table, commands taken from
+- [x] In the kernel driver: buffers the card can use, its page table, commands taken from
       programs and checked, interrupts and "done" signals
-- [ ] Mesa's own driver for this card on top of it, unchanged, as with xdrm_intel
-- [ ] The desktop on it: Mesa has OpenGL for this card and no Vulkan, so either Vulkan
-      over OpenGL or an OpenGL path in the compositor and toolkit; chosen by measuring
+      (2026-12-26, off unless `hw.xdrm_radeon.programs=1`; docs/radeon.md, steps 9 to 11)
+- [x] Mesa's own driver for this card on top of it, unchanged, as with xdrm_intel
+      (2026-12-26: OpenGL ES 3.1 from the installed Mesa, its pictures right to the pixel
+      on the iMac, with the card's copy engine too; docs/radeon.md, steps 12 and 13. On the
+      text console so far, not with the desktop)
+- [ ] The desktop on it, with Vulkan (decided 2026-12-26: no OpenGL path in the
+      compositor). Mesa itself has no Vulkan driver for this card; Terakan, a Vulkan
+      driver for this generation kept in a fork of Mesa, uses the same kernel calls ours
+      answers. First: Terakan built beside the installed Mesa and tried on our driver,
+      on the made-up card and then on the iMac (`hwtest/radeon-vk`). Then the compositor
+      on it, measured against drawing by the processor.
 
 *Done when:* the iMac's desktop draws on the Radeon, moving a window and scrolling use less
 of the processor than they do drawn by it, and a card that stops leaves the desktop running.
