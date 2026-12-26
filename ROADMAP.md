@@ -832,7 +832,6 @@ bookmarks: first "Reset my settings", then the factory reset.
 ### Platform
 - [x] **Lock screen** — `LockScreen.xapp` layer-shell overlay (exclusive input); PAM authentication (`pam_authenticate`); screensaver timeout configurable in Settings; lock on suspend/lid-close
 - [x] **Login manager** — `xlogin` greeter (layer-shell, runs before user session); PAM login; multi-user account selector; launches user session compositor instance
-- [x] **XWayland compatibility** — `Xwayland` process managed by bridge; rootless mode; `DISPLAY` forwarded into sandboxed apps; clipboard sync between X11 and Wayland
 - [x] **Remote desktop** — built-in RFB 3.8 VNC server on TCP port 5900; `com.freebsdx.RemoteDesktop` XBus service (`GetStatus/Enable/Disable/SetPassword/StatusChanged`); screen capture via `captureToShm()` + Raw encoding; X11 keysym → Linux keycode mapping; pointer/button/scroll injection via 16 ms render-timer drain; Settings REMOTE DESKTOP section (enable toggle, password field, live status label); `RemoteDesktopStatus`/`RemoteDesktopPasswordRequest` protocol structs
 
 ### Apps
