@@ -301,8 +301,9 @@ stays in Capsicum and never touches a disk itself.
       carries the 389 packages to install from (3 GB), and the Installer is open when the
       desktop comes up. Firmware for newer Wi-Fi cards (Intel iwlwifi, Realtek rtw88 and
       rtw89, MediaTek mt76, Qualcomm ath10k) is on the stick and installed to the disk
-      (2026-12-25, virtual machine: 394 packages installed; no such card tried). Left: BIOS,
-      a start on a real computer.
+      (2026-12-25, virtual machine: 394 packages installed; no such card tried). BIOS too since
+      2026-12-26, to try FreeBSD-X (`bios-loader.sh`: FreeBSD's own BIOS loader has no
+      graphics; started in QEMU). Left: a start on a real computer.
 - [x] **The questions**, one page each, Back on every one:
       language and keyboard; Wi-Fi (optional: only for updates afterwards); the disk
       (each by model, size and what's on it now; never the stick it booted from); name,
@@ -322,7 +323,10 @@ stays in Capsicum and never touches a disk itself.
       installs, the last 200 lines when it fails or is stopped; it stays on the stick in
       /var/log/freebsdx-install.log), and the time zone page asks whether the computer's
       own clock keeps local time, for where no Windows gives it away.
-      Left: BIOS, UFS and GELI as choices; a failed try's log kept when it's tried again.
+      A failed try's log is kept beside the next one's (.1).
+      Left: UFS and GELI as choices; BIOS (the boot code is put on the disk but was never
+      tried, and FreeBSD's loader there shows no graphics), and until then the installer
+      saying so on such a computer before anything is erased.
 - [x] **Done:** Restart; the stick can be taken out; first boot reaches the login screen
 - [ ] **Tests:** a dry-run helper (it writes the installerconfig and reports made-up
       progress, touching no disk) for desktop tests of every page, Back, the warning and a
