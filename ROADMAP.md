@@ -670,8 +670,12 @@ itself and hands it over. A canvas of the SDK, our own MIT code, draws for it.
         kept as pictures, which with the app's own pictures stay on the card between
         frames (2026-12-27; not from the toolkit's glyph atlas)
   - [ ] The canvas widget draws straight into the window's frame, with no picture between
-  - [ ] The processor's drawing stays, as the reference and as the fallback: pixel tests
-        compare the two, and a machine without a card draws as today
+        (2026-12-27: the widget draws by the card, but its frame is read back and handed
+        to the desktop as a picture, as the 3D view's is; a buffer shared with the desktop
+        is still to do)
+  - [x] The processor's drawing stays, as the reference and as the fallback: pixel tests
+        compare the two, and a machine without a card draws as today (2026-12-27:
+        `CanvasWidget::setOnCard`; an app asks for the card, nothing uses it yet)
   - [ ] Measured: a full-window canvas at 60 frames a second on the laptop's card
 
 *Done when:* an app draws a chart and a freehand drawing with it and no pixel code of its
