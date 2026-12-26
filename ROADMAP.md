@@ -636,8 +636,9 @@ itself and hands it over. A canvas of the SDK, our own MIT code, draws for it.
 own, the same on a graphics card and drawn by the processor.
 
 ### 20. A smaller desktop server (a proposal)
-Added 2026-12-26, after the user asked whether xserver is too big. Not started: it's to be
-agreed with the session that works in core/xserver first, and done a group at a time.
+Added 2026-12-26, after the user asked whether xserver is too big. Decided by the user the
+same day: it starts with bookmarks, after the next package, done by the session that works
+in core/xserver, a group at a time.
 
 The server isn't too much code (about 47,000 lines of its own in 184 files, none over 2,500),
 but too many unrelated jobs run in the one process that draws the screen and reads the
@@ -646,13 +647,15 @@ blocking, Bluetooth audio, battery health, clipboard history, ...). A fault in a
 takes the desktop with it, as on 2026-12-26 at 13:50, when a thread that couldn't be started
 ended the session; and each of them runs with the rights of the most trusted program.
 
-Kept in the server: drawing, windows, input, the message bus, and what needs the display
-or the devices at once. Moved out, to helper programs that answer on the same bus under the
+Kept in the server: drawing, windows, input, the message bus, who is asking (peer identity,
+permissions, sandbox grants), the settings read at each frame, lock and idle, the portals
+that hand over file descriptors or need the person's click, screenshots and recording, and
+clipboard history for now (it hangs on the live clipboard and the lock screen's rules). Moved out, to helper programs that answer on the same bus under the
 same names, so that apps notice nothing (fetching and sign-in already work so):
 
 - [ ] A list of the 138 services: which need the server, which only keep data, which talk to hardware
-- [ ] One helper for the services that only keep data (calendar, contacts, bookmarks, clipboard history, crash reports, ad blocking); started by the server, started again if it ends
-- [ ] The bus hands a name to a helper, and tells apps when it's away for a moment
+- [ ] First, with bookmarks alone: the bus hands a name to a helper, and the helper learns from the server which app is asking (never from the message); memory measured, as each helper costs some
+- [ ] One helper for the services that only keep data (calendar, contacts, bookmarks, crash reports, ad blocking); started by the server, started again if it ends; apps told when it's away for a moment
 - [ ] The data services moved a few at a time, the full tests after each move
 - [ ] Then the same question for the hardware services (Bluetooth, battery, backlight, camera)
 - [ ] Measured before and after: the server's memory, and what a fault in a helper costs the person
