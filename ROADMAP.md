@@ -698,8 +698,9 @@ bookmarks: first "Reset my settings", then the factory reset.
 - [ ] *Keep my files:* the system as it was after installing; people's files and their accounts
       stay (accounts are in the system's /etc, so they're carried over); programs added later go
 - [ ] *Remove everything:* people and files erased, and the first start asks who you are, as on a
-      new computer. On an encrypted disk its key is destroyed; on another the page says that
-      special tools may still recover files
+      new computer. The free space is overwritten afterwards, on an encrypted disk too: its key
+      can't be destroyed, as the system that starts next is on the same disk. The page says that
+      an SSD keeps a few spare blocks no program can reach
 - [ ] It looks for updates right afterwards: the system is as old as its installation
 - [ ] Both in `packaging/test-installer.sh`, with and without encryption
 - Only on computers installed from the stick (ZFS, the Recovery partition).
