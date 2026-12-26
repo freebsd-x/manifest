@@ -683,13 +683,13 @@ bookmarks: first "Reset my settings", then the factory reset.
 
 **Reset my settings** (one person, in Settings, on any computer)
 
-- [ ] The desktop's and the apps' settings go back to how they were at first (taskbar, wallpaper,
+- [x] The desktop's and the apps' settings go back to how they were at first (taskbar, wallpaper,
       shortcuts, window places); documents, pictures and other files stay
-- [ ] A list first of what counts as a setting and what as the person's own (notes, calendar,
+- [x] A list first of what counts as a setting and what as the person's own (notes, calendar,
       contacts, mail, bookmarks and saved passwords are their own: they stay)
-- [ ] It asks for the person's password, and says what goes and what stays
-- [ ] The old settings are set aside for 30 days, and can be put back
-- [ ] A desktop test: settings changed, reset, files still there, put back
+- [x] It asks for the person's password, and says what goes and what stays
+- [x] The old settings are set aside for 30 days, and can be put back
+- [x] A desktop test: settings changed, reset, files still there, put back
 
 **Reset this computer** (in Recovery, for an administrator; a button in Settings restarts into it)
 
