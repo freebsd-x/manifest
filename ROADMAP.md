@@ -337,6 +337,8 @@ stays in Capsicum and never touches a disk itself.
       2026-12-26: the installed system finds its updates: the desktop's and its drivers' from
       the release (`make-live.sh -K`, `packaging/mkupdates.sh`), FreeBSD's security updates
       from FreeBSD's own repository, all with Settings' one button and a restore point.
+      It looks once a day and says so when there's something (a switch in Settings; nothing is
+      installed by itself).
       Left: UFS as a choice; the loader on the EFI partition isn't renewed by an update;
       moving on to the next FreeBSD release; BIOS
       (the boot code is put on the disk but was never tried, and FreeBSD's loader there
