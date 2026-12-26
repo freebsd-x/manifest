@@ -588,6 +588,9 @@ with the processor whenever a step here fails.
 
 - [x] The firmware loaded and the 3D engine started from a test boot; one command run and
       its result read back
+      (2026-12-26: it drew a rectangle and a triangle of a texture, right to the pixel, and
+      its page table let it read and write the computer's memory; kernel/xdrm
+      docs/radeon.md, steps 7 and 8)
 - [ ] In the kernel driver: buffers the card can use, its page table, commands taken from
       programs and checked, interrupts and "done" signals
 - [ ] Mesa's own driver for this card on top of it, unchanged, as with xdrm_intel
@@ -617,12 +620,13 @@ Added 2026-12-25, at the user's request. The toolkit draws rectangles, pictures 
 an app that wants anything else (a chart, a drawing, a game's board) fills a picture by
 itself and hands it over. A canvas of the SDK, our own MIT code, draws for it.
 
-- [ ] Paths: lines, curves and arcs, filled and stroked, with joins, caps and dashes
-- [ ] Fills: one colour, gradients along a line and round a point, a picture as a pattern
-- [ ] Transforms (move, turn, scale), clipping to a path, layers with opacity
-- [ ] Text and pictures on the canvas, placed by the same transforms
-- [ ] A canvas widget that redraws only what the app says changed; pixel tests
-- [ ] Charts in Task Manager and the drawing in Notes or Image Viewer moved onto it
+- [x] Paths: lines, curves and arcs, filled and stroked, with joins, caps and dashes
+- [x] Fills: one colour, gradients along a line and round a point, a picture as a pattern
+- [x] Transforms (move, turn, scale), clipping to a path, layers with opacity
+- [x] Text and pictures on the canvas, placed by the same transforms
+- [x] A canvas widget that redraws only what the app says changed; pixel tests
+- [x] The charts in Task Manager moved onto it (2026-12-26)
+- [ ] The drawing in Notes or Image Viewer moved onto it
 
 *Done when:* an app draws a chart and a freehand drawing with it and no pixel code of its
 own, the same on a graphics card and drawn by the processor.
