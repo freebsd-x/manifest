@@ -629,15 +629,21 @@ the laptop's graphics card today and, slowly, drawn by the processor.
 
 - [x] A device of its own, meshes, a camera, a light; pixel tests drawn by the processor
 - [x] The scene widget and a demo app (Scene3D)
-- [ ] Materials and textures; glTF models; shadows and see-through parts
+- [x] Materials and textures (2026-12-26): pictures for base colour, metal and rough,
+      normals and glow, with smaller copies made here; PNG and JPEG files
+- [x] glTF 2.0 models, .gltf and .glb (2026-12-26): shapes, materials, nodes, cameras;
+      what a file has that isn't shown yet is listed, not guessed
+- [ ] Shadows; cut-out alpha; a glTF model opened in the demo app
 - [ ] Animations and skins; a guide page and an app template
 
 *Done when:* the demo app shows a glTF model turning, in a window among the others, on the
 laptop's graphics card and drawn by the processor, and only its own part of the window is
 redrawn while it plays.
 
-### 19. A 2D canvas for apps
-Added 2026-12-25, at the user's request. The toolkit draws rectangles, pictures and text;
+### 19. A 2D canvas for apps (x2d)
+Added 2026-12-25, at the user's request; a library of its own, `sdk/x2d`, since 2026-12-26
+(xkit → x2d → xrender; x3d stands beside it, on Vulkan), so that games, tools and the
+browser can draw with it without the toolkit. The toolkit draws rectangles, pictures and text;
 an app that wants anything else (a chart, a drawing, a game's board) fills a picture by
 itself and hands it over. A canvas of the SDK, our own MIT code, draws for it.
 
@@ -647,7 +653,8 @@ itself and hands it over. A canvas of the SDK, our own MIT code, draws for it.
 - [x] Text and pictures on the canvas, placed by the same transforms
 - [x] A canvas widget that redraws only what the app says changed; pixel tests
 - [x] The charts in Task Manager moved onto it (2026-12-26)
-- [ ] The drawing in Notes or Image Viewer moved onto it
+- [x] The drawing in Image Viewer (pen, arrow, box) moved onto it (2026-12-26)
+- [x] Out of the toolkit into `sdk/x2d`; `xkit/painter.h` keeps the old names (2026-12-26)
 
 *Done when:* an app draws a chart and a freehand drawing with it and no pixel code of its
 own, the same on a graphics card and drawn by the processor.

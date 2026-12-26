@@ -16,6 +16,7 @@
   <project name="xkit"           path="sdk/xkit"            />
   <project name="xrender"        path="sdk/xrender"         />
   <project name="xweb"           path="sdk/xweb"            />
+  <project name="x2d"            path="sdk/x2d"             />
   <project name="x3d"            path="sdk/x3d"             />
   <project name="xshell"         path="core/xshell"         />
   <project name="xlogin"         path="core/xlogin"         />
