@@ -332,7 +332,13 @@ stays in Capsicum and never touches a disk itself.
       the loader asks for its password at each start, and Recovery before anything else),
       passed in bhyve with `packaging/test-installer.sh -e`. The installer says so on a
       computer with a BIOS, before anything is erased.
-      Left: UFS as a choice; changing the disk's password in Settings (`geli setkey`); BIOS
+      The disk's password can be changed in Settings > Accounts (the new one tried in a
+      second key slot before the old one goes).
+      2026-12-26: the installed system finds its updates: the desktop's and its drivers' from
+      the release (`make-live.sh -K`, `packaging/mkupdates.sh`), FreeBSD's security updates
+      from FreeBSD's own repository, all with Settings' one button and a restore point.
+      Left: UFS as a choice; the loader on the EFI partition isn't renewed by an update;
+      moving on to the next FreeBSD release; BIOS
       (the boot code is put on the disk but was never tried, and FreeBSD's loader there
       shows no graphics).
 - [x] **Done:** Restart; the stick can be taken out; first boot reaches the login screen
@@ -368,9 +374,10 @@ stays in Capsicum and never touches a disk itself.
       Recovery app and its root helper (`xrecoverd`) check the disk, go back to an earlier
       version and set a new password, after an administrator's password. Tested in bhyve by
       `packaging/test-installer.sh`, four starts: installed, two failures made up, repaired
-      by itself in Recovery, started again. Left: a real computer; reinstalling (written, but
-      nothing to download until there's a release on GitHub Releases); copying files to a
-      stick, erasing, a terminal; refreshing the partition after an update; its Wi-Fi.
+      by itself in Recovery, started again. It copies a person's files to a USB stick too, and says what
+      couldn't be copied. Left: a real computer; reinstalling (written, but
+      nothing to download until there's a release on GitHub Releases); erasing, a
+      terminal; refreshing the partition after an update; its Wi-Fi.
       Not planned: recovery from the firmware over the internet with an empty disk (Macs can,
       their firmware does it; PCs mostly can't, and iPXE is GPL): a stick from `make-live.sh`
       is the answer there.
