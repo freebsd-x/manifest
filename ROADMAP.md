@@ -216,12 +216,12 @@ what the screen *is* for its state, and the toolkit works out what changed.
 
 The toolkit already has Flutter's layers (widget → element → render node) and reuses an
 element when the *same widget object* comes back. What's missing is the rest:
-- [ ] Reconcile by widget type and an optional key, not by object, so a freshly built tree
+- [x] (2026-12-26) Reconcile by widget type and an optional key, not by object, so a freshly built tree
       keeps its elements, and with them focus, scroll position, the caret and half-typed
       text; containers update their children in place (today an update rebuilds them all)
-- [ ] `Component`: a widget with state and a `build()`; `setState()` marks it, and the next
+- [x] (2026-12-26) `Component`: a widget with state and a `build()`; `setState()` marks it, and the next
       frame rebuilds that component's subtree only
-- [ ] A short way to write trees: `Column{ Text("Hi"), Button("OK", onOk) }.padding(16)`
+- [ ] (written 2026-12-27 as `xkit/ui.h`, with tests; in a clone, not on GitHub yet) A short way to write trees: `Column{ Text("Hi"), Button("OK", onOk) }.padding(16)`
       next to today's `make_shared<FlexColumn>(std::vector<…>{…})`, which keeps working
 - [ ] Proven on Calculator (600 lines, and its layout is on the UI list anyway), then one
       Settings page: no hand-written `setText`, frame time no worse, its e2e unchanged
@@ -231,7 +231,9 @@ element when the *same widget object* comes back. What's missing is the rest:
       server changes; showing or hiding Settings rebuilds the whole window's column. (Its
       transcript can already drop its shadow copy: a multi-line field can be read-only, xkit
       62a4a98.)
-- [ ] A guide in the SDK; new apps use it, old ones move when they're next changed
+- [ ] A guide in the SDK (written 2026-12-27, with the plain starter app made this way; the
+      canvas one next); new apps use it, old ones move when they're next changed
+- [ ] Values that have the screen said again by themselves when they change, over `setState()`
 - [ ] Maybe later: reloading an app's UI without restarting it (hot reload)
 
 After 1–4 and the `widget.cc` split (item 7). Done when: Calculator and a Settings page
