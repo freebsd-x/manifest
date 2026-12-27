@@ -11,6 +11,10 @@ below.
    virtual machines); one real update, and one real move from FreeBSD 15.1 to 15.2; the live
    checklist on the laptop (Sleep, brightness keys, swipes, headphones, HDMI, a USB stick).
    (Sections 6, 11 and 21.)
+   Put off by the user, 2026-12-27: there's no spare computer. A way without one, for when it's
+   taken up: installed onto an external USB drive from this laptop, with a stick that offers only
+   USB drives, and no entry written to the computer's firmware for such a drive (the installer
+   writes one today, with `efibootmgr`).
 2. **A first release on GitHub.** The updater, Recovery's Reinstall and the Install button for
    shared folders need a real place to download from. It needs the user's signing key and OK.
 3. **Faster testing.** Four sessions queue for one 8 GB laptop, and a full run takes 40 minutes:
