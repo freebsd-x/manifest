@@ -30,6 +30,8 @@ below.
    - [x] (2026-12-28, scripts `e2e/BUSY.md`) A list of the tests that failed in a full run and passed alone, each with its cause.
      (One, 2026-12-27, was a real fault: a pause of the desktop typed a letter twice.)
    - [x] (2026-12-28) A short run, `--changed`, and several scenarios at a time, `--jobs N`
+   - [x] (2026-12-28) Scenarios that mostly wait run beside the others: all of them in about 26
+     minutes on the laptop, three at a time
 4. **Battery and idle load, measured.** A test that fails when an idle desktop or app uses more
    of the processor than it should (2026-12-27: an app that draws every frame drew 250 a second,
    found by chance); hours on battery. And its pauses: since 2026-12-27 the log says when the
@@ -38,6 +40,9 @@ below.
    - [x] (2026-12-28) The test, `idle-load`: at most 4% of a core for the desktop and for each
      app, with nothing happening. It found Font Manager at 22%, now 1%.
    - [ ] Every app lays its window out ten times a second when idle; cheap in most, not free.
+   - [ ] A dark screen. The laptop's own night at the sign-in screen, 2026-12-28: the desktop woke
+     the processor 83 times a second for nothing, 0.25% of a core. Slower timers while it's dark,
+     and the taskbar's five questions a second paused: written, to be measured.
 5. **The desktop server made safer, to the end** (section 20): contacts and the calendar, then
    the hardware services, then what was gained, measured.
 6. **Later: apps simpler to write** (section 9).
@@ -147,6 +152,12 @@ The compositor already reports a handler that holds its loop too long (`slow XBu
       lavapipe, 2026-12-22). GitHub Actions is off in every repo (2026-12-19, by choice), so
       the local test runs are the check; `ci/build-test.sh` keeps a warn-only step for it in
       case CI comes back.
+
+- [ ] The laptop's logs of 2026-12-25 to 27, read again: the volume held the loop up six times
+      (up to 0.4 s, waiting for the sound chip); it has a worker now. Updates and disks were off
+      the loop already, in newer code. Saved settings, file lists and the Browser's list of tabs
+      (a dozen, one of 1.3 s) only touch memory: a slow call's line now says how many pages were
+      read back from disk, so the next logs tell whether the laptop was short of it.
 
 *Done when:* a week's logs have no `slow XBus handler` line.
 
@@ -845,13 +856,18 @@ most of the other GPL and LGPL packages with them.
 
 - [x] (2026-12-27) poppler (GPLv2; the PDF Viewer only) → pdfium (BSD and Apache, in FreeBSD's packages). Pages
       compared picture by picture before it changes; text, contents and passwords by the tests.
-- [ ] ffmpeg (GPLv3 as packaged; video, music, saving pictures, screen recording) → our own build
-      without its GPL parts (LGPL), and recording through OpenH264 (BSD) instead of x264.
+- [x] (2026-12-28) ffmpeg (GPLv3 as packaged; video, music, saving pictures, screen recording) → our own
+      build without its GPL parts (LGPL), and recording through OpenH264 (BSD) instead of x264.
+      `packaging/mkffmpeg.sh` makes it, in a folder of its own beside FreeBSD's; 25 files of the
+      usual kinds decode to the same frames, as fast.
+- [ ] The port takes FreeBSD's ffmpeg still.
 - [ ] cups (Apache itself) → our own build without avahi and dbus, after ffmpeg. FreeBSD-X doesn't use dbus: it
       comes only with printing (cups → avahi, which finds network printers → dbus), and the server
       loads its library. Without them dbus, dbus-glib, avahi and gdbm aren't installed. So that
       nothing is lost, network printers are then found by a small search of our own (mDNS); USB
       printers and those added by address don't need it. (Decided by the user, 2026-12-27.)
+      The search is done (2026-12-28): Settings > Printers finds and adds one, not tried with a
+      real printer yet. Left: cups itself.
 - [ ] webcamd (GPLv2: Linux's camera drivers run as a program; what makes a USB camera
       `/dev/video0` on FreeBSD) → a USB camera reader of our own (MIT), to decide later (asked
       for 2026-12-27). Not linked with anything of ours, a package beside FreeBSD-X as the
