@@ -164,7 +164,7 @@ Graphics drivers are where it will break.
       sharp text, there and back twice, the lid, and one sleep of 2 minutes, with no driver
       errors; it stays on there. Left: a panic message on the ZenBook, then on by default for
       Intel, then xdrm_radeon.
-- [ ] The port (`packaging/ports`): pinned to the 202612261945 package (2026-12-26), with a complete `pkg-plist` (32
+- [ ] The port (`packaging/ports`): pinned to the 202612272204 package (2026-12-27), with a complete `pkg-plist` (32
       files were missing, `freebsdx-session` among them), the same post-install step as
       `mkpkg.sh` (one file), and a note from `mkpkg.sh` when the list falls behind. It
       configures from the GitHub sources alone. Left: a whole build of it, and poudriere
@@ -761,8 +761,8 @@ same names, so that apps notice nothing (fetching and sign-in already work so):
 - [ ] One helper for the services that only keep data (calendar, contacts, bookmarks, crash reports, ad blocking); started by the server, started again if it ends; apps told when it's away for a moment
 - [ ] The data services moved a few at a time, the full tests after each move. Moved:
       notes; the Browser's bookmarks and history, crash reports, computers to wake
-      (2026-12-27; a helper's notices are shown by the server). Next: SSH keys, variables,
-      text shortcuts; then contacts, calendar and reminders
+      SSH keys, variables and text shortcuts (2026-12-27; a helper's notices are shown by the
+      server). Next: contacts, calendar and reminders
 - The clock (timers and alarms) stays in the server (2026-12-27): it's small, its rules are tested
   by themselves, and an alarm mustn't hang on a second program
 - [ ] Then the same question for the hardware services (Bluetooth, battery, backlight, camera)
@@ -881,6 +881,11 @@ replace, and colours for eight languages today.
 - [ ] Build and Run from the window: the output below, a mistake's line opened by a click
       (meson and ninja first, as the SDK's starter apps use)
 - [ ] A terminal below, the Terminal's own part
+- [ ] Example apps, opened from Code's first page and its New menu: small, whole apps to read,
+      run and change (a counter, a to-do list, a notes app that saves, a drawing canvas, a
+      2D game and a 3D scene once their libraries are ready). Opening one copies it to a folder
+      of the person's own; each is built by the tests, so that none goes stale. (Asked for by
+      the user, 2026-12-27)
 - [ ] For an app of ours: New app from a starter, Run in the desktop, Install with `xpkg`
 - [ ] What the code means, from a language server (clangd first): mistakes underlined while
       typing, names completed, go to where a name is defined, rename
