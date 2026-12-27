@@ -859,6 +859,18 @@ app of its own ("Code"), as Windows has Notepad and VS Code: Text Editor stays t
 and both use the toolkit's editing field, which has tabs, line numbers, word wrap, find and
 replace, and colours for eight languages today.
 
+- [ ] What Code may do, decided by the user 2026-12-27. It gets two rights no other app but
+      the Terminal has, with four limits:
+  - one project folder, read and written inside it only; and commands run through the
+    Terminal's service (Build, Run, the terminal below)
+  - only our own Code, known to the server by who it is, not an app that says it is
+  - the folder is picked in the desktop's own chooser, and can be taken back in Settings
+  - before the first Build or Run in a folder new to it, it asks whether the folder's authors
+    are trusted (a build runs the project's own scripts); reading and editing don't ask
+  - what it runs is seen in the panel below, never out of sight
+- [x] (2026-12-27) The parts that need no window, with tests: a project's files, a file found
+      by part of its name, text found in every file, a build's output read for its mistakes,
+      and the editing helpers (in a clone, not on GitHub yet)
 - [ ] A folder opened as a project: its tree at the side, files opened in tabs from it, new,
       renamed and deleted there
 - [ ] Find in every file of the folder, and open a file by typing part of its name
