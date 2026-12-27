@@ -339,8 +339,9 @@ stays in Capsicum and never touches a disk itself.
       from FreeBSD's own repository, all with Settings' one button and a restore point.
       It looks once a day and says so when there's something (a switch in Settings; nothing is
       installed by itself).
-      Left: UFS as a choice; the loader on the EFI partition isn't renewed by an update;
-      moving on to the next FreeBSD release; BIOS
+      FreeBSD's loader on the EFI partition is renewed with them, when it's its own (still
+      to be seen in a virtual machine).
+      Left: UFS as a choice; moving on to the next FreeBSD release; BIOS
       (the boot code is put on the disk but was never tried, and FreeBSD's loader there
       shows no graphics).
 - [x] **Done:** Restart; the stick can be taken out; first boot reaches the login screen
@@ -699,8 +700,11 @@ that hand over file descriptors or need the person's click, screenshots and reco
 clipboard history for now (it hangs on the live clipboard and the lock screen's rules). Moved out, to helper programs that answer on the same bus under the
 same names, so that apps notice nothing (fetching and sign-in already work so):
 
-- [ ] A list of the 138 services: which need the server, which only keep data, which talk to hardware
-- [ ] First, with bookmarks alone: the bus hands a name to a helper, and the helper learns from the server which app is asking (never from the message); memory measured, as each helper costs some
+- [x] A list of the services: which need the server, which only keep data, which talk to hardware.
+      45 that nothing called are removed (2026-12-27). Of the 145 names left, 84 stay, 14 only
+      keep data, 36 work on files or wait for other programs, 8 talk to hardware; passwords,
+      codes and terminals never go into an ordinary helper
+- [ ] First, with notes alone (nothing used the bookmarks service; the Browser keeps its own): the bus hands a name to a helper, and the helper learns from the server which app is asking (never from the message); memory measured, as each helper costs some
 - [ ] One helper for the services that only keep data (calendar, contacts, bookmarks, crash reports, ad blocking); started by the server, started again if it ends; apps told when it's away for a moment
 - [ ] The data services moved a few at a time, the full tests after each move
 - [ ] Then the same question for the hardware services (Bluetooth, battery, backlight, camera)
