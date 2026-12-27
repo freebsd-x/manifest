@@ -1,5 +1,27 @@
 # FreeBSD-X Platform Roadmap
 
+## What comes next, in this order
+
+*Decided by the user, 2026-12-27.* The features are there; much of it has only been proven in
+tests and virtual machines. No new apps or features meanwhile: dependable before features, as
+below.
+
+1. **Proven on real hardware.** Installed from the USB stick on a second real computer (the
+   installer, Recovery, disk encryption, the resets and Wi-Fi after installing have only run in
+   virtual machines); one real update, and one real move from FreeBSD 15.1 to 15.2; the live
+   checklist on the laptop (Sleep, brightness keys, swipes, headphones, HDMI, a USB stick).
+   (Sections 6, 11 and 21.)
+2. **A first release on GitHub.** The updater, Recovery's Reinstall and the Install button for
+   shared folders need a real place to download from. It needs the user's signing key and OK.
+3. **Faster testing.** Four sessions queue for one 8 GB laptop, and a full run takes 40 minutes:
+   a short run chosen by what changed, the full run once a night; a second machine for test runs.
+4. **Battery and idle load, measured.** A test that fails when an idle desktop or app uses more
+   of the processor than it should (2026-12-27: an app that draws every frame drew 250 a second,
+   found by chance); hours on battery.
+5. **The desktop server made safer, to the end** (section 20): contacts and the calendar, then
+   the hardware services, then what was gained, measured.
+6. **Later: apps simpler to write** (section 9).
+
 ## Now: dependable in daily use
 
 *Written 2026-12-18.* The lists below are mostly ticked: the features are there. What
@@ -732,6 +754,8 @@ same names, so that apps notice nothing (fetching and sign-in already work so):
       notes; the Browser's bookmarks and history, crash reports, computers to wake
       (2026-12-27; a helper's notices are shown by the server). Next: SSH keys, variables,
       text shortcuts; then contacts, calendar and reminders
+- The clock (timers and alarms) stays in the server (2026-12-27): it's small, its rules are tested
+  by themselves, and an alarm mustn't hang on a second program
 - [ ] Then the same question for the hardware services (Bluetooth, battery, backlight, camera)
 - [ ] Measured before and after: the server's memory, and what a fault in a helper costs the person
 
