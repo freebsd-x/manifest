@@ -728,7 +728,10 @@ same names, so that apps notice nothing (fetching and sign-in already work so):
       ends it while Notes is open: the desktop stays, it's started again and the notes are there).
       The server checks who asks before anything goes to it. It uses 3 MB; the server 64 to 86 MB
 - [ ] One helper for the services that only keep data (calendar, contacts, bookmarks, crash reports, ad blocking); started by the server, started again if it ends; apps told when it's away for a moment
-- [ ] The data services moved a few at a time, the full tests after each move
+- [ ] The data services moved a few at a time, the full tests after each move. Moved:
+      notes; the Browser's bookmarks and history, crash reports, computers to wake
+      (2026-12-27; a helper's notices are shown by the server). Next: SSH keys, variables,
+      text shortcuts; then contacts, calendar and reminders
 - [ ] Then the same question for the hardware services (Bluetooth, battery, backlight, camera)
 - [ ] Measured before and after: the server's memory, and what a fault in a helper costs the person
 
