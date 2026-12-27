@@ -17,6 +17,7 @@ below.
    writes one today, with `efibootmgr`).
 2. **A first release on GitHub.** The updater, Recovery's Reinstall and the Install button for
    shared folders need a real place to download from. It needs the user's signing key and OK.
+   With it, the SDK for app developers as a preview (section 24).
 3. **Faster testing.** Four sessions queue for one 8 GB laptop, and a full run takes 40 minutes:
    a short run chosen by what changed, the full run once a night; a second machine for test runs.
 4. **Battery and idle load, measured.** A test that fails when an idle desktop or app uses more
@@ -829,6 +830,26 @@ agreed with the sessions that made the two engines.
 
 *Done when:* that game plays at the screen's own rate on the laptop, with a gamepad and sound,
 and has no drawing, timing or input code of its own beside the library's.
+
+### 24. An SDK for app developers
+Added 2026-12-27, at the user's request; released as a preview with the first release on
+GitHub. Most of it ships in the `freebsd-x` package already: the toolkit's headers, its
+library and pkg-config file, `xpkg` (install, list, remove an app), and a desktop with no
+screen to test in. It stays in the main package: it's small.
+
+- [ ] Proven from outside: a test that builds both starter apps (`sdk/xkit/template`,
+      `template-canvas`) against an installed package, outside the source tree, and starts
+      them. (2026-12-27: the canvas one needed a pkg-config file written by hand, and ended
+      with a crash when it couldn't find the toolkit's shaders.)
+- [ ] The guides (apps, the canvas, 3D) and the starter apps installed with the package, and
+      `xpkg new NAME`: a new app from a starter
+- [ ] A reference of every public class and function, made from the headers
+- [ ] A promise: which headers are public, and that an app built today runs after updates
+      (the library's version number is there for it: `sdk/xkit/docs/ABI.md`)
+- [ ] Later, when someone outside writes an app: signing, and a place to get apps from
+
+*Done when:* someone with only the released package and the guide builds the starter app,
+changes it, and sees it in the launcher, without our source tree.
 
 ## Completed
 
