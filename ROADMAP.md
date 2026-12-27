@@ -722,15 +722,16 @@ bookmarks: first "Reset my settings", then the factory reset.
 
 **Reset this computer** (in Recovery, for an administrator; a button in Settings restarts into it)
 
-- [ ] The installer keeps a snapshot of the freshly installed system. Before the first public
+- [x] The installer keeps a snapshot of the freshly installed system. Before the first public
       release: a computer installed without it can't be reset this way
-- [ ] *Keep my files:* the system as it was after installing; people's files and their accounts
+- [x] *Keep my files:* the system as it was after installing; people's files and their accounts
       stay (accounts are in the system's /etc, so they're carried over); programs added later go
-- [ ] *Remove everything:* people and files erased, and the first start asks who you are, as on a
+- [x] *Remove everything:* people and files erased, and the first start asks who you are, as on a
       new computer. The free space is overwritten afterwards, on an encrypted disk too: its key
       can't be destroyed, as the system that starts next is on the same disk. The page says that
       an SSD keeps a few spare blocks no program can reach
-- [ ] It looks for updates right afterwards: the system is as old as its installation
+- [x] It looks for updates right afterwards: the system is as old as its installation
+      (xserver, 2026-12-27: unit tests; not yet in the virtual machine)
 - [ ] Both in `packaging/test-installer.sh`, with and without encryption
 - Only on computers installed from the stick (ZFS, the Recovery partition).
 
