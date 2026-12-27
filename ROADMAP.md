@@ -25,6 +25,7 @@ below.
 5. **The desktop server made safer, to the end** (section 20): contacts and the calendar, then
    the hardware services, then what was gained, measured.
 6. **Later: apps simpler to write** (section 9).
+7. **Later: a library for games** (section 23), on the 2D and 3D engines there are.
 
 ## Now: dependable in daily use
 
@@ -797,17 +798,37 @@ bookmarks: first "Reset my settings", then the factory reset.
 Our own code is MIT, but two libraries it's linked with are GPL as FreeBSD builds them, and bring
 most of the other GPL and LGPL packages with them.
 
-- [ ] poppler (GPLv2; the PDF Viewer only) → pdfium (BSD and Apache, in FreeBSD's packages). Pages
+- [x] (2026-12-27) poppler (GPLv2; the PDF Viewer only) → pdfium (BSD and Apache, in FreeBSD's packages). Pages
       compared picture by picture before it changes; text, contents and passwords by the tests.
 - [ ] ffmpeg (GPLv3 as packaged; video, music, saving pictures, screen recording) → our own build
       without its GPL parts (LGPL), and recording through OpenH264 (BSD) instead of x264.
-- Later, perhaps: CUPS (Apache itself) brings in D-Bus and Avahi. espeak (GPLv3) is optional and
-  a program of its own, so it can stay.
-- [ ] cups → our own build without avahi and dbus, after ffmpeg. FreeBSD-X doesn't use dbus: it
+- [ ] cups (Apache itself) → our own build without avahi and dbus, after ffmpeg. FreeBSD-X doesn't use dbus: it
       comes only with printing (cups → avahi, which finds network printers → dbus), and the server
       loads its library. Without them dbus, dbus-glib, avahi and gdbm aren't installed. So that
       nothing is lost, network printers are then found by a small search of our own (mDNS); USB
       printers and those added by address don't need it. (Decided by the user, 2026-12-27.)
+
+espeak (GPLv3) is optional and a program of its own, so it can stay.
+
+### 23. A library for games (later)
+Added 2026-12-27, at the user's request; not started, and after the order at the top. x2d and
+x3d draw; a game needs more around them. A small library over both (perhaps `xgame`), for small
+and middling games made for FreeBSD-X, not an editor like Unity's or Godot's. Who builds it is
+agreed with the sessions that made the two engines.
+
+- [ ] The loop: steady steps of time, movement that doesn't depend on the frame rate, and no more
+      frames than the screen shows (first the toolkit's frame pacing, found 2026-12-27)
+- [ ] 2D: sprites and their animations, tile maps, a camera
+- [ ] Input in one place: keys held down, the mouse, gamepads (the server reads them already)
+- [ ] Sound: short effects without delay, several at once, and music
+- [ ] The whole screen, with the pointer kept inside the game
+- [ ] Collisions and simple physics: 2D first (Box2D, MIT), 3D later (Jolt, MIT)
+- [ ] One real 2D game made with it, a platformer say, to find what's really needed
+- [ ] Then 3D with the same loop, input and sound, once x3d has bones (section 18)
+- [ ] An app template and a guide page
+
+*Done when:* that game plays at the screen's own rate on the laptop, with a gamepad and sound,
+and has no drawing, timing or input code of its own beside the library's.
 
 ## Completed
 
