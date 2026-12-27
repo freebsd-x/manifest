@@ -15,19 +15,34 @@ below.
    taken up: installed onto an external USB drive from this laptop, with a stick that offers only
    USB drives, and no entry written to the computer's firmware for such a drive (the installer
    writes one today, with `efibootmgr`).
+   Shared folders too: a real Windows computer and a real network disk. Only made-up ones and a
+   Samba server on the same machine have been tried.
 2. **A first release on GitHub.** The updater, Recovery's Reinstall and the Install button for
    shared folders need a real place to download from. It needs the user's signing key and OK.
    With it, the SDK for app developers as a preview (section 24).
 3. **Faster testing.** Four sessions queue for one 8 GB laptop, and a full run takes 40 minutes:
    a short run chosen by what changed, the full run once a night; a second machine for test runs.
+   - [x] The short run's choice: `scripts/e2e-pick.py` follows a change through the build to the
+     programs it's in, and names the scenarios that start them (a change in Files: 23 of 201).
+     Not used in daily work yet.
+   - [ ] The scenarios' fixed waits (about 600), the slowest scenarios first: wait for the thing
+     itself. A fixed wait is too long on a quiet computer and too short on a busy one.
+   - [ ] A list of the tests that failed in a full run and passed alone, each with its cause.
+     (One, 2026-12-27, was a real fault: a pause of the desktop typed a letter twice.)
 4. **Battery and idle load, measured.** A test that fails when an idle desktop or app uses more
    of the processor than it should (2026-12-27: an app that draws every frame drew 250 a second,
-   found by chance); hours on battery.
+   found by chance); hours on battery. And its pauses: since 2026-12-27 the log says when the
+   desktop stood still for a quarter of a second or more, and whether it worked or waited. What a
+   week of use shows chooses what leaves the main loop next.
 5. **The desktop server made safer, to the end** (section 20): contacts and the calendar, then
    the hardware services, then what was gained, measured.
 6. **Later: apps simpler to write** (section 9).
 7. **Later: a library for games** (section 23), on the 2D and 3D engines there are.
 8. **Later: a code editor** (section 25), for writing FreeBSD-X apps on FreeBSD-X.
+
+Also proposed, with no place in the order yet: Tab, Enter, Esc and the arrows looked at in the
+Browser's pages, Installer, Recovery, Mail, Contacts and the Assistant. The first look, at the
+other apps (2026-12-27), found about fifteen faults.
 
 ## Now: dependable in daily use
 
