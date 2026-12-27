@@ -27,13 +27,17 @@ below.
      Not used in daily work yet.
    - [ ] The scenarios' fixed waits (about 600), the slowest scenarios first: wait for the thing
      itself. A fixed wait is too long on a quiet computer and too short on a busy one.
-   - [ ] A list of the tests that failed in a full run and passed alone, each with its cause.
+   - [x] (2026-12-28, scripts `e2e/BUSY.md`) A list of the tests that failed in a full run and passed alone, each with its cause.
      (One, 2026-12-27, was a real fault: a pause of the desktop typed a letter twice.)
+   - [x] (2026-12-28) A short run, `--changed`, and several scenarios at a time, `--jobs N`
 4. **Battery and idle load, measured.** A test that fails when an idle desktop or app uses more
    of the processor than it should (2026-12-27: an app that draws every frame drew 250 a second,
    found by chance); hours on battery. And its pauses: since 2026-12-27 the log says when the
    desktop stood still for a quarter of a second or more, and whether it worked or waited. What a
    week of use shows chooses what leaves the main loop next.
+   - [x] (2026-12-28) The test, `idle-load`: at most 4% of a core for the desktop and for each
+     app, with nothing happening. It found Font Manager at 22%, now 1%.
+   - [ ] Every app lays its window out ten times a second when idle; cheap in most, not free.
 5. **The desktop server made safer, to the end** (section 20): contacts and the calendar, then
    the hardware services, then what was gained, measured.
 6. **Later: apps simpler to write** (section 9).
@@ -236,7 +240,7 @@ element when the *same widget object* comes back. What's missing is the rest:
       text; containers update their children in place (today an update rebuilds them all)
 - [x] (2026-12-26) `Component`: a widget with state and a `build()`; `setState()` marks it, and the next
       frame rebuilds that component's subtree only
-- [ ] (written 2026-12-27 as `xkit/ui.h`, with tests; in a clone, not on GitHub yet) A short way to write trees: `Column{ Text("Hi"), Button("OK", onOk) }.padding(16)`
+- [x] (2026-12-28, `xkit/ui.h`) A short way to write trees: `Column{ Text("Hi"), Button("OK", onOk) }.padding(16)`
       next to today's `make_shared<FlexColumn>(std::vector<…>{…})`, which keeps working
 - [ ] Proven on Calculator (600 lines, and its layout is on the UI list anyway), then one
       Settings page: no hand-written `setText`, frame time no worse, its e2e unchanged
@@ -246,8 +250,7 @@ element when the *same widget object* comes back. What's missing is the rest:
       server changes; showing or hiding Settings rebuilds the whole window's column. (Its
       transcript can already drop its shadow copy: a multi-line field can be read-only, xkit
       62a4a98.)
-- [ ] A guide in the SDK (written 2026-12-27, with the plain starter app made this way; the
-      canvas one next); new apps use it, old ones move when they're next changed
+- [ ] A guide in the SDK (written 2026-12-27, with both starter apps made this way); new apps use it, old ones move when they're next changed
 - [ ] Values that have the screen said again by themselves when they change, over `setState()`
 - [ ] Maybe later: reloading an app's UI without restarting it (hot reload)
 
@@ -800,7 +803,7 @@ same names, so that apps notice nothing (fetching and sign-in already work so):
 - [ ] The data services moved a few at a time, the full tests after each move. Moved:
       notes; the Browser's bookmarks and history, crash reports, computers to wake
       SSH keys, variables and text shortcuts (2026-12-27; a helper's notices are shown by the
-      server). Next: contacts, calendar and reminders
+      server); contacts, calendar and reminders (2026-12-28). Left: ad blocking
 - The clock (timers and alarms) stays in the server (2026-12-27): it's small, its rules are tested
   by themselves, and an alarm mustn't hang on a second program
 - [ ] Then the same question for the hardware services (Bluetooth, battery, backlight, camera)
@@ -863,7 +866,7 @@ most of the other GPL and LGPL packages with them.
 espeak (GPLv3) is optional and a program of its own, so it can stay.
 
 ### 23. A library for games (later)
-Added 2026-12-27, at the user's request; not started, and after the order at the top. x2d and
+Added 2026-12-27, at the user's request; its core and a first game are written, not on GitHub yet. x2d and
 x3d draw; a game needs more around them. A small library over both (perhaps `xgame`), for small
 and middling games made for FreeBSD-X, not an editor like Unity's or Godot's. Who builds it is
 agreed with the sessions that made the two engines.
@@ -888,10 +891,10 @@ GitHub. Most of it ships in the `freebsd-x` package already: the toolkit's heade
 library and pkg-config file, `xpkg` (install, list, remove an app), and a desktop with no
 screen to test in. It stays in the main package: it's small.
 
-- [ ] Proven from outside: a test that builds both starter apps (`sdk/xkit/template`,
+- [ ] (written 2026-12-28, `test-sdk.sh`; still to pass on a real package) Proven from outside: a test that builds both starter apps (`sdk/xkit/template`,
       `template-canvas`) against an installed package, outside the source tree, and starts
       them. (2026-12-27: the canvas one needed a pkg-config file written by hand, and ended
-      with a crash when it couldn't find the toolkit's shaders.)
+      with a crash when it couldn't find the toolkit's shaders; that's fixed, 2026-12-28.)
 - [ ] The guides (apps, the canvas, 3D) and the starter apps installed with the package, and
       `xpkg new NAME`: a new app from a starter
 - [ ] A reference of every public class and function, made from the headers
@@ -902,14 +905,15 @@ screen to test in. It stays in the main package: it's small.
 *Done when:* someone with only the released package and the guide builds the starter app,
 changes it, and sees it in the launcher, without our source tree.
 
-### 25. A code editor (later)
-Added 2026-12-27, at the user's request; not started, and after the SDK (section 24), which
+### 25. A code editor
+Added 2026-12-27, at the user's request; the app is on GitHub since 2026-12-28 (freebsd-x/Code,
+e2e `code`), in no package yet. With the SDK (section 24), which
 it's for: an app written, built, run and installed on FreeBSD-X itself, without VS Code. An
 app of its own ("Code"), as Windows has Notepad and VS Code: Text Editor stays the simple one,
 and both use the toolkit's editing field, which has tabs, line numbers, word wrap, find and
 replace, and colours for eight languages today.
 
-- [ ] What Code may do, decided by the user 2026-12-27. It gets two rights no other app but
+- [x] (2026-12-28, enforced by the desktop) What Code may do, decided by the user 2026-12-27. It gets two rights no other app but
       the Terminal has, with four limits:
   - one project folder, read and written inside it only; and commands run through the
     Terminal's service (Build, Run, the terminal below)
@@ -920,21 +924,22 @@ replace, and colours for eight languages today.
   - what it runs is seen in the panel below, never out of sight
 - [x] (2026-12-27) The parts that need no window, with tests: a project's files, a file found
       by part of its name, text found in every file, a build's output read for its mistakes,
-      and the editing helpers (in a clone, not on GitHub yet)
-- [ ] A folder opened as a project: its tree at the side, files opened in tabs from it, new,
+      and the editing helpers
+- [x] (2026-12-28) A folder opened as a project: its tree at the side, files opened in tabs from it, new,
       renamed and deleted there
-- [ ] Find in every file of the folder, and open a file by typing part of its name
+- [x] (2026-12-28) Find in every file of the folder, and open a file by typing part of its name
 - [ ] Editing for code: indenting kept and by the language, matching brackets shown and
       closed, a line or block commented, moved and copied, several cursors
-- [ ] Build and Run from the window: the output below, a mistake's line opened by a click
+- [x] (2026-12-28) Build and Run from the window: the output below, a mistake's line opened by a click
       (meson and ninja first, as the SDK's starter apps use)
 - [ ] A terminal below, the Terminal's own part
-- [ ] Example apps, opened from Code's first page and its New menu: small, whole apps to read,
+- [ ] (2026-12-28: a counter, a to-do list, a note that saves, moving pixels and the two starters,
+      from the first page; the 2D game and the 3D scene are left) Example apps, opened from Code's first page and its New menu: small, whole apps to read,
       run and change (a counter, a to-do list, a notes app that saves, a drawing canvas, a
       2D game and a 3D scene once their libraries are ready). Opening one copies it to a folder
       of the person's own; each is built by the tests, so that none goes stale. (Asked for by
       the user, 2026-12-27)
-- [ ] For an app of ours: New app from a starter, Run in the desktop, Install with `xpkg`
+- [x] (2026-12-28) For an app of ours: New app from a starter, Run in the desktop, Install with `xpkg`
 - [ ] What the code means, from a language server (clangd first): mistakes underlined while
       typing, names completed, go to where a name is defined, rename
 - [ ] Git: what changed marked beside the lines, a list of changed files, commit
