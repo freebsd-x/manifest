@@ -45,7 +45,8 @@ def main():
     for p in root.iter("project"):
         name, path = p.get("name"), p.get("path", p.get("name"))
         names.add(name)
-        if name in SKIP:
+        # (Other people's code, not built with the desktop: default.xml's "External".)
+        if name in SKIP or "notdefault" in (p.get("groups") or "").split(","):
             continue
         url = f"{remotes[p.get('remote', d_remote)]}/{name}.git"
         target = os.path.join(a.dest, path)

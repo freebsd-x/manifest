@@ -27,6 +27,15 @@
   <project name="xtfs"           path="kernel/xtfs"         />
   <project name="ng_ubt"         path="kernel/ng_ubt"       />
 
+  <!-- ── External ─────────────────────────────────────────────────────── -->
+  <!-- Other people's code, kept at the version FreeBSD-X tried, with what
+       FreeBSD-X changed in it on top (each repo's FREEBSD-X.md says). Not built
+       with the desktop, not in its package. Group "notdefault": `repo sync`
+       leaves them out unless asked (repo init ... -g default,external), and so
+       do CI's checkout and the port's update (which reads lines that begin
+       <project name=: keep groups first here). -->
+  <project groups="notdefault,external" name="mesa-terakan" path="external/mesa-terakan" />
+
   <!-- ── Services ─────────────────────────────────────────────────────── -->
 
   <!-- ── Apps ──────────────────────────────────────────────────────────── -->
