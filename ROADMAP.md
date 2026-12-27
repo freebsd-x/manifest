@@ -508,6 +508,24 @@ pushed with the user's OK.
       xkit 8830ea4, xweb 701367d; e2e `webpdf`)
 - [x] A Settings page for it (the panel's third part): the search engine, default zoom, ask
       where to save, clear history and cookies (e2e `websettings`; its notes wrap, xweb 8f4f7b0)
+- [ ] Back, Forward, Reload as icons and a Home button (Alt+Home: the new tab's page), with
+      a house of our own in the icon set (2026-12-27: written, to be built and shown)
+- [ ] A main menu (⋮) at the toolbar's right end, as Chromium's: New tab, History, Downloads,
+      Favourites, Zoom, Find, Print, Settings, Open in Chromium; Settings is found there, and
+      the word buttons leave the toolbar (asked for 2026-12-27)
+- [ ] The camera and the microphone for web pages (asked for 2026-12-27): today a page can use
+      neither, so a video call's site can't see or hear the user. In parts:
+  - [ ] the engine: `navigator.mediaDevices.getUserMedia` and `enumerateDevices`, a
+        `MediaStream` shown in a `<video>` and drawn to a canvas; the pictures from the
+        compositor's Camera service, the sound from the desktop's microphone (the browser
+        session's; a tab's sandbox opens no device itself)
+  - [ ] the Browser: asked each time a site first wants one ("naver.com wants to use your
+        camera": Allow, Block), a sign in the address field and on the tab while one is in
+        use, and the answer kept for the site
+  - [ ] Settings: the sites allowed and blocked, to look through and change
+  - [ ] then, for calls themselves: WebRTC (a far larger piece; not planned yet)
+  - On the iMac no camera is seen at all yet: webcamd isn't installed (no /dev/video0), and
+    its FaceTime camera is untried
 - Open: an app that set a pointer shape doesn't set it again when the pointer comes back
   into its window from outside (every app, not only the Browser)
 - Open: no "Save link as…" (downloads always go to Downloads: ask the user); a POST answered
