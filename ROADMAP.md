@@ -341,7 +341,11 @@ stays in Capsicum and never touches a disk itself.
       installed by itself).
       FreeBSD's loader on the EFI partition is renewed with them, when it's its own (still
       to be seen in a virtual machine).
-      Left: UFS as a choice; moving on to the next FreeBSD release; BIOS
+      Moving on to the next FreeBSD release: with the same button, once we've tried that release
+      and listed it (2026-12-27: tested with made-up updates; a real move not tried yet).
+      Wi-Fi works on a computer just installed: it had none, as nothing made the adapter ready
+      (`freebsdx_wifi`, 2026-12-27; not yet on a real computer).
+      Left: UFS as a choice; BIOS
       (the boot code is put on the disk but was never tried, and FreeBSD's loader there
       shows no graphics).
 - [x] **Done:** Restart; the stick can be taken out; first boot reaches the login screen
@@ -379,8 +383,10 @@ stays in Capsicum and never touches a disk itself.
       `packaging/test-installer.sh`, four starts: installed, two failures made up, repaired
       by itself in Recovery, started again. It copies a person's files to a USB stick too, and says what
       couldn't be copied. Left: a real computer; reinstalling (written, but
-      nothing to download until there's a release on GitHub Releases); erasing, a
-      terminal; refreshing the partition after an update; its Wi-Fi.
+      nothing to download until there's a release on GitHub Releases); a terminal.
+      2026-12-27: the update tool refreshes the partition once the system has started with the
+      update, and copies the Wi-Fi networks to it (not when the disk is encrypted: the
+      partition isn't). Still to be seen in a virtual machine.
       Not planned: recovery from the firmware over the internet with an empty disk (Macs can,
       their firmware does it; PCs mostly can't, and iPXE is GPL): a stick from `make-live.sh`
       is the answer there.
@@ -718,7 +724,9 @@ same names, so that apps notice nothing (fetching and sign-in already work so):
       45 that nothing called are removed (2026-12-27). Of the 145 names left, 84 stay, 14 only
       keep data, 36 work on files or wait for other programs, 8 talk to hardware; passwords,
       codes and terminals never go into an ordinary helper
-- [ ] First, with notes alone (nothing used the bookmarks service; the Browser keeps its own): the bus hands a name to a helper, and the helper learns from the server which app is asking (never from the message); memory measured, as each helper costs some
+- [x] First, with notes alone: they're kept by a helper, `xdata` (2026-12-27; e2e `notes-helper`
+      ends it while Notes is open: the desktop stays, it's started again and the notes are there).
+      The server checks who asks before anything goes to it. It uses 3 MB; the server 64 to 86 MB
 - [ ] One helper for the services that only keep data (calendar, contacts, bookmarks, crash reports, ad blocking); started by the server, started again if it ends; apps told when it's away for a moment
 - [ ] The data services moved a few at a time, the full tests after each move
 - [ ] Then the same question for the hardware services (Bluetooth, battery, backlight, camera)
