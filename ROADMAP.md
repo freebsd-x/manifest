@@ -753,6 +753,18 @@ bookmarks: first "Reset my settings", then the factory reset.
 - [ ] Both in `packaging/test-installer.sh`, with and without encryption
 - Only on computers installed from the stick (ZFS, the Recovery partition).
 
+### 22. No GPL library in FreeBSD-X
+
+Our own code is MIT, but two libraries it's linked with are GPL as FreeBSD builds them, and bring
+most of the other GPL and LGPL packages with them.
+
+- [ ] poppler (GPLv2; the PDF Viewer only) → pdfium (BSD and Apache, in FreeBSD's packages). Pages
+      compared picture by picture before it changes; text, contents and passwords by the tests.
+- [ ] ffmpeg (GPLv3 as packaged; video, music, saving pictures, screen recording) → our own build
+      without its GPL parts (LGPL), and recording through OpenH264 (BSD) instead of x264.
+- Later, perhaps: CUPS (Apache itself) brings in D-Bus and Avahi. espeak (GPLv3) is optional and
+  a program of its own, so it can stay.
+
 ## Completed
 
 - [x] DRM/KMS direct display server (no X11)
