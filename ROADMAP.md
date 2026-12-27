@@ -829,6 +829,16 @@ most of the other GPL and LGPL packages with them.
       loads its library. Without them dbus, dbus-glib, avahi and gdbm aren't installed. So that
       nothing is lost, network printers are then found by a small search of our own (mDNS); USB
       printers and those added by address don't need it. (Decided by the user, 2026-12-27.)
+- [ ] webcamd (GPLv2: Linux's camera drivers run as a program; what makes a USB camera
+      `/dev/video0` on FreeBSD) → a USB camera reader of our own (MIT), to decide later (asked
+      for 2026-12-27). Not linked with anything of ours, a package beside FreeBSD-X as the
+      Radeon's firmware is; but without it no camera. Ours, as the phone and camera storage
+      (MTP/PTP) was written and not taken: USB cameras follow an open standard (UVC), and
+      FreeBSD's USB library is BSD. In the compositor's Camera service, which today has
+      ffmpeg read `/dev/video0`: find the camera, choose a size and rate, take its stream
+      (MJPEG, or YUY2 as it comes), hand pictures to the apps as now. Standard webcams only
+      (webcamd's TV tuners and tablets not). To be tried on real cameras: the iMac's FaceTime
+      camera first, with webcamd installed once to see that the camera works at all.
 
 espeak (GPLv3) is optional and a program of its own, so it can stay.
 
