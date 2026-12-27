@@ -803,6 +803,11 @@ most of the other GPL and LGPL packages with them.
       without its GPL parts (LGPL), and recording through OpenH264 (BSD) instead of x264.
 - Later, perhaps: CUPS (Apache itself) brings in D-Bus and Avahi. espeak (GPLv3) is optional and
   a program of its own, so it can stay.
+- [ ] cups → our own build without avahi and dbus, after ffmpeg. FreeBSD-X doesn't use dbus: it
+      comes only with printing (cups → avahi, which finds network printers → dbus), and the server
+      loads its library. Without them dbus, dbus-glib, avahi and gdbm aren't installed. So that
+      nothing is lost, network printers are then found by a small search of our own (mDNS); USB
+      printers and those added by address don't need it. (Decided by the user, 2026-12-27.)
 
 ## Completed
 
