@@ -508,11 +508,16 @@ pushed with the user's OK.
       xkit 8830ea4, xweb 701367d; e2e `webpdf`)
 - [x] A Settings page for it (the panel's third part): the search engine, default zoom, ask
       where to save, clear history and cookies (e2e `websettings`; its notes wrap, xweb 8f4f7b0)
-- [ ] Back, Forward, Reload as icons and a Home button (Alt+Home: the new tab's page), with
-      a house of our own in the icon set (2026-12-27: written, to be built and shown)
-- [ ] A main menu (⋮) at the toolbar's right end, as Chromium's: New tab, History, Downloads,
-      Favourites, Zoom, Find, Print, Settings, Open in Chromium; Settings is found there, and
-      the word buttons leave the toolbar (asked for 2026-12-27)
+- [x] Back, Forward, Reload as icons and a Home button (Alt+Home: the new tab's page), with
+      a house of our own in the icon set; a main menu (⋮) at the toolbar's right end, as
+      Chromium's: New tab, Favourites, History, Downloads, Zoom, Find, Print, Settings, Open
+      in Chromium; Settings is found there, and the word buttons left the toolbar
+      (2026-12-27, xweb 07f0df0, xrender 2652076; the Browser's scenarios and layout-audit-200)
+- Not yet, beside Chromium: a new window and a private one, a favourites bar, a menu on a tab
+  (reload, duplicate, close the others), "Save image as" and "View page source", tooltips,
+  full screen (F11); in Settings: what opens at start, a home page's address, the sites'
+  permissions. An idle tab draws without rest (naver.com: most of a core in software, also
+  minimized): the browser session has it
 - [ ] The camera and the microphone for web pages (asked for 2026-12-27): today a page can use
       neither, so a video call's site can't see or hear the user. In parts:
   - [ ] the engine: `navigator.mediaDevices.getUserMedia` and `enumerateDevices`, a
