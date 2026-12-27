@@ -27,6 +27,7 @@ below.
    the hardware services, then what was gained, measured.
 6. **Later: apps simpler to write** (section 9).
 7. **Later: a library for games** (section 23), on the 2D and 3D engines there are.
+8. **Later: a code editor** (section 25), for writing FreeBSD-X apps on FreeBSD-X.
 
 ## Now: dependable in daily use
 
@@ -850,6 +851,30 @@ screen to test in. It stays in the main package: it's small.
 
 *Done when:* someone with only the released package and the guide builds the starter app,
 changes it, and sees it in the launcher, without our source tree.
+
+### 25. A code editor (later)
+Added 2026-12-27, at the user's request; not started, and after the SDK (section 24), which
+it's for: an app written, built, run and installed on FreeBSD-X itself, without VS Code. An
+app of its own ("Code"), as Windows has Notepad and VS Code: Text Editor stays the simple one,
+and both use the toolkit's editing field, which has tabs, line numbers, word wrap, find and
+replace, and colours for eight languages today.
+
+- [ ] A folder opened as a project: its tree at the side, files opened in tabs from it, new,
+      renamed and deleted there
+- [ ] Find in every file of the folder, and open a file by typing part of its name
+- [ ] Editing for code: indenting kept and by the language, matching brackets shown and
+      closed, a line or block commented, moved and copied, several cursors
+- [ ] Build and Run from the window: the output below, a mistake's line opened by a click
+      (meson and ninja first, as the SDK's starter apps use)
+- [ ] A terminal below, the Terminal's own part
+- [ ] For an app of ours: New app from a starter, Run in the desktop, Install with `xpkg`
+- [ ] What the code means, from a language server (clangd first): mistakes underlined while
+      typing, names completed, go to where a name is defined, rename
+- [ ] Git: what changed marked beside the lines, a list of changed files, commit
+- [ ] More languages coloured (C++ in full, Rust, Go, meson, TOML, YAML), blocks folded
+
+*Done when:* the starter app is made, changed, built, run and installed from the code editor
+alone, and a mistake typed in it is underlined and its line opened from the build's output.
 
 ## Completed
 
