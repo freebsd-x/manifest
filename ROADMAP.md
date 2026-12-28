@@ -907,15 +907,16 @@ GitHub. Most of it ships in the `freebsd-x` package already: the toolkit's heade
 library and pkg-config file, `xpkg` (install, list, remove an app), and a desktop with no
 screen to test in. It stays in the main package: it's small.
 
-- [ ] (written 2026-12-28, `test-sdk.sh`; still to pass on a real package) Proven from outside: a test that builds both starter apps (`sdk/xkit/template`,
+- [x] (2026-12-28, `test-sdk.sh`, passed on package 202612280846) Proven from outside: a test that builds both starter apps (`sdk/xkit/template`,
       `template-canvas`) against an installed package, outside the source tree, and starts
       them. (2026-12-27: the canvas one needed a pkg-config file written by hand, and ended
       with a crash when it couldn't find the toolkit's shaders; that's fixed, 2026-12-28.)
-- [ ] The guides (apps, the canvas, 3D) and the starter apps installed with the package, and
+- [x] (2026-12-28) The guides (apps, the canvas, 3D) and the starter apps installed with the package, and
       `xpkg new NAME`: a new app from a starter
-- [ ] A reference of every public class and function, made from the headers
-- [ ] A promise: which headers are public, and that an app built today runs after updates
-      (the library's version number is there for it: `sdk/xkit/docs/ABI.md`)
+- [x] (2026-12-28) A reference of every public class and function, made from the headers
+- [x] (2026-12-28) A promise: which headers are public, and that an app built today runs after updates
+      (the library's version number is there for it: `sdk/xkit/docs/ABI.md`; a test compares each
+      build with the last release's record, which is made with the first release)
 - [ ] Later, when someone outside writes an app: signing, and a place to get apps from
 
 *Done when:* someone with only the released package and the guide builds the starter app,
@@ -944,8 +945,9 @@ replace, and colours for eight languages today.
 - [x] (2026-12-28) A folder opened as a project: its tree at the side, files opened in tabs from it, new,
       renamed and deleted there
 - [x] (2026-12-28) Find in every file of the folder, and open a file by typing part of its name
-- [ ] Editing for code: indenting kept and by the language, matching brackets shown and
-      closed, a line or block commented, moved and copied, several cursors
+- [x] (2026-12-28) Editing for code: indenting kept and by the language, matching brackets shown and
+      closed, a line or block commented, moved and copied, several cursors (a word changed in
+      all its places at once)
 - [x] (2026-12-28) Build and Run from the window: the output below, a mistake's line opened by a click
       (meson and ninja first, as the SDK's starter apps use)
 - [ ] A terminal below, the Terminal's own part
@@ -958,8 +960,9 @@ replace, and colours for eight languages today.
 - [x] (2026-12-28) For an app of ours: New app from a starter, Run in the desktop, Install with `xpkg`
 - [ ] What the code means, from a language server (clangd first): mistakes underlined while
       typing, names completed, go to where a name is defined, rename
-- [ ] Git: what changed marked beside the lines, a list of changed files, commit
-- [ ] More languages coloured (C++ in full, Rust, Go, meson, TOML, YAML), blocks folded
+- [x] (2026-12-28) Git: what changed marked beside the lines, a list of changed files, commit
+- [ ] More languages coloured (2026-12-28: Rust, Go, Meson, TOML, YAML and Makefiles; C++ in full
+      is left), blocks folded
 
 *Done when:* the starter app is made, changed, built, run and installed from the code editor
 alone, and a mistake typed in it is underlined and its line opened from the build's output.
