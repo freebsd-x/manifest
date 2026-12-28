@@ -158,6 +158,9 @@ The compositor already reports a handler that holds its loop too long (`slow XBu
       the loop already, in newer code. Saved settings, file lists and the Browser's list of tabs
       (a dozen, one of 1.3 s) only touch memory: a slow call's line now says how many pages were
       read back from disk, so the next logs tell whether the laptop was short of it.
+      (2026-12-28, 25 hours more: eleven slow calls, the longest 0.28 s; the volume, updates and disks
+      among them are off the loop in newer code. The laptop was short of memory: about 7 GB read
+      back from swap in 38 hours, with builds beside the desktop.)
 
 *Done when:* a week's logs have no `slow XBus handler` line.
 
