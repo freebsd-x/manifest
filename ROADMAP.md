@@ -830,11 +830,16 @@ same names, so that apps notice nothing (fetching and sign-in already work so):
 - [x] First, with notes alone: they're kept by a helper, `xdata` (2026-12-27; e2e `notes-helper`
       ends it while Notes is open: the desktop stays, it's started again and the notes are there).
       The server checks who asks before anything goes to it. It uses 3 MB; the server 64 to 86 MB
-- [ ] One helper for the services that only keep data (calendar, contacts, bookmarks, crash reports, ad blocking); started by the server, started again if it ends; apps told when it's away for a moment
-- [ ] The data services moved a few at a time, the full tests after each move. Moved:
+- [x] One helper for the services that only keep data (calendar, contacts, bookmarks, crash reports); started by the server, started again if it ends; apps told when it's away for a moment
+- [x] The data services moved a few at a time, the full tests after each move. Moved:
       notes; the Browser's bookmarks and history, crash reports, computers to wake
       SSH keys, variables and text shortcuts (2026-12-27; a helper's notices are shown by the
-      server); contacts, calendar and reminders (2026-12-28). Left: ad blocking
+      server); contacts, calendar and reminders (2026-12-28)
+- Ad blocking stays in the server (read through 2026-12-28): it doesn't only keep data. It
+  downloads through the server, asks the root service to change `/etc/hosts`, and works on a thread
+  of its own; the helper does one thing at a time, and is started again after 30 seconds without an
+  answer, where a download may take 90. The one part that reads what comes from outside, the list,
+  has fixed limits and is tested with 20,000 damaged ones
 - The clock (timers and alarms) stays in the server (2026-12-27): it's small, its rules are tested
   by themselves, and an alarm mustn't hang on a second program
 - [x] Then the same question for the hardware services (Bluetooth, battery, backlight, camera).
