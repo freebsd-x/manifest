@@ -40,9 +40,15 @@ below.
    - [x] (2026-12-28) The test, `idle-load`: at most 4% of a core for the desktop and for each
      app, with nothing happening. It found Font Manager at 22%, now 1%.
    - [ ] Every app lays its window out ten times a second when idle; cheap in most, not free.
+     - [x] (2026-12-28) Once a second while no one can see it: ten open apps behind a locked
+       screen went from 5.2% of a core to 0.8%.
+     - [ ] The same in sight, where ten apps still take 5%.
    - [ ] A dark screen. The laptop's own night at the sign-in screen, 2026-12-28: the desktop woke
-     the processor 83 times a second for nothing, 0.25% of a core. Slower timers while it's dark,
-     and the taskbar's five questions a second paused: written, to be measured.
+     the processor 83 times a second for nothing, 0.25% of a core.
+     - [x] (2026-12-28) Its timers go slowly while it's dark, and the sound mixer sleeps while no
+       one plays (it went round 43 times a second, day and night).
+     - [ ] Measured on the laptop itself, over a night. (Pausing the taskbar was tried and left
+       out: its gain was too small to see.)
 5. **The desktop server made safer, to the end** (section 20): contacts and the calendar, then
    the hardware services, then what was gained, measured.
 6. **Later: apps simpler to write** (section 9).
