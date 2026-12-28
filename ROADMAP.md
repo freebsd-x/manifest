@@ -61,7 +61,8 @@ below.
        (0.26%): it and the lock screen never rested, and the bridge looked ten times a second.
        13 wake-ups a second are 6, and the bridge's 10 are 4. A paused video woke its player a
        hundred times a second, and doesn't now.
-     - [ ] While the screen is dark, those two do less still
+     - [x] (2026-12-29) While the screen is dark, those two are told so and draw nothing: 4
+       wake-ups a second in a test (`sign-in-dark`). Not yet measured on the laptop overnight.
 5. **The desktop server made safer, to the end** (section 20): contacts and the calendar, then
    the hardware services, then what was gained, measured.
 6. **Later: apps simpler to write** (section 9).
@@ -70,7 +71,13 @@ below.
 
 Also proposed, with no place in the order yet: Tab, Enter, Esc and the arrows looked at in the
 Browser's pages, Installer, Recovery, Mail, Contacts and the Assistant. The first look, at the
-other apps (2026-12-27), found about fifteen faults.
+other apps (2026-12-27), found about fifteen faults. (2026-12-29: Installer and Recovery work by
+keyboard alone. Mail, Contacts and the Assistant are written, not tested yet. In the Browser's
+pages eight gaps were found by reading, to be tried: a page's dialog doesn't take the keyboard,
+`autofocus` does nothing, a slider has no arrows.)
+
+Shortcuts (2026-12-29): each does one thing and no app hears its keys. Super+F is Files, Super+S
+Settings, Super+D the desktop, Super+1 to 9 the taskbar's apps: named after our own apps.
 
 ## Now: dependable in daily use
 
