@@ -55,8 +55,13 @@ below.
      the processor 83 times a second for nothing, 0.25% of a core.
      - [x] (2026-12-28) Its timers go slowly while it's dark, and the sound mixer sleeps while no
        one plays (it went round 43 times a second, day and night).
-     - [ ] Measured on the laptop itself, over a night. (Pausing the taskbar was tried and left
-       out: its gain was too small to see.)
+     - [x] Measured on the laptop itself, over a night, 2026-12-29: 0.06% of a core. (Pausing
+       the taskbar was tried and left out: its gain was too small to see.)
+     - [x] (2026-12-29) That night showed the sign-in screen, busier than the desktop itself
+       (0.26%): it and the lock screen never rested, and the bridge looked ten times a second.
+       13 wake-ups a second are 6, and the bridge's 10 are 4. A paused video woke its player a
+       hundred times a second, and doesn't now.
+     - [ ] While the screen is dark, those two do less still
 5. **The desktop server made safer, to the end** (section 20): contacts and the calendar, then
    the hardware services, then what was gained, measured.
 6. **Later: apps simpler to write** (section 9).
