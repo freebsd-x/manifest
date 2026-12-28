@@ -39,10 +39,11 @@ below.
    week of use shows chooses what leaves the main loop next.
    - [x] (2026-12-28) The test, `idle-load`: at most 4% of a core for the desktop and for each
      app, with nothing happening. It found Font Manager at 22%, now 1%.
-   - [ ] Every app lays its window out ten times a second when idle; cheap in most, not free.
+   - [x] Every app laid its window out ten times a second when idle; cheap in most, not free.
      - [x] (2026-12-28) Once a second while no one can see it: ten open apps behind a locked
        screen went from 5.2% of a core to 0.8%.
-     - [ ] The same in sight, where ten apps still take 5%.
+     - [x] (2026-12-28) In sight, twice a second once nothing has changed for three seconds: the
+       same ten went from 5.2% to 1.3%.
    - [ ] A dark screen. The laptop's own night at the sign-in screen, 2026-12-28: the desktop woke
      the processor 83 times a second for nothing, 0.25% of a core.
      - [x] (2026-12-28) Its timers go slowly while it's dark, and the sound mixer sleeps while no
@@ -569,8 +570,9 @@ pushed with the user's OK.
   - [ ] then, for calls themselves: WebRTC (a far larger piece; not planned yet)
   - On the iMac no camera is seen at all yet: webcamd isn't installed (no /dev/video0), and
     its FaceTime camera is untried
-- Open: an app that set a pointer shape doesn't set it again when the pointer comes back
-  into its window from outside (every app, not only the Browser)
+- (2026-12-28) A pointer shape lost in every app was this: over a window's own edge the desktop
+  shows its arrows, and back inside the plain arrow stayed over a text field. The desktop keeps
+  what the app asked for last. Back from the taskbar or another window it was right already
 - Open: no "Save link as…" (downloads always go to Downloads: ask the user); a POST answered
   with a file still says it can't be shown; a download link on another site is first handed
   to a new process; zoomed SVG and canvas pictures are a little soft
@@ -737,7 +739,14 @@ the laptop's graphics card today and, slowly, drawn by the processor.
 - [x] A glTF model opened in the demo app, through the file chooser (2026-12-27)
 - [x] Animations of nodes: keyframes for place, turn and size, read from glTF (2026-12-26)
 - [x] A guide page, `sdk/x3d/docs/GUIDE.md` (and `sdk/x2d/docs/GUIDE.md` for the canvas) (2026-12-26)
-- [ ] Skins (shapes bent by bones) and morph targets; an app template
+- [x] (2026-12-28) Shapes bent by bones, and shapes with other looks (a smile, a closed eye:
+      glTF's morph targets), by hand or from a model with their animations; tried with seven of
+      Khronos's sample models
+- [x] (2026-12-28) An app template: `xpkg new NAME --3d`, a toy robot that jumps when it's
+      clicked. The package had only the guide: the engine's headers, libraries and pkg-config
+      file (`fbx-3d`) are installed with it now
+- [ ] The bending done by the graphics card: the processor does it now, fine for a few figures of
+      ten thousand corners, not for a crowd
 
 *Done when:* the demo app shows a glTF model turning, in a window among the others, on the
 laptop's graphics card and drawn by the processor, and only its own part of the window is
