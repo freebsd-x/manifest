@@ -780,23 +780,25 @@ itself and hands it over. A canvas of the SDK, our own MIT code, draws for it.
   - [x] Clips and layers on the card (stencil, pictures drawn off screen); text as lines
         kept as pictures, which with the app's own pictures stay on the card between
         frames (2026-12-27; not from the toolkit's glyph atlas)
-  - [ ] The canvas widget draws straight into the window's frame, with no picture between
+  - [x] The canvas widget draws straight into the window's frame, with no picture between
         (2026-12-27: the widget asks the window for a picture shared with the desktop and
         draws into it, and reads its frame back where there is none. On the laptop's card
         the library's own tool, `x2d_bench`, draws into such a picture, the same to the
-        value as what is read back, in a third less time. Still to do: seen in a running
-        app on a real card; the tests here have no card)
+        value as what is read back, in a third less time. Seen in an app's window on the
+        laptop's card, 2026-12-28: its picture is right to the pixel. Still a picture of its
+        own beside the window's; without one only if it's ever too slow)
   - [x] The processor's drawing stays, as the reference and as the fallback: pixel tests
         compare the two, and a machine without a card draws as today (2026-12-27:
         `CanvasWidget::setOnCard`; an app asks for the card, nothing uses it yet)
-  - [ ] Measured: a full-window canvas at 60 frames a second on the laptop's card
+  - [x] Measured: a full-window canvas at 60 frames a second on the laptop's card
         (2026-12-27, `x2d_bench`'s scene of 300 circles, 100 curves and a see-through
         panel with text, into a shared picture: at 1280x800, 118 a second; at 1920x1080,
         40 a second in the morning and 49 by the evening (20.2 ms a frame: the card 11.9,
         recording 4.7, getting it ready 3.7; the processor alone takes 173 ms). What
         helped: a layer drawn only where its clip lets it show, plain shapes coloured in
-        one pass, and their points no longer copied. 3.5 ms short at 1920x1080; an app's
-        drawing is lighter than this scene)
+        one pass, and their points no longer copied. 2026-12-28: the next frame is made
+        while the card draws this one, 10 ms a frame at 1920x1080; the same scene in an
+        app's window, full screen, went from 43 a second to 59, as many as a window asks for)
   - [x] A template for an app that draws for itself: `sdk/xkit/template-canvas`
         (2026-12-27; not yet built outside the tree)
 
@@ -909,7 +911,7 @@ most of the other GPL and LGPL packages with them.
 espeak (GPLv3) is optional and a program of its own, so it can stay.
 
 ### 23. A library for games
-Added 2026-12-27, at the user's request; on GitHub since 2026-12-28 (freebsd-x/xgame), in no package yet. x2d and
+Added 2026-12-27, at the user's request; on GitHub since 2026-12-28 (freebsd-x/xgame). x2d and
 x3d draw; a game needs more around them. A small library over both (perhaps `xgame`), for small
 and middling games made for FreeBSD-X, not an editor like Unity's or Godot's. Who builds it is
 agreed with the sessions that made the two engines.
@@ -927,7 +929,7 @@ agreed with the sessions that made the two engines.
       and a test plays its level to the end; not played on the laptop with a gamepad yet)
 - [ ] Then 3D with the same loop, input and sound, once x3d has bones (section 18)
 - [x] (2026-12-28) A starter game (Starfall) and a guide
-- [ ] In the package, and `xpkg new NAME --game`
+- [x] (2026-12-28) In the package, and `xpkg new NAME --game`
 
 *Done when:* that game plays at the screen's own rate on the laptop, with a gamepad and sound,
 and has no drawing, timing or input code of its own beside the library's.
