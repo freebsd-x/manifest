@@ -1005,8 +1005,9 @@ Vulkan in it. Who does it: the Assistant session, asked 2026-12-28.
       fetched and checked against its SHA-256, started, and at each sign-in; removed there too
 - [ ] The speech model fetched the same way (base, 142 MB; small hears Korean better)
 - [ ] The models aren't in our package: over 1 GB, for everyone
-- [ ] The graphics card measured against the processor, on the laptop (UHD 620) and the iMac, and
-      the faster one used; memory too, on a computer with 8 GB
+- [ ] The graphics card measured against the processor on the laptop (UHD 620), and the faster one
+      used; memory too, on a computer with 8 GB. (The iMac: the processor. Its cards are too old
+      for Mesa's Vulkan, and `llama-server --list-devices` finds none, 2026-12-28)
 - [ ] Chosen but not there: the Assistant says so, and offers to set it up
 
 *Done when:* on a fresh installation, someone presses the button, waits for the download, and
