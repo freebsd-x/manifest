@@ -18,6 +18,7 @@
   <project name="xweb"           path="sdk/xweb"            />
   <project name="x2d"            path="sdk/x2d"             />
   <project name="x3d"            path="sdk/x3d"             />
+  <project name="xgame"          path="sdk/xgame"           />
   <project name="xshell"         path="core/xshell"         />
   <project name="xlogin"         path="core/xlogin"         />
   <project name="lockscreen"     path="core/lockscreen"     />

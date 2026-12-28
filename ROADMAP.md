@@ -893,22 +893,26 @@ most of the other GPL and LGPL packages with them.
 
 espeak (GPLv3) is optional and a program of its own, so it can stay.
 
-### 23. A library for games (later)
-Added 2026-12-27, at the user's request; its core and a first game are written, not on GitHub yet. x2d and
+### 23. A library for games
+Added 2026-12-27, at the user's request; on GitHub since 2026-12-28 (freebsd-x/xgame), in no package yet. x2d and
 x3d draw; a game needs more around them. A small library over both (perhaps `xgame`), for small
 and middling games made for FreeBSD-X, not an editor like Unity's or Godot's. Who builds it is
 agreed with the sessions that made the two engines.
 
-- [ ] The loop: steady steps of time, movement that doesn't depend on the frame rate, and no more
+- [x] (2026-12-28) The loop: steady steps of time, movement that doesn't depend on the frame rate, and no more
       frames than the screen shows (first the toolkit's frame pacing, found 2026-12-27)
-- [ ] 2D: sprites and their animations, tile maps, a camera
-- [ ] Input in one place: keys held down, the mouse, gamepads (the server reads them already)
-- [ ] Sound: short effects without delay, several at once, and music
+- [x] (2026-12-28) 2D: sprites and their animations, tile maps, a camera
+- [x] (2026-12-28) Input in one place: keys held down, the mouse, gamepads (the server reads them already)
+- [x] (2026-12-28) Sound: short effects without delay, several at once, and music
 - [ ] The whole screen, with the pointer kept inside the game
-- [ ] Collisions and simple physics: 2D first (Box2D, MIT), 3D later (Jolt, MIT)
-- [ ] One real 2D game made with it, a platformer say, to find what's really needed
+- [x] (2026-12-28) Collisions and simple physics in 2D, by our own engine or by Box2D 3.2 (MIT): the
+      game chooses. `boxes` shows both, `tumble` is a car with them
+- [ ] The same in 3D, later (Jolt, MIT)
+- [ ] One real 2D game made with it, a platformer say, to find what's really needed (Hop is written,
+      and a test plays its level to the end; not played on the laptop with a gamepad yet)
 - [ ] Then 3D with the same loop, input and sound, once x3d has bones (section 18)
-- [ ] An app template and a guide page
+- [x] (2026-12-28) A starter game (Starfall) and a guide
+- [ ] In the package, and `xpkg new NAME --game`
 
 *Done when:* that game plays at the screen's own rate on the laptop, with a gamepad and sound,
 and has no drawing, timing or input code of its own beside the library's.
