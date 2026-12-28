@@ -211,10 +211,12 @@ Graphics drivers are where it will break.
       sharp text, there and back twice, the lid, and one sleep of 2 minutes, with no driver
       errors; it stays on there. Left: a panic message on the ZenBook, then on by default for
       Intel, then xdrm_radeon.
-- [ ] The port (`packaging/ports`): pinned to the 202612280846 package (2026-12-28), with a complete `pkg-plist` (32
+- [ ] The port (`packaging/ports`): pinned to the 202612282129 package (2026-12-29), with a complete `pkg-plist` (32
       files were missing, `freebsdx-session` among them), the same post-install step as
       `mkpkg.sh` (one file), and a note from `mkpkg.sh` when the list falls behind. It
-      configures from the GitHub sources alone. Left: a whole build of it, and poudriere
+      configures from the GitHub sources alone. Built whole with our own ffmpeg and
+      llama.cpp, 2026-12-29: every file of the package, the same needs, `test-sdk.sh` passes.
+      Left: installing it for real, and poudriere (a clean computer)
 
 *Done when:* the same package installs and passes the remote suite on three machines.
 
@@ -1049,6 +1051,8 @@ Vulkan in it. Who does it: the Assistant session, asked 2026-12-28.
       processor's newer instructions 65 / 21. So the processor, with our own build: `packaging/mkllama.sh`,
       in our package (18 MB). It takes 1.8 GB of memory while it runs. (The iMac: the processor too. Its cards
       are too old for Mesa's Vulkan)
+- [x] (2026-12-29) The port makes the same llama.cpp, and the package has every licence notice of
+      its parts (two were missing); Settings > Licences lists our own ffmpeg and llama.cpp
 - [ ] Chosen but not there: the Assistant says so, and offers to set it up
 
 *Done when:* on a fresh installation, someone presses the button, waits for the download, and
