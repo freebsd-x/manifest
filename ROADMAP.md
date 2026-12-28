@@ -27,6 +27,11 @@ below.
      Not used in daily work yet.
    - [ ] The scenarios' fixed waits (about 600), the slowest scenarios first: wait for the thing
      itself. A fixed wait is too long on a quiet computer and too short on a busy one.
+     (Added up, 2026-12-28: 336 s are waits on purpose, for what mustn't happen, and stay; the other
+     540 s are in many small ones, about 3 minutes of a run three at a time. So: when a scenario is
+     changed anyway, or fails on a busy computer.)
+   - [x] (2026-12-28) The scenarios timed anew: `--jobs 3` is expected to take 22 minutes (27 in three
+     fixed parts, as the laptop's full runs were)
    - [x] (2026-12-28, scripts `e2e/BUSY.md`) A list of the tests that failed in a full run and passed alone, each with its cause.
      (One, 2026-12-27, was a real fault: a pause of the desktop typed a letter twice.)
    - [x] (2026-12-28) A short run, `--changed`, and several scenarios at a time, `--jobs N`
