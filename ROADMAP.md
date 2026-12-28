@@ -426,6 +426,8 @@ stays in Capsicum and never touches a disk itself.
       (`freebsdx_wifi`, 2026-12-27; not yet on a real computer).
       2026-12-29: one name for each partition, as FreeBSD's own installer has it: a disk that had
       changed its place didn't start, as `fstab`'s names for it were gone.
+      And an EFI partition that can't be checked or mounted no longer stops the start (after a USB
+      drive was pulled out, say): it's said in the log.
       Left: UFS as a choice; BIOS
       (the boot code is put on the disk but was never tried, and FreeBSD's loader there
       shows no graphics).
