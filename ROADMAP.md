@@ -820,7 +820,16 @@ same names, so that apps notice nothing (fetching and sign-in already work so):
       server); contacts, calendar and reminders (2026-12-28). Left: ad blocking
 - The clock (timers and alarms) stays in the server (2026-12-27): it's small, its rules are tested
   by themselves, and an alarm mustn't hang on a second program
-- [ ] Then the same question for the hardware services (Bluetooth, battery, backlight, camera)
+- [x] Then the same question for the hardware services (Bluetooth, battery, backlight, camera).
+      Answered 2026-12-28 by reading them: they stay, but one. The brightness, the keyboard's light,
+      the battery and the volume are small, and a key press or the idle screen needs them at once.
+      The camera's pictures are taken by ffmpeg, a program of its own, already. The network and
+      Bluetooth's settings run other programs or ask `xblued`, off the loop
+- [ ] The one to move: a headset's sound, volume and microphone (some 1,700 lines), the only place
+      where the server takes apart what comes from outside the computer over the radio. In a helper
+      in a sandbox, that is given its sockets and hands the sound over by a pipe, as it does inside the
+      server now. Not in `xblued`: that one is root. No fault that reaches further was found in
+      it (2026-12-28), so no hurry; until then a test feeds it random bytes
 - [ ] Measured before and after: the server's memory, and what a fault in a helper costs the person
 
 ### 21. Starting afresh: my settings, or the whole computer
