@@ -894,7 +894,9 @@ most of the other GPL and LGPL packages with them.
       build without its GPL parts (LGPL), and recording through OpenH264 (BSD) instead of x264.
       `packaging/mkffmpeg.sh` makes it, in a folder of its own beside FreeBSD's; 25 files of the
       usual kinds decode to the same frames, as fast.
-- [ ] The port makes the same ffmpeg (written 2026-12-28); left: a whole build of it.
+- [x] The port makes the same ffmpeg: built whole 2026-12-28, its package has the files of the
+      desktop's own and passes `test-sdk.sh`. Left: installed for real, and built on a computer
+      without the packages it needs
 - [ ] cups (Apache itself) → our own build without avahi and dbus, after ffmpeg. FreeBSD-X doesn't use dbus: it
       comes only with printing (cups → avahi, which finds network printers → dbus), and the server
       loads its library. Without them dbus, dbus-glib, avahi and gdbm aren't installed. So that
