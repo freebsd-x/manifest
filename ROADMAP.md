@@ -989,7 +989,7 @@ replace, and colours for eight languages today.
       of the person's own; each is built by the tests, so that none goes stale. (Asked for by
       the user, 2026-12-27)
 - [x] (2026-12-28) For an app of ours: New app from a starter, Run in the desktop, Install with `xpkg`
-- [ ] **Libraries** (decided by the user, 2026-12-28): a page where a project gets a library when it
+- [x] **Libraries** (decided by the user, 2026-12-28): a page where a project gets a library when it
       needs one, from Meson's public list (the WrapDB: 367 libraries, 2026-12-28), as Xcode, CLion,
       Qt Creator and Arduino have it. After the installation on a USB drive
   - [x] (2026-12-28) Search and Add: the library's `.wrap` goes in `subprojects/` (its version and checksum in it),
@@ -999,8 +999,8 @@ replace, and colours for eight languages today.
   - [x] (2026-12-28) Its licence shown before it's added, read from the library itself (the list doesn't say it),
         with a word of warning for the GPL. Said too: its build runs with the person's rights
   - [x] (2026-12-28) Taken out again
-  - [ ] A newer version offered
-  - [ ] Later: a build that fails for want of a known library offers to add it
+  - [x] (2026-12-28) A newer version said and fetched; if that fails, all stays as it was
+  - [x] (2026-12-28) A build that fails for want of a library's header, or of a dependency, offers to find it
   - Box2D: the list has 2.4.1 and `xgame` 3.2.0. Neither goes into the desktop's package; whoever
     wants 2.4.1 adds it here. A game gets physics with `xgame`, from the SDK
 - [ ] What the code means, from a language server (clangd first): mistakes underlined while
@@ -1025,9 +1025,12 @@ Vulkan in it. Who does it: the Assistant session, asked 2026-12-28.
       fetched and checked against its SHA-256, started, and at each sign-in; removed there too
 - [ ] The speech model fetched the same way (base, 142 MB; small hears Korean better)
 - [ ] The models aren't in our package: over 1 GB, for everyone
-- [ ] The graphics card measured against the processor on the laptop (UHD 620), and the faster one
-      used; memory too, on a computer with 8 GB. (The iMac: the processor. Its cards are too old
-      for Mesa's Vulkan, and `llama-server --list-devices` finds none, 2026-12-28)
+- [x] (2026-12-28) The graphics card measured against the processor on the laptop (i7-8550U, UHD 620; tokens a
+      second read / written, the 1.5B model): FreeBSD's package 5.3 / 4.1 on the processor, 30 / 6.6 on the
+      graphics chip, and there only with its memory asked for in small pieces; a build of our own with the
+      processor's newer instructions 65 / 21. So the processor, with our own build: `packaging/mkllama.sh`,
+      in our package (18 MB). It takes 1.8 GB of memory while it runs. (The iMac: the processor too. Its cards
+      are too old for Mesa's Vulkan)
 - [ ] Chosen but not there: the Assistant says so, and offers to set it up
 
 *Done when:* on a fresh installation, someone presses the button, waits for the download, and
