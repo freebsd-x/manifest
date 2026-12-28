@@ -13,8 +13,10 @@ below.
    (Sections 6, 11 and 21.)
    Put off by the user, 2026-12-27: there's no spare computer. A way without one, for when it's
    taken up: installed onto an external USB drive from this laptop, with a stick that offers only
-   USB drives, and no entry written to the computer's firmware for such a drive (the installer
-   writes one today, with `efibootmgr`).
+   USB drives, and no entry written to the computer's firmware for such a drive.
+   (2026-12-29: written, `make-live.sh -U`, and passed in a virtual machine: installed on a drive
+   beside a disk with a system of its own, started twice from it, that disk the same to the byte,
+   `packaging/test-usb-install.sh`. Left: from a real stick onto a real drive.)
    Shared folders too: a real Windows computer and a real network disk. Only made-up ones and a
    Samba server on the same machine have been tried.
 2. **A first release on GitHub.** The updater, Recovery's Reinstall and the Install button for
@@ -30,7 +32,7 @@ below.
      (Added up, 2026-12-28: 336 s are waits on purpose, for what mustn't happen, and stay; the other
      540 s are in many small ones, about 3 minutes of a run three at a time. So: when a scenario is
      changed anyway, or fails on a busy computer.)
-   - [x] (2026-12-28) The scenarios timed anew: `--jobs 3` is expected to take 22 minutes (27 in three
+   - [x] (2026-12-28) The scenarios timed anew: `--jobs 3` takes 23 minutes (27 in three
      fixed parts, as the laptop's full runs were)
    - [x] (2026-12-28, scripts `e2e/BUSY.md`) A list of the tests that failed in a full run and passed alone, each with its cause.
      (One, 2026-12-27, was a real fault: a pause of the desktop typed a letter twice.)
@@ -420,6 +422,8 @@ stays in Capsicum and never touches a disk itself.
       and listed it (2026-12-27: tested with made-up updates; a real move not tried yet).
       Wi-Fi works on a computer just installed: it had none, as nothing made the adapter ready
       (`freebsdx_wifi`, 2026-12-27; not yet on a real computer).
+      2026-12-29: one name for each partition, as FreeBSD's own installer has it: a disk that had
+      changed its place didn't start, as `fstab`'s names for it were gone.
       Left: UFS as a choice; BIOS
       (the boot code is put on the disk but was never tried, and FreeBSD's loader there
       shows no graphics).
@@ -1020,8 +1024,8 @@ replace, and colours for eight languages today.
 - [ ] What the code means, from a language server (clangd first): mistakes underlined while
       typing, names completed, go to where a name is defined, rename
 - [x] (2026-12-28) Git: what changed marked beside the lines, a list of changed files, commit
-- [ ] More languages coloured (2026-12-28: Rust, Go, Meson, TOML, YAML and Makefiles; C++ in full
-      is left), blocks folded
+- [ ] More languages coloured (2026-12-28: Rust, Go, Meson, TOML, YAML and Makefiles;
+      2026-12-29: C++ in full); blocks folded is left
 
 *Done when:* the starter app is made, changed, built, run and installed from the code editor
 alone, and a mistake typed in it is underlined and its line opened from the build's output.
