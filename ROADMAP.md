@@ -992,6 +992,28 @@ replace, and colours for eight languages today.
 *Done when:* the starter app is made, changed, built, run and installed from the code editor
 alone, and a mistake typed in it is underlined and its line opened from the build's output.
 
+### 26. A local AI set up with a button
+Added 2026-12-28, at the user's request. The Assistant hears with whisper.cpp, which our
+package brings, but its speech model and the AI that answers are set up by hand: whoever
+installs FreeBSD-X has an Assistant that needs an online service. On the user's laptop it was
+set to llama.cpp, with none there. FreeBSD has llama.cpp as a package (`llama-cpp` 10975, 18 MB,
+MIT), the version `tools/setup-local-model` builds, on the same `ggml` as whisper.cpp, which has
+Vulkan in it. Who does it: the Assistant session, asked 2026-12-28.
+
+- [ ] "Set up a local AI" in the Assistant's Settings: the sizes said first, `llama-cpp`
+      installed as the system's packages are (the desktop asks for the password), the model
+      fetched and checked against its SHA-256, started, and at each sign-in; removed there too
+- [ ] The speech model fetched the same way (base, 142 MB; small hears Korean better)
+- [ ] The models aren't in our package: over 1 GB, for everyone
+- [ ] The graphics card measured against the processor, on the laptop (UHD 620) and the iMac, and
+      the faster one used; memory too, on a computer with 8 GB
+- [ ] Chosen but not there: the Assistant says so, and offers to set it up
+
+*Done when:* on a fresh installation, someone presses the button, waits for the download, and
+asks a question with the network cable out.
+
+---
+
 ## Completed
 
 - [x] DRM/KMS direct display server (no X11)
