@@ -970,6 +970,19 @@ replace, and colours for eight languages today.
       of the person's own; each is built by the tests, so that none goes stale. (Asked for by
       the user, 2026-12-27)
 - [x] (2026-12-28) For an app of ours: New app from a starter, Run in the desktop, Install with `xpkg`
+- [ ] **Libraries** (decided by the user, 2026-12-28): a page where a project gets a library when it
+      needs one, from Meson's public list (the WrapDB: 367 libraries, 2026-12-28), as Xcode, CLion,
+      Qt Creator and Arduino have it. After the installation on a USB drive
+  - [ ] Search and Add: the library's `.wrap` goes in `subprojects/` (its version and checksum in it),
+        and the line in `meson.build` is written once the change has been shown
+  - [ ] It's the project's, not the computer's: no password. It goes inside the app, so whoever
+        installs the app needs nothing more
+  - [ ] Its licence shown before it's added, read from the library itself (the list doesn't say it),
+        with a word of warning for the GPL. Said too: its build runs with the person's rights
+  - [ ] Taken out again, and a newer version offered
+  - [ ] Later: a build that fails for want of a known library offers to add it
+  - Box2D: the list has 2.4.1 and `xgame` 3.2.0. Neither goes into the desktop's package; whoever
+    wants 2.4.1 adds it here. A game gets physics with `xgame`, from the SDK
 - [ ] What the code means, from a language server (clangd first): mistakes underlined while
       typing, names completed, go to where a name is defined, rename
 - [x] (2026-12-28) Git: what changed marked beside the lines, a list of changed files, commit
