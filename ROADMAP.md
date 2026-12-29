@@ -947,11 +947,12 @@ bookmarks: first "Reset my settings", then the factory reset.
 - [x] It looks for updates right afterwards: the system is as old as its installation
       (xserver, 2026-12-27: unit tests; not yet in the virtual machine)
 - [ ] Both in `packaging/test-installer.sh`, with and without encryption
-- [ ] The system's own files as installed after *Keep my files* (decided 2026-12-29): `rc.conf`,
+- [x] The system's own files as installed after *Keep my files* (decided 2026-12-29): `rc.conf`,
       `loader.conf`, `sysctl.conf` and `fstab` were copied whole from the old system, so a line that
       kept the computer from starting came along. Only its name and networks are carried over now,
       line by line; the old files are put in `/var/backups/before-reset`. (Reinstall keeps them,
-      as its page says.) Written, with unit tests; not yet in the virtual machine
+      as its page says.) In the virtual machine 2026-12-30, on a system whose files were broken
+      first: as installed again, name and network kept, and it starts
 - Only on computers installed from the stick (ZFS, the Recovery partition).
 
 ### 22. No GPL library in FreeBSD-X
