@@ -294,7 +294,7 @@ element when the *same widget object* comes back. What's missing is the rest:
       transcript can already drop its shadow copy: a multi-line field can be read-only, xkit
       62a4a98.)
 - [ ] A guide in the SDK (written 2026-12-27, with both starter apps made this way); new apps use it, old ones move when they're next changed
-- [ ] Values that have the screen said again by themselves when they change, over `setState()`
+- [x] (2026-12-29, `Value<T>` in `xkit/component.h`) Values that have the screen said again by themselves when they change, over `setState()`
 - [ ] Maybe later: reloading an app's UI without restarting it (hot reload)
 
 After 1–4 and the `widget.cc` split (item 7). Done when: Calculator and a Settings page
@@ -1039,9 +1039,9 @@ replace, and colours for eight languages today.
       all its places at once)
 - [x] (2026-12-28) Build and Run from the window: the output below, a mistake's line opened by a click
       (meson and ninja first, as the SDK's starter apps use)
-- [ ] A terminal below, the Terminal's own part
-- [ ] (2026-12-28: a counter, a to-do list, a note that saves, moving pixels and the two starters,
-      from the first page; the 2D game and the 3D scene are left) Example apps, opened from Code's first page and its New menu: small, whole apps to read,
+- [x] (2026-12-29) A terminal below, the Terminal's own part
+- [x] (2026-12-28: a counter, a to-do list, a note that saves, moving pixels and the two starters,
+      from the first page; 2026-12-29: the 2D game and the 3D scene, and New Game and New 3D App) Example apps, opened from Code's first page and its New menu: small, whole apps to read,
       run and change (a counter, a to-do list, a notes app that saves, a drawing canvas, a
       2D game and a 3D scene once their libraries are ready). Opening one copies it to a folder
       of the person's own; each is built by the tests, so that none goes stale. (Asked for by
@@ -1064,8 +1064,8 @@ replace, and colours for eight languages today.
 - [ ] What the code means, from a language server (clangd first): mistakes underlined while
       typing, names completed, go to where a name is defined, rename
 - [x] (2026-12-28) Git: what changed marked beside the lines, a list of changed files, commit
-- [ ] More languages coloured (2026-12-28: Rust, Go, Meson, TOML, YAML and Makefiles;
-      2026-12-29: C++ in full); blocks folded is left
+- [x] More languages coloured (2026-12-28: Rust, Go, Meson, TOML, YAML and Makefiles;
+      2026-12-29: C++ in full, and blocks folded)
 
 *Done when:* the starter app is made, changed, built, run and installed from the code editor
 alone, and a mistake typed in it is underlined and its line opened from the build's output.
@@ -1106,7 +1106,7 @@ asks a question with the network cable out.
 - [x] xkit UI toolkit (Widget → Element → RenderNode)
 - [x] xrender GPU 2D engine (SDF text, squircles, vector paths, images)
 - [x] XBus service bus (audio, notifications, hardware, portals, display)
-- [x] Multi-workspace window management
+- [x] Multi-workspace window management (2026-12-29: Super+1 to 9, with Shift the window too)
 - [x] Window snap (left/right half, maximize, restore)
 - [x] Alt+Tab window switcher
 - [x] Multi-monitor support (move windows across outputs)
