@@ -1208,8 +1208,9 @@ session's); the Settings page and the lock screen's look go with the rest of tho
   - The lock screen and the sign-in screen take either: the PIN's digits are enough by
     themselves (no Enter needed once they're all in), and the password field is one press away.
   - What it can't replace: the password is asked for after a restart, after 5 wrong PINs
-    (with a growing wait before each further try), after a set number of days without it, and
-    for administrator actions. Remote Desktop and network sign-ins never take the PIN.
+    (with a growing wait before each further try), after 7 days without it, and for
+    administrator actions. Remote Desktop and network sign-ins never take the PIN.
+    (5 tries and 7 days: the user's choice, 2026-12-29.)
   - Said plainly in Settings: someone who can read the disk can guess a short PIN, so this is
     a convenience on a computer that is already at home, not a protection of its own.
 - [ ] **2. With a TPM 2.0** — where a computer has one, the secret is kept in the chip, which
