@@ -4,3 +4,4 @@ wayland wayland-protocols libinput libudev-devd libxkbcommon
 freetype2 harfbuzz fontconfig dejavu noto-sans-kr png jpeg-turbo pdfium ffmpeg cups curl
 googletest
 openh264
+sqlite3
