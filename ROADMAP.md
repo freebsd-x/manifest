@@ -16,7 +16,8 @@ below.
    USB drives, and no entry written to the computer's firmware for such a drive.
    (2026-12-29: written, `make-live.sh -U`, and passed in a virtual machine: installed on a drive
    beside a disk with a system of its own, started twice from it, that disk the same to the byte,
-   `packaging/test-usb-install.sh`. Left: from a real stick onto a real drive.)
+   `packaging/test-usb-install.sh`. The same day from a real stick onto a real 128 GB drive, the
+   laptop's own disk left as it was. Left: that drive's system started and tried.)
    Shared folders too: a real Windows computer and a real network disk. Only made-up ones and a
    Samba server on the same machine have been tried.
 2. **A first release on GitHub.** The updater, Recovery's Reinstall and the Install button for
@@ -482,6 +483,16 @@ stays in Capsicum and never touches a disk itself.
       2026-12-27: the update tool refreshes the partition once the system has started with the
       update, and copies the Wi-Fi networks to it (not when the disk is encrypted: the
       partition isn't). Still to be seen in a virtual machine.
+      - [ ] **On USB drives too** (asked for by the user, 2026-12-29): installing onto a USB drive
+        makes its recovery partition as well (3 GB, on drives of 20 GB and more). Left out so far
+        because Recovery finds the system by names every computer's own disk has (`fbx-recovery`,
+        the pool `zroot`): with the drive in a computer that has FreeBSD-X, one could repair, reset
+        or erase the other's. So the drive's mark goes into all of them: the partition's name, the
+        boot menu's entry and the start by itself after two failed ones (`local.lua`), Recovery and
+        `xrecoverd`, and the update tool that refreshes it; each works only on the disk it was
+        started from. Tested in a virtual machine with FreeBSD-X on both the computer's disk and
+        the drive: repair, reset and erase from either one's Recovery leave the other the same to
+        the byte. After: folding in Code, the new images and the next package.
       Not planned: recovery from the firmware over the internet with an empty disk (Macs can,
       their firmware does it; PCs mostly can't, and iPXE is GPL): a stick from `make-live.sh`
       is the answer there.
