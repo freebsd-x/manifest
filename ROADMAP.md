@@ -969,6 +969,40 @@ most of the other GPL and LGPL packages with them.
       (webcamd's TV tuners and tablets not). To be tried on real cameras: the iMac's FaceTime
       camera first, with webcamd installed once to see that the camera works at all.
 
+- [ ] Samba's client library (GPLv3; other computers' shared folders in Files) → an SMB client
+      of our own (MIT). Asked for 2026-12-29. Today the helper `xsmb` is ours and MIT, but it's
+      linked with `libsmbclient`, so the built program is GPLv3 and lives in a package of its
+      own, `freebsd-x-shares`, beside the desktop's. Ours, as the phone and camera storage
+      (MTP/PTP) was written and not taken: the protocol is published whole by Microsoft
+      (MS-SMB2 and what it refers to, under its Open Specifications Promise), and Samba's code
+      isn't read. Only the inside of `xsmb` changes: Files and the desktop talk to it as now.
+  - [ ] Connecting and agreeing: SMB 2.1 to 3.1.1, with 3.1.1's hash of what was said before
+        signing in.
+  - [ ] Signing in with a name and password: NTLMv2 inside SPNEGO (its MD4 written here:
+        OpenSSL keeps it only among its legacy ones).
+  - [ ] Signed messages (HMAC-SHA256, AES-CMAC, AES-GMAC) and encrypted ones (AES-CCM,
+        AES-GCM), with OpenSSL, which is linked already.
+  - [ ] The work itself: a share connected to, a folder listed, files opened, read, written,
+        made, renamed and deleted, sizes and dates, the room left.
+  - [ ] A computer's shares listed (a small call over a named pipe).
+  - Not at first: Kerberos (a company's domain), SMB 1 (old and unsafe), several connections
+    at once and the other speed features.
+  - Tried against Samba as a server (a program apart: no licence matter), then a real Windows
+    computer and a real network disk. Until ours has passed those, `freebsd-x-shares` stays as
+    the optional package it is.
+- [ ] FreeBSD-X as the server: a folder of this computer shared with others (asked for
+      2026-12-29: "freebsd x also can be server"). Not there today in any form. Our own (MIT),
+      after the client and from the same code for the messages, signing in and signing:
+      a small server program per connection, in a sandbox that has only the shared folder.
+  - [ ] Files: "Share this folder" (read only, or read and write), and Settings > Sharing: what's
+        shared, with whom, on or off. Off as it comes; nothing is shared until a folder is.
+  - [ ] Who may: this computer's people by name and a password for sharing (NTLMv2 needs a
+        hash of its own kept, not the sign-in password's), or a guest for read-only folders if
+        switched on. SMB 3 with signing required; no SMB 1.
+  - [ ] Found by the others: announced on the network (mDNS, by the search of our own that
+        finds printers), so it shows in Windows', macOS's and our Files' network lists.
+  - To be tried from Windows, macOS, a phone and another FreeBSD-X.
+
 espeak (GPLv3) is optional and a program of its own, so it can stay.
 
 ### 23. A library for games
