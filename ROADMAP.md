@@ -951,6 +951,32 @@ most of the other GPL and LGPL packages with them.
 - [x] The port makes the same ffmpeg: built whole 2026-12-28, its package has the files of the
       desktop's own and passes `test-sdk.sh`. Left: installed for real, and built on a computer
       without the packages it needs
+- [ ] The source of our ffmpeg kept with ours: `external/ffmpeg` (2026-12-29), FFmpeg 9.0.2 as
+      released without its 165 GPL-only files, FreeBSD-X's changes as commits on top. Found
+      while making it: 9.0.2 builds the filters `codecview` and `perlin` without `--enable-gpl`,
+      each with a file under the GPL alone, so the "LGPL" build had two GPL files in its
+      libavfilter; both are off there, and in `packaging/mkffmpeg.sh` once its fix is pushed.
+      Left: a whole build from that repo (this iMac has no gmake or nasm), and whether
+      `mkffmpeg.sh` and the port take the source from it instead of ffmpeg.org.
+- [ ] In the future, ffmpeg (LGPL) → a media layer of our own (MIT). Asked for 2026-12-29: "in
+      the future replace ffmpeg with our own". Not started; after the SMB client. What can be
+      ours and what can't, so it's planned as it is:
+  - [ ] Ours, written here: the readers of the file kinds (MP4/MOV, WebM/Matroska, MP3, WAV,
+        FLAC, Ogg, and the streams the Browser plays), the plain sound decoders (MP3, FLAC,
+        WAV, Opus's and Vorbis's to be weighed), picture scaling and colour conversion, sound
+        resampling, and the writer for screen recordings. Each compared with ffmpeg's result
+        on the same files before it takes over (frames and samples alike, as the 25 files
+        were when our ffmpeg build was made).
+  - [ ] Video decoding by the BSD-licensed libraries themselves, no ffmpeg between: dav1d
+        (AV1) and OpenH264 (H.264; also the recording's encoder), both linked already, and
+        libvpx (VP8, VP9). Not written here: a video decoder is tens of thousands of lines
+        that meet untrusted files, and years of hardening.
+  - [ ] What has no good permissively licensed decoder: HEVC (H.265) and AAC. To decide when
+        it's reached: keep ffmpeg for those two alone (a small build of it), or do without
+        them. AAC is most music and most video's sound, so "without" isn't likely for it.
+  - Done when `xkit/video_decoder`, the Music and Video players, the Camera, the Browser's
+    video and the screen recording run without ffmpeg's libraries for everything but what
+    the last point leaves.
 - [ ] cups (Apache itself) → our own build without avahi and dbus, after ffmpeg. FreeBSD-X doesn't use dbus: it
       comes only with printing (cups → avahi, which finds network printers → dbus), and the server
       loads its library. Without them dbus, dbus-glib, avahi and gdbm aren't installed. So that
