@@ -22,6 +22,10 @@ every test suite except `runtime`, which needs a GPU.
   hasn't built, once nothing has been pushed for five minutes, is built and tested;
   one it has built is left alone (seconds, not a build). So a push to any repo is
   tested within the hour without that repo's own Actions.
+  GitHub starts this repo's scheduled runs hours late (the nightly one about 4.6 hours), so
+  the watch is also started from outside, by a crontab on the iMac:
+  `gh workflow run ci.yml -R freebsd-x/manifest -f watch=true`. Started that way it does just
+  what the scheduled one does; without `watch=true` a run by hand builds whatever is there.
 - **A manifest push** that changes more than documents.
 - **Nightly, at 03:17 in Korea:** an ASan + UBSan build as well. The sanitizer job
   doesn't fail the run yet.

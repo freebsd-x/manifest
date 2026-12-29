@@ -1,7 +1,9 @@
 # FreeBSD-X CI: lay out every repo as the manifest does, build on a FreeBSD
 # 15.1 VM and run the tests (all suites but `runtime`, which needs a GPU).
 #
-# Every half hour it looks at where every repo's main is (ci/heads.py). A state
+# Every half hour it looks at where every repo's main is (ci/heads.py). (GitHub starts
+# scheduled runs hours late here, or not at all, so the same watch is also started from
+# outside: `gh workflow run ci.yml -f watch=true`, by a crontab on the iMac.) A state
 # it hasn't built yet, once it has stood still for five minutes, is built and
 # tested; one it has is left alone. So a push to any repo is tested within the
 # hour, and the Actions of the other repos can stay off. A red run opens the
@@ -26,6 +28,10 @@ on:
         description: Also build and test with ASan + UBSan
         type: boolean
         default: false
+      watch:
+        description: As the half-hourly watch does (only what hasn't been built; a build that's going is left)
+        type: boolean
+        default: false
   workflow_call:
     inputs:
       repo:
@@ -41,7 +47,7 @@ on:
 # hour would leave nothing ever finished); a push or a run by hand takes its place.
 concurrency:
   group: ci-${{ github.repository }}-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name != 'schedule' }}
+  cancel-in-progress: ${{ github.event_name != 'schedule' && inputs.watch != true }}
 
 permissions:
   contents: read
@@ -68,7 +74,7 @@ jobs:
         id: heads
         run: >
           python3 manifest/ci/heads.py heads.txt
-          --settle ${{ github.event_name == 'schedule' && '300' || '0' }}
+          --settle ${{ (github.event_name == 'schedule' || inputs.watch == true) && '300' || '0' }}
 
       - name: Built before?
         id: before
@@ -81,7 +87,7 @@ jobs:
       - name: Decide
         id: decide
         run: |
-          if [ "${{ github.event_name }}" != schedule ] || [ "${{ steps.before.outputs.cache-hit }}" != true ]; then
+          if [ "${{ github.event_name == 'schedule' || inputs.watch == true }}" != true ] || [ "${{ steps.before.outputs.cache-hit }}" != true ]; then
             echo "build=true" >> "$GITHUB_OUTPUT"
             { echo "### The commits this run builds"; echo; echo '```'; cat heads.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           else
