@@ -1136,6 +1136,26 @@ asks a question with the network cable out.
 
 ## Planned
 
+### Protected media (our own, asked for 2026-12-29)
+Our own content protection for video and sound, for content whose owner chooses it (a FreeBSD-X
+store, a school's lectures, an app's own films). It does not play Netflix or any service that
+uses Widevine, PlayReady or FairPlay: those give keys only to the modules they have approved.
+Not a copy or a reimplementation of any of those. Named apart from `kernel/xdrm`, which is the
+graphics driver.
+- [ ] **1. The open base** — encrypted media as the standards have it: ISO Common Encryption
+  (`cenc`, AES-CTR) read by our player, and in the Browser the W3C's Encrypted Media Extensions
+  with its Clear Key system (the page supplies the key). Useful by itself; everything below
+  plugs in behind it. (The engine's part is the Browser session's.)
+- [ ] **2. Licences** — our own key system: a licence server (our MIT code) that gives a content
+  key to a device's public key, with rules (until when, how many devices); a packer that
+  encrypts a film and lists it with the server.
+- [ ] **3. Keeping the key from the user's other programs** — the decoder for protected media in
+  a sandboxed process of its own that only the compositor gives pictures to the screen for, and
+  no screenshots, recording or Remote Desktop of a protected window.
+- [ ] **4. Hardware** — where a computer has a TPM 2.0, the device's key is kept in it. Without
+  one (the 2011 iMac has none) the protection is only as strong as the operating system's own
+  walls, and an owner with root can get past it: said plainly to whoever publishes with it.
+
 ### Foundation
 - [x] Font rendering stack (HarfBuzz + FreeType) — kerning, ligatures, RTL, emoji, variable fonts
 - [x] xkit constraint-based layout engine — flexbox-style, replaces manual coordinate positioning
