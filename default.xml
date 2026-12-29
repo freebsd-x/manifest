@@ -36,6 +36,7 @@
        do CI's checkout and the port's update (which reads lines that begin
        <project name=: keep groups first here). -->
   <project groups="notdefault,external" name="mesa-terakan" path="external/mesa-terakan" />
+  <project groups="notdefault,external" name="ffmpeg"       path="external/ffmpeg" />
 
   <!-- ── Services ─────────────────────────────────────────────────────── -->
 
