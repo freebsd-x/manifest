@@ -33,8 +33,15 @@ echo "=== compile ==="
 meson compile -C "$B" -j "$(sysctl -n hw.ncpu)"
 
 echo "=== test (all but runtime and startup) ==="
-meson test -C "$B" --no-rebuild --no-suite runtime --no-suite startup --print-errorlogs \
-    --timeout-multiplier "$TIMEOUT" --num-processes "$(sysctl -n hw.ncpu)"
+# A failed test's log is cut to its last 100 lines, which for some are all the media
+# library's chatter: what failed, and why, is picked out of the whole log below.
+if ! meson test -C "$B" --no-rebuild --no-suite runtime --no-suite startup --print-errorlogs \
+    --timeout-multiplier "$TIMEOUT" --num-processes "$(sysctl -n hw.ncpu)"; then
+    echo "=== what failed ==="
+    grep -E -A6 '^\[  FAILED  \]|: Failure$|^(FAIL|TIMEOUT):|AddressSanitizer|runtime error:|Assertion' \
+        "$B/meson-logs/testlog.txt" | grep -v -E '^\[(h264|aac|mov|NULL|swscaler)[^]]*\]' | head -300 || true
+    exit 1
+fi
 
 # Start to a drawn taskbar (headless, on Mesa's lavapipe: mesa-dri). Said, not yet
 # failing the run: a VM's times have to be seen before a limit can hold there.
