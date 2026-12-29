@@ -1167,6 +1167,27 @@ graphics driver.
   one (the 2011 iMac has none) the protection is only as strong as the operating system's own
   walls, and an owner with root can get past it: said plainly to whoever publishes with it.
 
+### Signing in with a PIN (asked for 2026-12-29)
+A short code of digits that unlocks this one computer in place of the account's password, as on
+Windows and on phones. It is for this computer alone: never sent anywhere, no use over the
+network, and not the password under another name. The sign-in itself is xsessiond's (the laptop
+session's); the Settings page and the lock screen's look go with the rest of those.
+- [ ] **1. The convenience version** (first) — for any computer, with no special hardware.
+  - Set in Settings, by someone who has just given the account's password; 4 digits at least,
+    6 suggested; changed or removed the same way.
+  - Kept as a slow salted hash in a file only root reads, apart from the password.
+  - The lock screen and the sign-in screen take either: the PIN's digits are enough by
+    themselves (no Enter needed once they're all in), and the password field is one press away.
+  - What it can't replace: the password is asked for after a restart, after 5 wrong PINs
+    (with a growing wait before each further try), after a set number of days without it, and
+    for administrator actions. Remote Desktop and network sign-ins never take the PIN.
+  - Said plainly in Settings: someone who can read the disk can guess a short PIN, so this is
+    a convenience on a computer that is already at home, not a protection of its own.
+- [ ] **2. With a TPM 2.0** — where a computer has one, the secret is kept in the chip, which
+  gives it up only for the right PIN and counts the wrong tries itself, so that copying the
+  disk doesn't help. Shares its TPM groundwork with Protected media step 4. (The 2011 iMac has
+  none.)
+
 ### Foundation
 - [x] Font rendering stack (HarfBuzz + FreeType) — kerning, ligatures, RTL, emoji, variable fonts
 - [x] xkit constraint-based layout engine — flexbox-style, replaces manual coordinate positioning
