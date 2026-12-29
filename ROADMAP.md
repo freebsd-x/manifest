@@ -930,6 +930,11 @@ bookmarks: first "Reset my settings", then the factory reset.
 - [x] It looks for updates right afterwards: the system is as old as its installation
       (xserver, 2026-12-27: unit tests; not yet in the virtual machine)
 - [ ] Both in `packaging/test-installer.sh`, with and without encryption
+- [ ] The system's own files as installed after *Keep my files* (decided 2026-12-29): `rc.conf`,
+      `loader.conf`, `sysctl.conf` and `fstab` were copied whole from the old system, so a line that
+      kept the computer from starting came along. Only its name and networks are carried over now,
+      line by line; the old files are put in `/var/backups/before-reset`. (Reinstall keeps them,
+      as its page says.) Written, with unit tests; not yet in the virtual machine
 - Only on computers installed from the stick (ZFS, the Recovery partition).
 
 ### 22. No GPL library in FreeBSD-X
@@ -1097,6 +1102,30 @@ Vulkan in it. Who does it: the Assistant session, asked 2026-12-28.
 asks a question with the network cable out.
 
 ---
+
+### 27. The system apart from what's changed: for phones and tablets, and simpler resets
+Added 2026-12-29 at the user's request. On phones and tablets nothing repairs a system: it's
+read-only, only updates replace it, and a reset throws away what was changed. FreeBSD-X goes there
+in steps, of which the first two help computers as well.
+
+- [ ] **Defaults apart from changes.** What every FreeBSD-X has goes with the package, where FreeBSD
+      looks for a maker's defaults (`/etc/defaults/vendor.conf`), and an update can
+      change it. `/etc/rc.conf` has only what's this device's own: its name, networks and driver
+- [ ] **What's this device's own in one place,** with a list of it: accounts, networks, the time
+      zone, SSH's keys, settings. A reset that keeps files keeps those; everything else in the
+      system is the package's
+- [ ] **People's data under a key of its own.** Erasing is then destroying that key: seconds, not the
+      whole disk overwritten. (Now the new system is on the same encrypted disk, so its key can't go.)
+      New installations only
+- [ ] **A read-only system.** Updates make the next one beside it, as they do now (boot
+      environments), and the device starts it; if it doesn't come up, the one before. Nothing
+      else writes to it. Programs from FreeBSD's packages need a place of their own then: to be
+      designed before this step
+- [ ] **A system that's checked as it starts,** from a signature, on devices whose firmware can
+- [ ] A reset then: *settings* (the device's own forgotten), or *everything* (the key destroyed);
+      the system stays at its newest version, and nothing has to be installed again
+
+*Done when:* a tablet that was reset is ready for a new person in under a minute, with its updates.
 
 ## Completed
 
