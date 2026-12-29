@@ -737,12 +737,25 @@ with the processor whenever a step here fails.
       (2026-12-26: OpenGL ES 3.1 from the installed Mesa, its pictures right to the pixel
       on the iMac, with the card's copy engine too; docs/radeon.md, steps 12 and 13. On the
       text console so far, not with the desktop)
-- [ ] The desktop on it, with Vulkan (decided 2026-12-26: no OpenGL path in the
+- [x] The desktop on it, with Vulkan (decided 2026-12-26: no OpenGL path in the
       compositor). Mesa itself has no Vulkan driver for this card; Terakan, a Vulkan
-      driver for this generation kept in a fork of Mesa, uses the same kernel calls ours
-      answers. First: Terakan built beside the installed Mesa and tried on our driver,
-      on the made-up card and then on the iMac (`hwtest/radeon-vk`). Then the compositor
-      on it, measured against drawing by the processor.
+      driver for this generation kept in a fork of Mesa (ours: external/mesa-terakan),
+      uses the same kernel calls ours answers. It was built beside the installed Mesa and
+      tried on our driver, on the made-up card and then on the iMac (`hwtest/radeon-vk`).
+      (2026-12-29: the iMac's desktop and its apps draw on the Radeon, looked at on the
+      screen. The start script takes the driver from
+      `~/.config/freebsdx/vulkan-driver`, and starts the desktop in software if it
+      doesn't come up with it.)
+- [x] The card at its full speed (2026-12-28): the engine at 725 MHz and the memory at
+      900 MHz, from the video BIOS's own tables, off unless `hw.xdrm_radeon.speed` and
+      `hw.xdrm_radeon.mem` are set. The display is kept from reading the memory while it
+      is retrained (2026-12-29: without that the picture sat 640 pixels to the right
+      until the next boot).
+- [ ] Still to do: the desktop on the Radeon measured against drawing by the processor;
+      a card that stops shown to leave the desktop running (the way back to software is
+      written, not yet seen with a real failure); hours of daily use; Terakan installed
+      with the system, not run from a build folder; sleep, which the driver refuses on
+      this card until waking it has been tried.
 
 *Done when:* the iMac's desktop draws on the Radeon, moving a window and scrolling use less
 of the processor than they do drawn by it, and a card that stops leaves the desktop running.
