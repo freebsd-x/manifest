@@ -73,7 +73,8 @@ below.
 Also proposed, with no place in the order yet: Tab, Enter, Esc and the arrows looked at in the
 Browser's pages, Installer, Recovery, Mail, Contacts and the Assistant. The first look, at the
 other apps (2026-12-27), found about fifteen faults. (2026-12-29: Installer and Recovery work by
-keyboard alone. Mail, Contacts and the Assistant are written, not tested yet. In the Browser's
+keyboard alone. Mail, Contacts and the Assistant too, tested since 2026-12-29: `mail-keys`,
+`contacts-form-keys`, and Enter in `assistant-panel`. In the Browser's
 pages eight gaps were found by reading, to be tried: a page's dialog doesn't take the keyboard,
 `autofocus` does nothing, a slider has no arrows.)
 
@@ -915,8 +916,9 @@ same names, so that apps notice nothing (fetching and sign-in already work so):
       helper is started again at the next question; Notes keeps its list all the while, a
       question open then gets an empty answer and the apps are told to read again; three ends
       in a minute and it rests, said in a notice. Before, the same fault ended the desktop and
-      everything open in it. (The restart's own time, in milliseconds: still to be read, the
-      test's log has no times.)
+      everything open in it. The restart itself, timed by `notes-helper` (2026-12-30): 163 ms from
+      the kill to the helper running again (to a fifth of a second: the test looks five times a
+      second), and the next question answered in 1 ms.
       So the reason for helpers is a fault kept small, not memory: the next group (bookmarks,
       crash reports, wake) goes on for that.
 
