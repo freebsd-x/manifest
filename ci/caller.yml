@@ -7,6 +7,11 @@ on:
     branches: [main]
   pull_request:
 
+# (What the manifest's workflow asks for; its red-run issue is opened only in the manifest.)
+permissions:
+  contents: read
+  issues: write
+
 jobs:
   ci:
     uses: freebsd-x/manifest/.github/workflows/ci.yml@main

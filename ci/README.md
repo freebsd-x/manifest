@@ -9,7 +9,8 @@ every test suite except `runtime`, which needs a GPU.
 |------|--------------|
 | `../.github/workflows/ci.yml` | The workflow: on manifest pushes, nightly, by hand, and when another repo calls it |
 | `caller.yml` | Copy to `.github/workflows/ci.yml` in another repo: its pushes and pull requests run CI with that repo at the commit pushed |
-| `checkout.py` | Clones every project into its manifest path (shallow), one of them at a given commit, and makes the linkfiles |
+| `heads.py` | Reads which commit every repo's branch is at (no clone), waits until they stand still, and gives one digest of them |
+| `checkout.py` | Clones every project into its manifest path (shallow), each at the commit `heads.py` read, or one of them at a given commit, and makes the linkfiles |
 | `build-test.sh` | `meson setup` with `-Dtests=enabled`, compile, `meson test --no-suite runtime`; `--sanitize` for ASan + UBSan |
 | `packages.txt` | The FreeBSD packages the build needs |
 
@@ -17,8 +18,13 @@ every test suite except `runtime`, which needs a GPU.
 
 - **A push or pull request to a repo with `caller.yml`:** that repo at the pushed
   commit, every other repo at `main`.
-- **Nightly, at 03:17 in Korea:** every repo at `main`, plus an ASan + UBSan
-  build. The sanitizer job doesn't fail the run yet.
+- **Every half hour, the watch:** it reads where every repo's `main` is. A state it
+  hasn't built, once nothing has been pushed for five minutes, is built and tested;
+  one it has built is left alone (seconds, not a build). So a push to any repo is
+  tested within the hour without that repo's own Actions.
+- **A manifest push** that changes more than documents.
+- **Nightly, at 03:17 in Korea:** an ASan + UBSan build as well. The sanitizer job
+  doesn't fail the run yet.
 - **By hand:** Actions → CI → Run workflow, optionally with the sanitizers.
 
 ## Run it locally
@@ -30,3 +36,10 @@ python3 manifest/ci/checkout.py /tmp/ws                   # or --repo xserver --
 pkg install $(cat manifest/ci/packages.txt)
 sh manifest/ci/build-test.sh /tmp/ws
 ```
+
+## When it's red
+
+A failed run opens the issue **CI is red** in this repo (or adds to it), with the run
+and the commits it tested; the next green run closes it. `gh issue list -R
+freebsd-x/manifest` shows whether main is red now. The run's page lists the commits
+it built, so the same state can be laid out again with `checkout.py --heads`.
