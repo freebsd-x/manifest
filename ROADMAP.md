@@ -1188,6 +1188,58 @@ session's); the Settings page and the lock screen's look go with the rest of tho
   disk doesn't help. Shares its TPM groundwork with Protected media step 4. (The 2011 iMac has
   none.)
 
+### The Browser's script engine: speed (measured 2026-12-29, not started)
+Pages built by their own scripts take long to be ready in our Browser. Measured on a YouTube
+watch page, on the iMac with nothing else running: the static page is shown at 1.3 s and the
+page's scripts have run by 3.8 s, but the page's own start-up then keeps the Browser at 2–4
+frames a second until about 28 s (45–55 after that). The buttons' icons, which YouTube loads as
+its lowest-priority work, arrive at the end of that. The video itself plays in time throughout.
+The engine is `sdk/xweb/src/js`, the Browser session's.
+
+Where those 26 seconds go (hardware counters, 33,900 samples, the whole Browser process):
+running script 41%; the C library's malloc, free and copying 13%; styling 6%; decoding the
+video 6%; the kernel 5%; containers 4.5%; memory collection 4.5%; compiling script 3.5%;
+parsing it 3.3%; layout 1.5%. (8% more was the test desktop's software drawing.) Inside
+"running script" the interpreter's loop is 9% and nothing else is above 2%: no one function,
+call or site is the cause. The engine is evenly slower than Chromium's because of how it is
+built.
+
+Single operations, timed (ns): a call that stays in machine code 23, one run by the interpreter
+200–250; `{}` 200–330; a closure made 330; `new` and a method 385; a callback from `forEach`
+475; `f.call` 250; reading a property that isn't there 260; a second shape at one place 170;
+a global name 40–60; `Promise.resolve().then` 1,300; `createElement` 800;
+`classList.contains` 2,250; `dispatchEvent` to one listener 13,000; `throw` and `catch`
+72,000, and 333,000 through one call.
+
+Tried, and no help (so not to be tried again without a new reason):
+- YouTube sends our name its older ES5 code with four polyfills, and a Chrome-compatible name
+  its 2021 code. Our engine runs the 2021 code without errors, in the same 28 s.
+- Exceptions are slow, but the whole load throws about 350.
+- Property lookups that leave the first cache: 5.4 million in the load, 4.5 million of them
+  answered by the second; under a second in all.
+- Every function compiled to machine code at its first call (`XWEB_JIT_EAGER`): slower.
+- `-O3`, thin LTO and no assertions: no difference that three runs of each could show.
+- A pooled allocator for script objects, and small objects' properties kept in them: objects
+  and scopes made and freed are 0.7% of the load, property storage growing 0.25%. About 1%.
+- The interpreted call, line by line: its 200–250 ns is spread over dispatch, set-up, the call
+  and the return; trims of 1–2% each.
+
+What would change it (each one large; none decided):
+- [ ] Calls inside the interpreter without a C++ call each (one loop, its own frames).
+- [ ] A compiler past the baseline one: types learned while running, calls built in.
+- [ ] Objects that move, so young ones are collected cheaply (a generational collector).
+- [ ] Script parsed only as far as it is called (most of a 9.8 MB bundle never runs).
+- [ ] The slow page calls above (`dispatchEvent`, `classList`, listeners), which are separate
+  and smaller.
+
+How it was measured, for whoever goes on: `sudo kldload hwpmc`, then
+`pmcstat -P cpu_clk_unhalted.thread -t <pid> -O out.pmc sleep 26` on a Browser of a test
+desktop and `pmcstat -R out.pmc -G out.graph`; `pmcstat -p inst_retired.any` on
+`out-opt/sdk/xweb/xjs <file>` for a count that the machine's load doesn't move. The engine's
+own switches: `XWEB_DEBUG_PERF`, `XWEB_JS_PROFILE`, `XWEB_LOOKUP_STATS`, `XWEB_JIT_STATS`
+(printed at exit), `XWEB_DEBUG_GC`, and `XWEB_PROBE` for a look inside a live page. Timings
+taken while another build runs swing by a fifth.
+
 ### Foundation
 - [x] Font rendering stack (HarfBuzz + FreeType) — kerning, ligatures, RTL, emoji, variable fonts
 - [x] xkit constraint-based layout engine — flexbox-style, replaces manual coordinate positioning
