@@ -997,13 +997,46 @@ most of the other GPL and LGPL packages with them.
   - Done when `xkit/video_decoder`, the Music and Video players, the Camera, the Browser's
     video and the screen recording run without ffmpeg's libraries for everything but what
     the last point leaves.
-- [ ] cups (Apache itself) → our own build without avahi and dbus, after ffmpeg. FreeBSD-X doesn't use dbus: it
-      comes only with printing (cups → avahi, which finds network printers → dbus), and the server
-      loads its library. Without them dbus, dbus-glib, avahi and gdbm aren't installed. So that
-      nothing is lost, network printers are then found by a small search of our own (mDNS); USB
-      printers and those added by address don't need it. (Decided by the user, 2026-12-27.)
-      The search is done (2026-12-28): Settings > Printers finds and adds one, not tried with a
-      real printer yet. Left: cups itself.
+- [ ] CUPS → printing of our own (MIT). Decided by the user 2026-12-30 ("replace cups with our own
+      MIT printing"), in place of the 2026-12-27 plan of a CUPS without avahi and dbus. CUPS itself
+      is Apache, but it brings avahi, dbus, dbus-glib, gdbm, libdaemon and libpaper (GPL and LGPL);
+      with it gone, none of them is installed. What there is (written 2026-12-30, not pushed yet):
+  - `xprint`, a helper started for each job as the person printing (a fault takes one job with
+    it, not the desktop): IPP to printers that need no driver (IPP Everywhere, AirPrint), the PDF
+    as it is where the printer takes PDF, else its pages drawn by pdfium and sent as PWG Raster or
+    Apple's URF, a page at a time. A busy or sleeping printer is waited for, up to ten minutes.
+    IPP's messages are read by our own `ipp.h`, every length checked (20,000 random ones in its
+    test, under ASan).
+  - The printers are one file, `/usr/local/etc/freebsdx/printers`, that everyone reads and only the
+    root service writes, when an administrator adds or removes one. One job at a time to each
+    printer: the queue. No print server runs between jobs.
+  - Settings > Printers: found on the network (our own mDNS look), or added by the printer's
+    address; each can be removed. A printer's problems in plain words (out of paper, a jam, a
+    cover open, out of ink, low ink, needs attention), there and in the print window; a job held
+    up by one says so once, in a notification.
+  - Tested against a made-up printer (`scripts/e2e/fake_printer.py`: PDF, PWG or URF, busy at
+    first). Left: the tests whole, a package, and a real printer.
+  - Not done, as CUPS did: a job kept over a restart of the desktop while it waits; printers that
+    need a driver; USB printers (only those that speak IPP over USB could be, later); a printer
+    shared with other computers.
+- [ ] The libraries that are MIT or BSD themselves but bring GPL and LGPL ones with them, built
+      without them (looked at 2026-12-30, asked for by the user the same day: "replace gpl lgpls").
+      Of the 104 packages the desktop's brings, 21 are GPL or LGPL in part; 6 of those offer a
+      permissive licence too (freetype, graphite2, hwdata, perl, zstd, lz4) and stay; printing's 6
+      go with CUPS (above). The rest come in through six libraries, each built with an option off:
+      harfbuzz without glib (`-Dglib=disabled`; glib, gettext and libiconv go); fontconfig without
+      NLS (gettext); libinput without libwacom and its python tools (glib, libgudev, pyudev,
+      python, readline; a Wacom tablet works, without its exact data); tiff without JBIG (jbigkit:
+      fax pictures inside TIFF files); curl without IDN (libidn2, libunistring: a domain in Korean
+      is turned into its xn-- form by us before curl sees it: include/shared/idn.h, done
+      2026-12-30, used by xfetch, Mail and the Assistant; xprint leaves names alone, as a
+      printer's .local name is plain UTF-8);
+      libxml2 without readline (only `xmllint` used it). To decide: how they reach a computer. In
+      the desktop's own package, in a folder of its own as our ffmpeg is, risks two copies of one
+      library in a program (lcms2, which pdfium uses, links FreeBSD's tiff); in our own package
+      repository, with the first release (item 2 of the order), they replace FreeBSD's for
+      everything. Decided by the user 2026-12-30: the second; it waits for our own package
+      repository at the first release.
 - [ ] webcamd (GPLv2: Linux's camera drivers run as a program; what makes a USB camera
       `/dev/video0` on FreeBSD) → a USB camera reader of our own (MIT), to decide later (asked
       for 2026-12-27). Not linked with anything of ours, a package beside FreeBSD-X as the
@@ -1023,13 +1056,25 @@ most of the other GPL and LGPL packages with them.
       (MS-SMB2 and what it refers to, under its Open Specifications Promise), and Samba's code
       isn't read. Only the inside of `xsmb` changes: Files and the desktop talk to it as now.
   - [ ] Connecting and agreeing: SMB 2.1 to 3.1.1, with 3.1.1's hash of what was said before
-        signing in.
+        signing in. Written 2026-12-30 (`smb2.h`: the header, NEGOTIATE with 3.1.1's three
+        contexts, the SHA-512 hash, each dialect's keys, signing by HMAC-SHA256 or AES-CMAC,
+        AES-128-GCM sealing, TCP framing); checked against RFC 4493 and OpenSSL's own KBKDF.
+        Left: AES-CCM (3.0 servers that insist on sealing), and a real server.
   - [ ] Signing in with a name and password: NTLMv2 inside SPNEGO (its MD4 written here:
-        OpenSSL keeps it only among its legacy ones).
+        OpenSSL keeps it only among its legacy ones). Written 2026-12-30 (`ntlm.h`: MD4, RC4,
+        NTOWFv2, the three messages with the MIC and the session key sent under RC4, SPNEGO's
+        two wrappings); checked against RFC 1320's samples and MS-NLMP 4.2.4's own example, and
+        as the server checks it. Left: a real server's answer.
   - [ ] Signed messages (HMAC-SHA256, AES-CMAC, AES-GMAC) and encrypted ones (AES-CCM,
         AES-GCM), with OpenSSL, which is linked already.
+        (HMAC-SHA256, AES-CMAC and AES-GCM done with the step above; AES-GMAC isn't offered,
+        so servers choose AES-CMAC.)
   - [ ] The work itself: a share connected to, a folder listed, files opened, read, written,
         made, renamed and deleted, sizes and dates, the room left.
+        Messages written 2026-12-30 (`smb2_ops.h`: SESSION_SETUP, TREE_CONNECT, CREATE,
+        CLOSE, READ, WRITE, QUERY_DIRECTORY, QUERY_INFO for the room, SET_INFO to rename and
+        delete; statuses as errno), tested apart. Left: the client that sends them over a
+        socket in place of libsmbclient inside `xsmb`.
   - [ ] A computer's shares listed (a small call over a named pipe).
   - Not at first: Kerberos (a company's domain), SMB 1 (old and unsafe), several connections
     at once and the other speed features.
