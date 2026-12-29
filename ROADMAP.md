@@ -188,6 +188,10 @@ The compositor already reports a handler that holds its loop too long (`slow XBu
       (2026-12-28, 25 hours more: eleven slow calls, the longest 0.28 s; the volume, updates and disks
       among them are off the loop in newer code. The laptop was short of memory: about 7 GB read
       back from swap in 38 hours, with builds beside the desktop.)
+      (2026-12-29 evening, on 202612291926: four slow calls, all with the processor busy elsewhere;
+      but the desktop stood still about 0.65 s each time the screen went dark, eight times: the
+      driver waited for the panel's power to go off. Fixed in xdrm, branch `panel-off-quick`
+      (a9a77a9), for the next kmod; to be seen gone in the log after that.)
 
 *Done when:* a week's logs have no `slow XBus handler` line.
 
@@ -901,7 +905,20 @@ same names, so that apps notice nothing (fetching and sign-in already work so):
       in a sandbox, that is given its sockets and hands the sound over by a pipe, as it does inside the
       server now. Not in `xblued`: that one is root. No fault that reaches further was found in
       it (2026-12-28), so no hurry; until then a test feeds it random bytes
-- [ ] Measured before and after: the server's memory, and what a fault in a helper costs the person
+- [x] Measured before and after: the server's memory, and what a fault in a helper costs the person
+      (2026-12-30). **Memory: no gain.** Headless, at rest, 40 s after start, side by side on the
+      ZenBook: the 202612261945 server (all inside) 93 MB, the 202612291926 one (data services in
+      `xdata`) 100 MB; the 7 MB more is what came in between (the second taskbar, Remote Desktop,
+      screens' modes). `xdata` itself starts only when it's first asked, and is about 3 MB.
+      The live desktop after 2 h 15 min: 75.7 MB, `xdata` 2.8 MB, `xfetch` 15.7 MB.
+      **A fault: what was asked, not the session.** Killed with SIGKILL in `notes-helper`, the
+      helper is started again at the next question; Notes keeps its list all the while, a
+      question open then gets an empty answer and the apps are told to read again; three ends
+      in a minute and it rests, said in a notice. Before, the same fault ended the desktop and
+      everything open in it. (The restart's own time, in milliseconds: still to be read, the
+      test's log has no times.)
+      So the reason for helpers is a fault kept small, not memory: the next group (bookmarks,
+      crash reports, wake) goes on for that.
 
 ### 21. Starting afresh: my settings, or the whole computer
 Added 2026-12-26 at the user's request. After the next package, and before section 20's
