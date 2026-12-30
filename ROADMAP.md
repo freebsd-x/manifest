@@ -1024,6 +1024,10 @@ most of the other GPL and LGPL packages with them.
               in xkit uses swresample now (the Music Player app still does). Held against
               swresample on 21 files' sound: the same but for mono, now at full strength.
         - [ ] Reading and decoding are ffmpeg's.
+      - [x] (2026-12-30) The Music Player's sound by the same mixer and resampler (at its
+            best setting; `xkit/sound_shape.h`, now for apps too), so nothing of ours calls
+            swresample and the build doesn't link it (libavcodec still loads it for itself).
+            Tones held against swresample's: level to 20 kHz, and nothing folded back.
       - [x] (2026-12-30) Still pictures (`xkit/media_file`: a JPEG, a lossy WebP, a video's
             frame, for every app that opens one) by our scaler and colour conversion, the
             colour planes at the new size's whole. Held against a reckoning of our own from
