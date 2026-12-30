@@ -1349,6 +1349,19 @@ in steps, of which the first two help computers as well.
 - [x] Vulkan compositor with per-output render targets
 - [x] Wayland compatibility bridge
 - [x] xkit UI toolkit (Widget → Element → RenderNode)
+- [ ] **Chat** — a Matrix client of our own (`apps/Chat.xapp`, MIT; written from the Matrix
+      specification): accounts on any homeserver, rooms and talks with one person.
+  - [x] (2026-12-30) The protocol's layer, with no network in it: JSON, the requests
+        (sign-in, sync, sending, older messages, read marks), what the answers say, and
+        the rooms kept from one sync to the next (names, people, messages in order, edits,
+        removals, ours shown while on their way). `chat matrix`: 7 tests.
+  - [ ] The way out: an app's requests to the one server its user named (methods, a token,
+        a held sync), through the Fetch service and its rules.
+  - [ ] The app: sign-in, the list of rooms, a room's messages, writing; Korean; the design
+        system's parts.
+  - [ ] Pictures and files; notifications and the unread count on its icon.
+  - [ ] End-to-end encrypted rooms (Olm and Megolm, our own, on libcrypto). Until then an
+        encrypted room's messages are said to be unreadable here.
 - [x] xrender GPU 2D engine (SDF text, squircles, vector paths, images)
 - [x] XBus service bus (audio, notifications, hardware, portals, display)
 - [x] Multi-workspace window management (2026-12-29: Super+1 to 9, with Shift the window too)
