@@ -1179,10 +1179,27 @@ most of the other GPL and LGPL packages with them.
         administrator), which checks again that each folder is the caller's own. One person's
         folders at a time. Tried headless (`sharing`): Share…, smbclient with the password, a
         wrong one refused, nothing written to a read-only folder, Stop, the port closed.
-  - [ ] Who may, beyond a sharing password: a guest for read-only folders, if switched on; a
-        folder for some people only.
-  - [ ] Found by the others: announced on the network (mDNS, by the search of our own that
-        finds printers), so it shows in Windows', macOS's and our Files' network lists.
+  - [x] (2026-12-30) A folder for its owner alone: "Only I can open it" in Files' Share card
+        (the sharing file's line ends `mine`; Settings > Sharing says "Only you"). xsmbd takes
+        `--only USER` for any list of people: refused when they connect to it, and left out of
+        the shares listed to anyone else. Tried with smbclient as a second person.
+  - [ ] Who may, beyond that: a folder for some chosen people; a guest for read-only folders, if
+        switched on (Windows refuses guest sign-ins by default since 2017: for Macs mostly).
+  - [x] (2026-12-30) Found by the others: `xannounce`, started by the listener while folders are
+        shared, never root ("nobody" before it reads anything), each network told only its own
+        address of ours (a VPN's is never said on the Wi-Fi). By mDNS (`mdns_answer.h`): announces
+        `_smb._tcp` and answers for the computer's `.local` name, for macOS's Finder and our
+        Files. By WS-Discovery (`wsd_answer.h`, UDP 3702, its name over HTTP on 5357), for
+        Windows' Network list; our own asker (`ws_discovery.h`) checks it in the tests. Goodbye
+        when it stops. Tried on the Wi-Fi on test ports, and on 127.0.0.1 in the tests and the
+        `sharing` scenario. Its mDNS names are probed first (RFC 6762 §8.1): taken, it becomes
+        "OSX (2)" at osx-2.local (tried on the Wi-Fi with two of it); and asked again if another
+        claims them later (§9), renamed only if that one answers too; two probing at the same
+        moment settle it as §8.2 says (tried: two started at once, one renamed, each time).
+        And by its bare name (LLMNR, UDP 5355, 2026-12-30): what Windows asks when "\\OSX\" is
+        typed and no DNS server knows it (tried on the Wi-Fi on a test port).
+        Not done: IPv6 for WS-Discovery and LLMNR; NetBIOS names (UDP 137, root's port: a socket
+        xsessiond would open and hand over), for Windows with LLMNR switched off.
   - To be tried from Windows, macOS, a phone and another FreeBSD-X.
 
 espeak (GPLv3) is optional and a program of its own, so it can stay.
