@@ -1211,8 +1211,11 @@ most of the other GPL and LGPL packages with them.
         `xannounce` also ends with whoever started it (procctl): a listener that died left it
         saying the computer shares. Open, for the user: SMB 2.x (Windows 7) is signed but not
         encrypted; refuse it?
-  - [ ] Who may, beyond that: a folder for some chosen people; a guest for read-only folders, if
-        switched on (Windows refuses guest sign-ins by default since 2017: for Macs mostly).
+  - [x] (2026-12-31) Who may, beyond that: a folder for some chosen people (Settings > Sharing,
+        Choose People…: none ticked, you alone); guests for a read-only folder that's everyone's,
+        if switched on (Windows refuses guest sign-ins by default since 2017: for Macs mostly).
+        Tested in the `sharing` scenario: a chosen person gets in, one not chosen is refused, a
+        guest reads only once let in.
   - [x] (2026-12-30) Found by the others: `xannounce`, started by the listener while folders are
         shared, never root ("nobody" before it reads anything), each network told only its own
         address of ours (a VPN's is never said on the Wi-Fi). By mDNS (`mdns_answer.h`): announces
@@ -1226,8 +1229,10 @@ most of the other GPL and LGPL packages with them.
         moment settle it as §8.2 says (tried: two started at once, one renamed, each time).
         And by its bare name (LLMNR, UDP 5355, 2026-12-30): what Windows asks when "\\OSX\" is
         typed and no DNS server knows it (tried on the Wi-Fi on a test port).
-        Not done: IPv6 for WS-Discovery and LLMNR; NetBIOS names (UDP 137, root's port: a socket
-        xsessiond would open and hand over), for Windows with LLMNR switched off.
+        2026-12-31: WS-Discovery and LLMNR over IPv6 (tested on lo0; the Wi-Fi here has no
+        IPv6); NetBIOS names (UDP 137, root's port: xsessiond opens it and hands it over), for
+        Windows with LLMNR switched off. And our own `xsmb` finds a bare name ("NAS") the same
+        way: LLMNR, then NetBIOS.
   - To be tried from Windows, macOS, a phone and another FreeBSD-X.
 
 espeak (GPLv3) is optional and a program of its own, so it can stay.
