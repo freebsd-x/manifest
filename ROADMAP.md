@@ -1077,7 +1077,8 @@ most of the other GPL and LGPL packages with them.
         signing in. Written 2026-12-30 (`smb2.h`: the header, NEGOTIATE with 3.1.1's three
         contexts, the SHA-512 hash, each dialect's keys, signing by HMAC-SHA256 or AES-CMAC,
         AES-128-GCM sealing, TCP framing); checked against RFC 4493 and OpenSSL's own KBKDF.
-        Left: AES-CCM (3.0 servers that insist on sealing), and a real server.
+        AES-128-CCM too (2026-12-30, for 3.0 and 3.0.2, offered after GCM in 3.1.1): tried
+        against Samba with sealing required and only CCM allowed.
   - [ ] Signing in with a name and password: NTLMv2 inside SPNEGO (its MD4 written here:
         OpenSSL keeps it only among its legacy ones). Written 2026-12-30 (`ntlm.h`: MD4, RC4,
         NTOWFv2, the three messages with the MIC and the session key sent under RC4, SPNEGO's
@@ -1091,9 +1092,22 @@ most of the other GPL and LGPL packages with them.
         made, renamed and deleted, sizes and dates, the room left.
         Messages written 2026-12-30 (`smb2_ops.h`: SESSION_SETUP, TREE_CONNECT, CREATE,
         CLOSE, READ, WRITE, QUERY_DIRECTORY, QUERY_INFO for the room, SET_INFO to rename and
-        delete; statuses as errno), tested apart. Left: the client that sends them over a
-        socket in place of libsmbclient inside `xsmb`.
-  - [ ] A computer's shares listed (a small call over a named pipe).
+        delete; statuses as errno), tested apart. The client too (`smb_client.h`, 2026-12-30):
+        signs in, connects to a share, signs and seals as above, refuses an answer that isn't
+        signed or sealed right, and does what xsmb's Folder does; tried against a made-up
+        server in its test (the NTLMv2 proof checked, keys made on both sides, 3.1.1 sealed,
+        3.0.2 and 2.1 signed, a changed answer, a wrong password, an unknown share). `xsmb` on it written
+        too (2026-12-30): the same Folder for the desktop, links only the system's libcrypto.
+        Against a real Samba 4.23 (installed by the user 2026-12-30, as a test server only):
+        `tests/smb/real_share.py` passes whole with our xsmb (18 tests and the server-gone one:
+        signing in 3.1.1 sealed with AES-128-GCM, shares listed, files both ways, replace,
+        stop, move, folders); Samba wanted SPNEGO's mechListMIC, now sent. Left: into the
+        tree, then a real Windows computer and a network disk; then freebsd-x-shares can go
+        and xsmb join the desktop's package.
+  - [ ] A computer's shares listed (a small call over a named pipe). Written 2026-12-30
+        (`srvsvc.h`: DCE/RPC bind and NetShareEnumAll at level 1 over IPC$'s srvsvc pipe, by
+        IOCTL with the rest by READ; hidden, special and printer shares left out); tried
+        against the made-up server, a list of 301 in several fragments included.
   - Not at first: Kerberos (a company's domain), SMB 1 (old and unsafe), several connections
     at once and the other speed features.
   - Tried against Samba as a server (a program apart: no licence matter), then a real Windows
