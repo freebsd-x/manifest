@@ -1037,7 +1037,9 @@ most of the other GPL and LGPL packages with them.
             the samples: nearer than swscale at every size, whose small pictures came out
             darker (12 steps at 64 across) and whose 34-wide one lost two columns.
         - [ ] Still swscale's: PNG, GIF, transparency, and deeper than 8 bits when resized.
-        - [ ] A JPEG's colour samples are placed as a video's are, half a pixel to the left.
+        - [x] (2026-12-30) A JPEG's and a WebP's colour samples lie between the columns, as
+              those say, not on the left one as a video's do: a JPEG at its own size is now
+              within a step of the reckoning everywhere.
   - [ ] Video decoding by the BSD-licensed libraries themselves, no ffmpeg between: dav1d
         (AV1) and OpenH264 (H.264; also the recording's encoder), both linked already, and
         libvpx (VP8, VP9). Not written here: a video decoder is tens of thousands of lines
