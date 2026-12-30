@@ -1005,6 +1005,9 @@ most of the other GPL and LGPL packages with them.
             a second by our resampler when the desktop's isn't), our MP4 writer. Recordings
             are H.264 with Opus now, not AAC: ffmpeg, Chromium and Firefox play them; an
             older player that knows only AAC in MP4 won't have the sound.
+            Its Opus says how far back a player must start to be right at a place (the
+            "roll" group, 80 ms), and a recording was tried in Chromium: it loads, jumps to
+            three places and plays, pictures and sound. (Firefox: not tried.)
       - [ ] `xkit/video_decoder` (the Browser's video), a part at a time. Reading and decoding
             stay ffmpeg's until there are decoders to put in their place.
         - [x] (2026-12-30) Its pictures by our colour conversion, when a frame keeps its size
