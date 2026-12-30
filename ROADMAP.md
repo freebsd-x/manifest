@@ -1360,6 +1360,49 @@ in steps, of which the first two help computers as well.
 
 *Done when:* a tablet that was reset is ready for a new person in under a minute, with its updates.
 
+### 28. Apps that are easy to write, and that run elsewhere too
+Added 2026-12-30, at the user's request ("like Flutter, and easy programming"); a plan, not
+started. Two things of different size, the easy one first.
+
+**Easy to write: an app in JavaScript, with our own controls.** Today an app is C++: long, and
+built anew for every change. Instead its own code is JavaScript, run by our script engine (the
+Browser's), calling the toolkit: the window, the controls, the drawing, the sandbox and the
+permissions are what a C++ app has; there is no web page and no browser inside. (As React
+Native, not as Electron.) Only the app's own logic is slower than C++; what's heavy can stay
+C++ and be called.
+- [ ] The engine apart from the Browser: a library an app can hold, without pages, the network
+      or a document
+- [ ] The toolkit for scripts: the screen said from the app's state (section 9's `Component`),
+      the controls, files, settings and the network as the manifest allows; nothing a C++ app
+      couldn't do, and no way round the sandbox
+- [ ] An app's folder with its scripts in it: started by a small launcher of ours, installed and
+      listed like any app (`xpkg new NAME --script`)
+- [ ] Code (section 25) runs it, and a saved change shows in the running window without a
+      restart, its state kept where that can be
+- [ ] Measured before it's promised: how long such an app takes to start, and how much memory
+      the engine adds to each (its speed is in "The Browser's script engine: speed", below)
+
+*Done when:* the starter app is written in a few lines, changed while it runs, and installed,
+by somebody who has never built C++.
+
+**Elsewhere too: the toolkit as WebAssembly, in any browser.** Our apps run only here: the
+toolkit speaks to our compositor and our desktop's services. Rather than a port to each system,
+one port to the browser, as Flutter has for the web: the toolkit and an app compiled to
+WebAssembly, drawing into a page, with nothing to install on Windows, macOS, Linux or a phone.
+- [ ] Not known yet, to find out first: how the toolkit's drawing (Vulkan) is to reach a
+      browser (WebGPU, or the CPU renderer into a canvas), and whether our own Browser runs
+      WebAssembly
+- [ ] A host for the browser in place of the compositor: a window is the page, input comes
+      from its events
+- [ ] The desktop's services as a browser has them, or said to be missing: file windows, the
+      clipboard, notifications, settings kept; no sandbox of ours (the browser's instead)
+- [ ] The starter app in Chromium and Firefox, from one build command
+- [ ] Only if that is worth it: a host for Linux (Wayland) as the first system of its own;
+      Windows, macOS and Android after that, each a large piece
+
+Both are features: they come after "What comes next" at the top, unless the user says otherwise.
+The engine is the Browser session's, Code the laptop session's, the toolkit the lead's.
+
 ## Completed
 
 - [x] DRM/KMS direct display server (no X11)
