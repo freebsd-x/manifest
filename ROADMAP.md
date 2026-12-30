@@ -1024,6 +1024,13 @@ most of the other GPL and LGPL packages with them.
               in xkit uses swresample now (the Music Player app still does). Held against
               swresample on 21 files' sound: the same but for mono, now at full strength.
         - [ ] Reading and decoding are ffmpeg's.
+      - [x] (2026-12-30) Still pictures (`xkit/media_file`: a JPEG, a lossy WebP, a video's
+            frame, for every app that opens one) by our scaler and colour conversion, the
+            colour planes at the new size's whole. Held against a reckoning of our own from
+            the samples: nearer than swscale at every size, whose small pictures came out
+            darker (12 steps at 64 across) and whose 34-wide one lost two columns.
+        - [ ] Still swscale's: PNG, GIF, transparency, and deeper than 8 bits when resized.
+        - [ ] A JPEG's colour samples are placed as a video's are, half a pixel to the left.
   - [ ] Video decoding by the BSD-licensed libraries themselves, no ffmpeg between: dav1d
         (AV1) and OpenH264 (H.264; also the recording's encoder), both linked already, and
         libvpx (VP8, VP9). Not written here: a video decoder is tens of thousands of lines
