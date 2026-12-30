@@ -1012,8 +1012,11 @@ most of the other GPL and LGPL packages with them.
               video 4.0 against 9.7; the colours exact to a step, where swscale's are one
               or two dark). Its sound by our mixer and resampler: swresample is out of it.
               A mono sound now plays at full strength on both sides (it was 3 dB quieter).
-        - [ ] Frames that change size still go through swscale: our scaler is several times
-              slower on single planes.
+        - [x] (2026-12-30) Frames that change size too, by our scaler, once its step along
+              a row did four outputs at a time: 4K to 1080p in 13 ms with the colours (it
+              was 72; swscale 8.5), 720p to 1080p in 7.6 (swscale 8.8).
+        - [ ] Still swscale's: frames deeper than 8 bits that change size, and the unusual
+              kinds (with transparency, colours side by side in one plane, RGB).
   - [ ] Video decoding by the BSD-licensed libraries themselves, no ffmpeg between: dav1d
         (AV1) and OpenH264 (H.264; also the recording's encoder), both linked already, and
         libvpx (VP8, VP9). Not written here: a video decoder is tens of thousands of lines
