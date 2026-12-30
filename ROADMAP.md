@@ -1143,20 +1143,44 @@ most of the other GPL and LGPL packages with them.
         (`srvsvc.h`: DCE/RPC bind and NetShareEnumAll at level 1 over IPC$'s srvsvc pipe, by
         IOCTL with the rest by READ; hidden, special and printer shares left out); tried
         against the made-up server, a list of 301 in several fragments included.
+  - For Windows (2026-12-30): the sign-in also says the service it's for (`cifs/` and the
+    computer's name) and that there's no channel to bind to, as Windows' own clients do, since
+    some Windows servers refuse a sign-in without them (MS-NLMP 3.1.5.1.2). Samba still passes.
+  - Large MTU done 2026-12-30: reads and writes of up to 1 MB a message, paid for with the
+    credits the server grants (a 3 MB file: 4 writes and 5 reads, not some 50 each way).
   - Not at first: Kerberos (a company's domain), SMB 1 (old and unsafe), several connections
-    at once and the other speed features.
+    or requests at once and the other speed features.
   - Tried against Samba as a server (a program apart: no licence matter), then a real Windows
     computer and a real network disk. Until ours has passed those, `freebsd-x-shares` stays as
     the optional package it is.
 - [ ] FreeBSD-X as the server: a folder of this computer shared with others (asked for
-      2026-12-29: "freebsd x also can be server"). Not there today in any form. Our own (MIT),
-      after the client and from the same code for the messages, signing in and signing:
-      a small server program per connection, in a sandbox that has only the shared folder.
+      2026-12-29: "freebsd x also can be server"). Our own (MIT), after the client and from the
+      same code for the messages, signing in and signing: a small server program per
+      connection, in a sandbox that has only the shared folders.
+  - [x] (2026-12-30) The server, `xsmbd` (`smb_server.h`): SMB 2.1 to 3.1.1, NTLMv2 checked
+        against a kept hash, signing required, sealing (AES-GCM or -CCM) wherever the client can,
+        every path opened beneath its folder (a link out leads nowhere). One connection each, in
+        Capsicum, as the folders' owner; a read-only folder without the right to write. Tried with
+        Samba's own client (`smbclient`): all four versions, sealed, 25 MB both ways, the share
+        list, the refusals.
+  - [x] (2026-12-30) The listener on port 445, in xsessiond (`share_listener.h`): open only while
+        a folder is shared (the sharing file, `/usr/local/etc/freebsdx/sharing`, read again on
+        SIGHUP); 16 connections at once, 4 from one address. Tried with xsessiond itself on a
+        test port; never yet as root on 445.
+  - [x] (2026-12-30) Settings > Accounts > Sharing Password: each person their own, set with their
+        sign-in password; root keeps its hash alone (`/var/db/freebsdx/sharing-passwords`), and
+        gives each xsmbd what it needs on a pipe.
   - [ ] Files: "Share this folder" (read only, or read and write), and Settings > Sharing: what's
         shared, with whom, on or off. Off as it comes; nothing is shared until a folder is.
-  - [ ] Who may: this computer's people by name and a password for sharing (NTLMv2 needs a
-        hash of its own kept, not the sign-in password's), or a guest for read-only folders if
-        switched on. SMB 3 with signing required; no SMB 1.
+  - [x] (2026-12-30) Share… in Files, on a folder of one's own in one's home: the name others see,
+        read only or not, Stop Sharing; and Settings > Sharing, a page with every shared folder
+        (read only or not, Stop Sharing) and what to type on Windows and on a Mac. The
+        compositor's Sharing service, for Files and Settings only, asks root (`sharing.set`, an
+        administrator), which checks again that each folder is the caller's own. One person's
+        folders at a time. Tried headless (`sharing`): Share…, smbclient with the password, a
+        wrong one refused, nothing written to a read-only folder, Stop, the port closed.
+  - [ ] Who may, beyond a sharing password: a guest for read-only folders, if switched on; a
+        folder for some people only.
   - [ ] Found by the others: announced on the network (mDNS, by the search of our own that
         finds printers), so it shows in Windows', macOS's and our Files' network lists.
   - To be tried from Windows, macOS, a phone and another FreeBSD-X.
