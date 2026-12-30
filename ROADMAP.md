@@ -207,6 +207,11 @@ The compositor already reports a handler that holds its loop too long (`slow XBu
       late" with builds running (the keyboard driver said it lagged too); one while switching away
       to sleep. And the Video Player's window took 1.55 s to open, the second time: the new "window
       N took T ms to open, M of it <step>" line will name the step.)
+      (2026-12-31, 23:04 to 08:22, the same desktop, locked and dark all night: one pause, 0.63 s
+      after "Screen off" at 23:03, the old driver's; one slow call, the network's list at 06:25,
+      70 ms of waiting with none of its own, the processor busy with builds. The lid was shut
+      at 06:22 and the desktop went on, as the lid is set to do nothing. Next: the logs after a
+      start on 202612310014 and its kmod, to see the screen-off pause and the recordings' gone.)
 
 *Done when:* a week's logs have no `slow XBus handler` line.
 
