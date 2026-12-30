@@ -1449,6 +1449,39 @@ WebAssembly, drawing into a page, with nothing to install on Windows, macOS, Lin
 Both are features: they come after "What comes next" at the top, unless the user says otherwise.
 The engine is the Browser session's, Code the laptop session's, the toolkit the lead's.
 
+### 29. An app's life: started, in front, behind, ended, and back again
+
+Asked for 2026-12-31. What there is grew a piece at a time: apps start from the launcher, by a
+file's kind, or at sign-in (login items); a window is told when the person is at it
+(`XApplication::inFront()`, 2026-12-30); an app can answer its window being asked to close
+(`XApplication::setOnCloseRequest`), and that is the only such moment the toolkit gives; a stuck
+app can be made to quit, and crashes are kept. What's missing, in the order it's worth doing:
+
+- [ ] **1. Ended politely.** Before signing out, shutting down, and before an app is made to quit:
+      "save now, you're ending", with a time it has to answer in; and one question for all the apps
+      with unsaved work at sign-out, not each app's own or none. The smallest piece, and the one
+      that keeps people's work.
+- [ ] **2. Back where it was.** An app can give the desktop a small state (which windows, which
+      documents or tabs, where in them), and at the next sign-in, or after it crashed, the desktop
+      opens what was open. The Browser's own tab session is to fit into this, not to be a second
+      way beside it.
+- [ ] **3. Running with no window, by permission.** An app asks to keep a small part of itself
+      going after its window is closed (Chat and Mail for their notifications, Music to go on
+      playing); the person is asked once, and Settings lists which apps run so and stops any of
+      them. Until then an app that's closed does nothing: "messages while Chat isn't running"
+      waits for this.
+- [ ] **4. Behind costs less.** An app that's hidden or minimized is drawn nothing and can be
+      slowed or held, as phones and macOS do; measured on the laptop's battery first, and never
+      for one that plays sound, records, shares the screen or has asked (3).
+- [ ] Also: one running copy or several is each app's own choice today (a second start: a second
+      window, or a second process); and nothing asks apps to give memory back before the system
+      ends one for want of it.
+- [ ] Not looked at yet, before any of it is planned in steps: how signing out ends apps today,
+      and what the Browser's tab session keeps.
+
+The toolkit, compositor and shell are the lead's; xsessiond (signing out, shutting down) is the
+laptop session's.
+
 ## Completed
 
 - [x] DRM/KMS direct display server (no X11)
