@@ -1005,6 +1005,15 @@ most of the other GPL and LGPL packages with them.
             a second by our resampler when the desktop's isn't), our MP4 writer. Recordings
             are H.264 with Opus now, not AAC: ffmpeg, Chromium and Firefox play them; an
             older player that knows only AAC in MP4 won't have the sound.
+      - [ ] `xkit/video_decoder` (the Browser's video), a part at a time. Reading and decoding
+            stay ffmpeg's until there are decoders to put in their place.
+        - [x] (2026-12-30) Its pictures by our colour conversion, when a frame keeps its size
+              and is of a usual kind (2.4 ms a 1080p frame against swscale's 1.5; 10-bit
+              video 4.0 against 9.7; the colours exact to a step, where swscale's are one
+              or two dark). Its sound by our mixer and resampler: swresample is out of it.
+              A mono sound now plays at full strength on both sides (it was 3 dB quieter).
+        - [ ] Frames that change size still go through swscale: our scaler is several times
+              slower on single planes.
   - [ ] Video decoding by the BSD-licensed libraries themselves, no ffmpeg between: dav1d
         (AV1) and OpenH264 (H.264; also the recording's encoder), both linked already, and
         libvpx (VP8, VP9). Not written here: a video decoder is tens of thousands of lines
