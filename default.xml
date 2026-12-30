@@ -48,6 +48,7 @@
   <project name="Calculator" path="apps/Calculator.xapp" />
   <project name="Calendar" path="apps/Calendar.xapp" />
   <project name="Camera" path="apps/Camera.xapp" />
+  <project name="Chat" path="apps/Chat.xapp" />
   <project name="Clock" path="apps/Clock.xapp" />
   <project name="Code" path="apps/Code.xapp" />
   <project name="ColorPicker" path="apps/ColorPicker.xapp" />
