@@ -999,8 +999,12 @@ most of the other GPL and LGPL packages with them.
           I and II; samples deeper than 8 bits in scaling; mixed blocks in MPEG-2 MP3 (three
           decoders give three answers; no encoder at hand makes them).
     - [ ] Put to use, one at a time, each held against ffmpeg in the running program first:
-          the recorder (`xrecord`: our colour conversion, OpenH264, libopus, our writer), then
-          `xkit/video_decoder` and the players.
+          the recorder, then `xkit/video_decoder` and the players.
+      - [x] (2026-12-30) The screen recorder (`xrecord`) has no ffmpeg in it: our colour
+            conversion and scaling, OpenH264, the sound as Opus by libopus (brought to 48000
+            a second by our resampler when the desktop's isn't), our MP4 writer. Recordings
+            are H.264 with Opus now, not AAC: ffmpeg, Chromium and Firefox play them; an
+            older player that knows only AAC in MP4 won't have the sound.
   - [ ] Video decoding by the BSD-licensed libraries themselves, no ffmpeg between: dav1d
         (AV1) and OpenH264 (H.264; also the recording's encoder), both linked already, and
         libvpx (VP8, VP9). Not written here: a video decoder is tens of thousands of lines
