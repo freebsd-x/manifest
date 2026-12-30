@@ -1553,7 +1553,12 @@ A short code of digits that unlocks this one computer in place of the account's 
 Windows and on phones. It is for this computer alone: never sent anywhere, no use over the
 network, and not the password under another name. The sign-in itself is xsessiond's (the laptop
 session's); the Settings page and the lock screen's look go with the rest of those.
-- [ ] **1. The convenience version** (first) — for any computer, with no special hardware.
+- [x] **1. The convenience version** (first) — for any computer, with no special hardware.
+  Done 2026-12-31 (xserver 65f2b9a, Settings fd2d05e, lockscreen 834ffd9, xlogin 586e009,
+  protocol 8cc5473, scripts 38deaa0): 4 to 12 digits, crypt(3) SHA-512 at 100000 rounds in
+  /var/db/freebsdx/pins (root 0600), the gate in xsessiond (1, 2, 4, 8 s waits, then the
+  password). Tested headless (e2e `pin`, `own-desktop`); not yet tried on the laptop, and
+  in no package yet.
   - Set in Settings, by someone who has just given the account's password; 4 digits at least,
     6 suggested; changed or removed the same way.
   - Kept as a slow salted hash in a file only root reads, apart from the password.
