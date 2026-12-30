@@ -1390,8 +1390,10 @@ toolkit speaks to our compositor and our desktop's services. Rather than a port 
 one port to the browser, as Flutter has for the web: the toolkit and an app compiled to
 WebAssembly, drawing into a page, with nothing to install on Windows, macOS, Linux or a phone.
 - [ ] Not known yet, to find out first: how the toolkit's drawing (Vulkan) is to reach a
-      browser (WebGPU, or the CPU renderer into a canvas), and whether our own Browser runs
-      WebAssembly
+      browser (WebGPU, or the CPU renderer into a canvas). (Our own Browser does run
+      WebAssembly: an interpreter of the 1.0 core and what compilers add, without SIMD,
+      threads or exceptions. Whether something the toolkit's size runs in it, and how fast,
+      isn't tried.)
 - [ ] A host for the browser in place of the compositor: a window is the page, input comes
       from its events
 - [ ] The desktop's services as a browser has them, or said to be missing: file windows, the
