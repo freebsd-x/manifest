@@ -193,6 +193,14 @@ The compositor already reports a handler that holds its loop too long (`slow XBu
       but the desktop stood still about 0.65 s each time the screen went dark, eight times: the
       driver waited for the panel's power to go off. Fixed in xdrm, branch `panel-off-quick`
       (a9a77a9), for the next kmod; to be seen gone in the log after that.)
+      (2026-12-30, on 202612300725: seventeen, mostly the processor busy or pages read back;
+      the screen paused about 0.65 s each time it went dark, thirteen times, never when it came
+      on: a9a77a9 was installed at 06:12 but the laptop had started at 00:37 on 087a095, so it
+      hadn't run yet; the Browser session's `displaysOff()` takes it off the loop too. Of our own doing: a screen recording's start, three
+      times 79-206 ms, as the spawn of xrecord waits for the new program, 0.2-90 ms on a loaded
+      machine; xrecord now starts on a thread of its own. The sound's two (an app's stream
+      opened, 111 and 193 ms), the clipboard's and the file chooser's each had pages read back
+      from disk while the builds ran: the device opens in under 1 ms, nothing else in them waits.)
 
 *Done when:* a week's logs have no `slow XBus handler` line.
 
@@ -1108,21 +1116,29 @@ most of the other GPL and LGPL packages with them.
       (MTP/PTP) was written and not taken: the protocol is published whole by Microsoft
       (MS-SMB2 and what it refers to, under its Open Specifications Promise), and Samba's code
       isn't read. Only the inside of `xsmb` changes: Files and the desktop talk to it as now.
-  - [ ] Connecting and agreeing: SMB 2.1 to 3.1.1, with 3.1.1's hash of what was said before
+  - [x] Connecting and agreeing: SMB 2.1 to 3.1.1, with 3.1.1's hash of what was said before
         signing in. Written 2026-12-30 (`smb2.h`: the header, NEGOTIATE with 3.1.1's three
         contexts, the SHA-512 hash, each dialect's keys, signing by HMAC-SHA256 or AES-CMAC,
         AES-128-GCM sealing, TCP framing); checked against RFC 4493 and OpenSSL's own KBKDF.
         AES-128-CCM too (2026-12-30, for 3.0 and 3.0.2, offered after GCM in 3.1.1): tried
-        against Samba with sealing required and only CCM allowed.
-  - [ ] Signing in with a name and password: NTLMv2 inside SPNEGO (its MD4 written here:
+        against Samba with sealing required and only CCM allowed. Our own server and Samba's
+        smbclient agree with it in all four versions.
+  - [x] Signing in with a name and password: NTLMv2 inside SPNEGO (its MD4 written here:
         OpenSSL keeps it only among its legacy ones). Written 2026-12-30 (`ntlm.h`: MD4, RC4,
         NTOWFv2, the three messages with the MIC and the session key sent under RC4, SPNEGO's
         two wrappings); checked against RFC 1320's samples and MS-NLMP 4.2.4's own example, and
-        as the server checks it. Left: a real server's answer.
-  - [ ] Signed messages (HMAC-SHA256, AES-CMAC, AES-GMAC) and encrypted ones (AES-CCM,
+        as the server checks it. A real server's answer: Samba 4.23 signs us in (the
+        `real_share.py` tests), and refuses a wrong password.
+  - [x] Signed messages (HMAC-SHA256, AES-CMAC, AES-GMAC) and encrypted ones (AES-CCM,
         AES-GCM), with OpenSSL, which is linked already.
-        (HMAC-SHA256, AES-CMAC and AES-GCM done with the step above; AES-GMAC isn't offered,
-        so servers choose AES-CMAC.)
+        (HMAC-SHA256, AES-CMAC and AES-GCM done with the step above.) AES-GMAC (2026-12-30),
+        offered first by both our client and our server, as Windows 11 and Samba do: Samba's
+        smbclient reads through our server with it, and refuses a copy of ours with one bit of
+        its nonce wrong; our client passes the Samba tests with it. AES-256-GCM and -CCM too
+        (2026-12-30), for a Windows set to require them: smbclient made to use each of the four
+        reads through our server, and our client passes the Samba tests against a Samba that
+        allows AES-256 alone (the client without it can't: so it was AES-256). Our server takes
+        the first cipher of the client's list that it has, as MS-SMB2 says.
   - [ ] The work itself: a share connected to, a folder listed, files opened, read, written,
         made, renamed and deleted, sizes and dates, the room left.
         Messages written 2026-12-30 (`smb2_ops.h`: SESSION_SETUP, TREE_CONNECT, CREATE,
@@ -1139,10 +1155,11 @@ most of the other GPL and LGPL packages with them.
         stop, move, folders); Samba wanted SPNEGO's mechListMIC, now sent. Left: into the
         tree, then a real Windows computer and a network disk; then freebsd-x-shares can go
         and xsmb join the desktop's package.
-  - [ ] A computer's shares listed (a small call over a named pipe). Written 2026-12-30
+  - [x] A computer's shares listed (a small call over a named pipe). Written 2026-12-30
         (`srvsvc.h`: DCE/RPC bind and NetShareEnumAll at level 1 over IPC$'s srvsvc pipe, by
         IOCTL with the rest by READ; hidden, special and printer shares left out); tried
-        against the made-up server, a list of 301 in several fragments included.
+        against the made-up server, a list of 301 in several fragments included; and against
+        Samba (`real_share.py`'s ItsFoldersAreListed) and our own server.
   - For Windows (2026-12-30): the sign-in also says the service it's for (`cifs/` and the
     computer's name) and that there's no channel to bind to, as Windows' own clients do, since
     some Windows servers refuse a sign-in without them (MS-NLMP 3.1.5.1.2). Samba still passes.
@@ -1170,8 +1187,9 @@ most of the other GPL and LGPL packages with them.
   - [x] (2026-12-30) Settings > Accounts > Sharing Password: each person their own, set with their
         sign-in password; root keeps its hash alone (`/var/db/freebsdx/sharing-passwords`), and
         gives each xsmbd what it needs on a pipe.
-  - [ ] Files: "Share this folder" (read only, or read and write), and Settings > Sharing: what's
+  - [x] Files: "Share this folder" (read only, or read and write), and Settings > Sharing: what's
         shared, with whom, on or off. Off as it comes; nothing is shared until a folder is.
+        (Done as the two steps below say.)
   - [x] (2026-12-30) Share… in Files, on a folder of one's own in one's home: the name others see,
         read only or not, Stop Sharing; and Settings > Sharing, a page with every shared folder
         (read only or not, Stop Sharing) and what to type on Windows and on a Mac. The
@@ -1183,6 +1201,16 @@ most of the other GPL and LGPL packages with them.
         (the sharing file's line ends `mine`; Settings > Sharing says "Only you"). xsmbd takes
         `--only USER` for any list of people: refused when they connect to it, and left out of
         the shares listed to anyone else. Tried with smbclient as a second person.
+  - [x] (2026-12-30) A security review (the lead session's, from the code), its three faults
+        fixed: wrong passwords (a growing wait, 1, 2, 4 s; the third ends the connection; an
+        address whose connections end so five times in 10 minutes is refused until the 10
+        minutes are up); time limits, so idle connections can't fill the 16 places (signing in
+        within 30 s, 15 minutes idle once signed in, a message whole within 60 s); and FLUSH,
+        which read past a short request (the others were checked: they check their length).
+        Each tested (unit tests; the refusal with a made-up server that ends like that).
+        `xannounce` also ends with whoever started it (procctl): a listener that died left it
+        saying the computer shares. Open, for the user: SMB 2.x (Windows 7) is signed but not
+        encrypted; refuse it?
   - [ ] Who may, beyond that: a folder for some chosen people; a guest for read-only folders, if
         switched on (Windows refuses guest sign-ins by default since 2017: for Macs mostly).
   - [x] (2026-12-30) Found by the others: `xannounce`, started by the listener while folders are
