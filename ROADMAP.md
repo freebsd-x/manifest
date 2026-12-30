@@ -979,14 +979,28 @@ most of the other GPL and LGPL packages with them.
       Left: a whole build from that repo (this iMac has no gmake or nasm), and whether
       `mkffmpeg.sh` and the port take the source from it instead of ffmpeg.org.
 - [ ] In the future, ffmpeg (LGPL) → a media layer of our own (MIT). Asked for 2026-12-29: "in
-      the future replace ffmpeg with our own". Not started; after the SMB client. What can be
-      ours and what can't, so it's planned as it is:
+      the future replace ffmpeg with our own". The pieces written here are in the tree
+      (2026-12-30, `sdk/xkit/include/xkit/media`, with their tests); nothing uses them yet:
+      the players, the Browser and the recorder still run on ffmpeg. What can be ours and
+      what can't, so it's planned as it is:
   - [ ] Ours, written here: the readers of the file kinds (MP4/MOV, WebM/Matroska, MP3, WAV,
         FLAC, Ogg, and the streams the Browser plays), the plain sound decoders (MP3, FLAC,
         WAV, Opus's and Vorbis's to be weighed), picture scaling and colour conversion, sound
         resampling, and the writer for screen recordings. Each compared with ffmpeg's result
         on the same files before it takes over (frames and samples alike, as the 25 files
         were when our ffmpeg build was made).
+    - [x] (2026-12-30) Written, compared with ffmpeg and in the tree: the readers (MP4/MOV
+          with fragments, Matroska/WebM, Ogg, FLAC, MP3, WAV), the FLAC and MP3 decoders, colour
+          conversion both ways, picture scaling, sound resampling, and the MP4 writer (a
+          recording survives being cut short; sound as Opus, decided 2026-12-30). The MP3
+          decoder's fixed tables are the standard's, taken from minimp3 (CC0):
+          `sdk/xkit/tools/media/README.md`.
+    - [ ] Not yet: the streams the Browser plays; MP3 files in "free format"; MPEG layers
+          I and II; samples deeper than 8 bits in scaling; mixed blocks in MPEG-2 MP3 (three
+          decoders give three answers; no encoder at hand makes them).
+    - [ ] Put to use, one at a time, each held against ffmpeg in the running program first:
+          the recorder (`xrecord`: our colour conversion, OpenH264, libopus, our writer), then
+          `xkit/video_decoder` and the players.
   - [ ] Video decoding by the BSD-licensed libraries themselves, no ffmpeg between: dav1d
         (AV1) and OpenH264 (H.264; also the recording's encoder), both linked already, and
         libvpx (VP8, VP9). Not written here: a video decoder is tens of thousands of lines
