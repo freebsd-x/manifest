@@ -41,7 +41,6 @@ apps. These fixes are in (all pushed):
 
 | App | Tab reaches | What the reader says | Left to do |
 |---|---|---|---|
-| App Manager | 8 | "Search packages…", "Require signed packages, switch, off" | — |
 | Archive | 4 | "Open…", "Extract Here" | — |
 | Browser | 5 (toolbar) | "Back", "Address, text field" | The page itself: Tab doesn't go from the toolbar into it. Inside a page wasn't audited |
 | Calculator | 25+ | "SCI", "7", "divided by", "equals" | — |

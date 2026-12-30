@@ -41,7 +41,6 @@
   <!-- ── Services ─────────────────────────────────────────────────────── -->
 
   <!-- ── Apps ──────────────────────────────────────────────────────────── -->
-  <project name="AppManager" path="apps/AppManager.xapp" />
   <project name="Archive" path="apps/Archive.xapp" />
   <project name="Assistant" path="apps/Assistant.xapp" />
   <project name="Browser" path="apps/Browser.xapp" />
