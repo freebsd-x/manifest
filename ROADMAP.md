@@ -1457,10 +1457,19 @@ file's kind, or at sign-in (login items); a window is told when the person is at
 (`XApplication::setOnCloseRequest`), and that is the only such moment the toolkit gives; a stuck
 app can be made to quit, and crashes are kept. What's missing, in the order it's worth doing:
 
-- [ ] **1. Ended politely.** Before signing out, shutting down, and before an app is made to quit:
-      "save now, you're ending", with a time it has to answer in; and one question for all the apps
-      with unsaved work at sign-out, not each app's own or none. The smallest piece, and the one
-      that keeps people's work.
+- [x] **1a. Asked before the end** (there already, found on reading 2026-12-31; this section
+      first said it wasn't): before signing out, restarting or switching off, the shell asks every
+      window whose app wants to be asked (`DesktopSessionOpcode::AskToClose`, `kAsksToClose`), as
+      its close button would, names the first that's still open, and goes on once none is left
+      (nor a program running in a Terminal, nor a copy under way). Twelve of the 33 apps ask:
+      Archive, Calendar, Code, Contacts, Files, Image Viewer, Mail, Music Player, Notes, PDF
+      Viewer, Text Editor, Video Player.
+- [ ] **1b. What's left of ending politely.** The other apps are ended without a word: to look
+      at one by one for what they could lose (Chat's and Mail's half-written message, a form in
+      the Browser, Settings mid-change). An app that's made to quit is ended at once; first the
+      close button's question with a short time to answer, then the end, except when it's
+      asked for a second time. And a "you're ending" every app hears (not a question), which is
+      what (2) keeps its state at.
 - [ ] **2. Back where it was.** An app can give the desktop a small state (which windows, which
       documents or tabs, where in them), and at the next sign-in, or after it crashed, the desktop
       opens what was open. The Browser's own tab session is to fit into this, not to be a second
@@ -1476,8 +1485,8 @@ app can be made to quit, and crashes are kept. What's missing, in the order it's
 - [ ] Also: one running copy or several is each app's own choice today (a second start: a second
       window, or a second process); and nothing asks apps to give memory back before the system
       ends one for want of it.
-- [ ] Not looked at yet, before any of it is planned in steps: how signing out ends apps today,
-      and what the Browser's tab session keeps.
+- [ ] Not looked at yet, before (2) is planned in steps: what the Browser's tab session keeps,
+      and how the apps that aren't asked are ended (their connection closed, or a signal).
 
 The toolkit, compositor and shell are the lead's; xsessiond (signing out, shutting down) is the
 laptop session's.
