@@ -27,8 +27,10 @@ every test suite except `runtime`, which needs a GPU.
   `gh workflow run ci.yml -R freebsd-x/manifest -f watch=true`. Started that way it does just
   what the scheduled one does; without `watch=true` a run by hand builds whatever is there.
 - **A manifest push** that changes more than documents.
-- **Nightly, at 03:17 in Korea:** an ASan + UBSan build as well. The sanitizer job
-  doesn't fail the run yet.
+- **Nightly, at 03:17 in Korea:** an ASan + UBSan build as well, started from the iMac's
+  crontab too (`gh workflow run ci.yml -R freebsd-x/manifest -f sanitize=true`), GitHub's own
+  start being hours late. When the sanitizer job fails, the run is red. A run with the
+  sanitizers waits in a line of its own, so the half-hourly watch goes on beside it.
 - **By hand:** Actions → CI → Run workflow, optionally with the sanitizers.
 
 ## Run it locally

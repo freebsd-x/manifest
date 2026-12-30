@@ -10,7 +10,7 @@
 # issue "CI is red" here, with the commits it tested; the next green one closes it.
 #
 # Also on a manifest push that isn't documents alone, nightly (with the
-# sanitizers), and by hand. Another repo can call it (workflow_call) with its
+# sanitizers: started from the iMac's crontab too, `-f sanitize=true`), and by hand. Another repo can call it (workflow_call) with its
 # name and the commit to test, which is checked out in place of that repo's main.
 name: CI
 
@@ -45,9 +45,11 @@ on:
 
 # One at a time. The watch waits for a build that's going (to cancel it every half
 # hour would leave nothing ever finished); a push or a run by hand takes its place.
+# A run with the sanitizers is in a line of its own: it takes hours, and neither holds
+# the watch up meanwhile nor is cancelled by a push.
 concurrency:
-  group: ci-${{ github.repository }}-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name != 'schedule' && inputs.watch != true }}
+  group: ci-${{ github.repository }}-${{ github.ref }}${{ (inputs.sanitize == true || github.event.schedule == '17 18 * * *') && '-sanitizers' || '' }}
+  cancel-in-progress: ${{ github.event_name != 'schedule' && inputs.watch != true && inputs.sanitize != true }}
 
 permissions:
   contents: read
@@ -169,11 +171,11 @@ jobs:
 
   sanitizers:
     name: ASan + UBSan (FreeBSD 15.1)
-    # Nightly or on request: a debug sanitizer build takes much longer.
+    # Nightly or on request: a debug sanitizer build takes much longer. When it fails the
+    # run is red: allowed to fail, it did for nights with nobody the wiser (2026-12-30).
     if: github.event.schedule == '17 18 * * *' || inputs.sanitize
     runs-on: ubuntu-latest
     timeout-minutes: 300
-    continue-on-error: true
     steps:
       - uses: actions/checkout@v4
         with:
