@@ -1020,7 +1020,10 @@ most of the other GPL and LGPL packages with them.
       - [ ] The players (`xkit/video_surface`, the Video Player's), a part at a time.
         - [x] (2026-12-30) Its pictures, brought to the view's size by our scaler and to
               pixels by our colour conversion; swscale for the same leftovers as above.
-        - [ ] Its sound is still swresample's; reading and decoding ffmpeg's.
+        - [x] (2026-12-30) Its sound by our mixer and resampler, as the Browser's: nothing
+              in xkit uses swresample now (the Music Player app still does). Held against
+              swresample on 21 files' sound: the same but for mono, now at full strength.
+        - [ ] Reading and decoding are ffmpeg's.
   - [ ] Video decoding by the BSD-licensed libraries themselves, no ffmpeg between: dav1d
         (AV1) and OpenH264 (H.264; also the recording's encoder), both linked already, and
         libvpx (VP8, VP9). Not written here: a video decoder is tens of thousands of lines
