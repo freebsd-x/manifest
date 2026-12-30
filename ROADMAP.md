@@ -1371,12 +1371,22 @@ in steps, of which the first two help computers as well.
   - [x] (2026-12-30) The protocol's layer, with no network in it: JSON, the requests
         (sign-in, sync, sending, older messages, read marks), what the answers say, and
         the rooms kept from one sync to the next (names, people, messages in order, edits,
-        removals, ours shown while on their way). `chat matrix`: 7 tests.
-  - [ ] The way out: an app's requests to the one server its user named (methods, a token,
-        a held sync), through the Fetch service and its rules.
-  - [ ] The app: sign-in, the list of rooms, a room's messages, writing; Korean; the design
-        system's parts.
-  - [ ] Pictures and files; notifications and the unread count on its icon.
+        removals, ours shown while on their way). `chat matrix`: 14 tests by now.
+  - [x] (2026-12-30) The way out: the connections the desktop agrees to, a server at a time
+        (the manifest's `"servers": "user"`, as the Assistant's): no new rule was needed.
+        https only, but for a server on this computer. Not yet tried against a real
+        homeserver: the tests' is on this machine, over plain http.
+  - [x] (2026-12-30) The app: sign-in (with why it failed), the list of rooms, a room's
+        messages, writing, invitations, earlier messages, read marks; the account kept for
+        its owner alone; Korean; the design system's roles throughout. e2e `chat`.
+  - [x] (2026-12-30) Pictures shown among the messages (also from servers that have them
+        at the old place), Save… for any file, Attach… (25 MB at most).
+  - [x] (2026-12-30) Notifications of others' messages while Chat runs, many at once as
+        one; none for the room that's open while Chat is in front (the compositor tells a
+        window when it is: `RenderMessageStatus::InFront`, `XApplication::inFront()`).
+  - [ ] Left of these: the unread count on its icon; invitations told of; a picture seen
+        large; a file opened in its app; starting a talk or joining a room by its name;
+        messages while Chat isn't running (that needs a service).
   - [ ] End-to-end encrypted rooms (Olm and Megolm, our own, on libcrypto). Until then an
         encrypted room's messages are said to be unreadable here.
 - [x] xrender GPU 2D engine (SDF text, squircles, vector paths, images)
