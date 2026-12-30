@@ -1462,11 +1462,23 @@ The engine is the Browser session's, Code the laptop session's, the toolkit the 
   - [x] (2026-12-30) Notifications of others' messages while Chat runs, many at once as
         one; none for the room that's open while Chat is in front (the compositor tells a
         window when it is: `RenderMessageStatus::InFront`, `XApplication::inFront()`).
-  - [ ] Left of these: the unread count on its icon; invitations told of; a picture seen
-        large; a file opened in its app; starting a talk or joining a room by its name;
-        messages while Chat isn't running (that needs a service).
-  - [ ] End-to-end encrypted rooms (Olm and Megolm, our own, on libcrypto). Until then an
-        encrypted room's messages are said to be unreadable here.
+  - [ ] Left of these: the unread count on its icon; a picture seen large; a file opened in
+        its app; messages while Chat isn't running (that needs a service).
+  - [x] (2026-12-31) End-to-end encrypted rooms, our own on libcrypto: Megolm for the room,
+        Olm for the keys' way to each device, this device's signed keys and one-time keys.
+        What's written in an encrypted room goes out encrypted or not at all; pictures and
+        files with a key of their own, checked against the message's hash before they're
+        opened; a message the server puts in a second time isn't shown as said again; the
+        keys kept in Chat's private folder, saved before anything made with them is sent.
+        Megolm reads the reference's published message, Olm talks to libolm both ways (as a
+        test beside the tree: none of it in ours). e2e `chat-encrypted`, with another person
+        (`tests/chat_peer`) and a made-up homeserver.
+  - [x] (2026-12-31) Starting a chat with a person, going into a room by its address,
+        invitations, several files attached at once. e2e `chat-start`.
+  - [ ] Encrypted rooms, what's left: tried against a real homeserver; devices verified (now
+        every device the server lists for a room's people gets the room's key, and a new
+        one isn't pointed out); keys asked for again when one didn't come; the keys kept
+        under the Keychain instead of as a file; a backup of them on the server.
 - [x] xrender GPU 2D engine (SDF text, squircles, vector paths, images)
 - [x] XBus service bus (audio, notifications, hardware, portals, display)
 - [x] Multi-workspace window management (2026-12-29: Super+1 to 9, with Shift the window too)
