@@ -201,6 +201,12 @@ The compositor already reports a handler that holds its loop too long (`slow XBu
       machine; xrecord now starts on a thread of its own. The sound's two (an app's stream
       opened, 111 and 193 ms), the clipboard's and the file chooser's each had pages read back
       from disk while the builds ran: the device opens in under 1 ms, nothing else in them waits.)
+      (2026-12-30 evening, 20:21 to 23:04, the same desktop: sixteen pauses. Eleven 0.6 s after
+      "Screen off", the old driver's, as above; three screen recordings starting, fixed in
+      202612310014 (installed 06:17 on the 31st, runs from the desktop's next start); three "woke
+      late" with builds running (the keyboard driver said it lagged too); one while switching away
+      to sleep. And the Video Player's window took 1.55 s to open, the second time: the new "window
+      N took T ms to open, M of it <step>" line will name the step.)
 
 *Done when:* a week's logs have no `slow XBus handler` line.
 
