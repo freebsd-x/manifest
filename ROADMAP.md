@@ -644,6 +644,9 @@ pushed with the user's OK.
       (malloc's retain:false, xweb a01fe52): over minutes 260-317 MB, not 550, for about 2% more
       processor time
 - [x] A half filled form can be kept and put back: the engine's part (2026-12-31, xweb 30a91ef)
+- [x] A page wider than the window scrolls sideways: Shift and the wheel, a touchpad, Left and
+      Right, a bar along the bottom, and its scripts; Back comes to where it was (2026-12-31,
+      xweb b801948, xkit 259c051; e2e `web-page-across`). Not tried on a real touchpad yet
 - Not yet, beside Chromium: a new window and a private one, a favourites bar, a menu on a tab
   (reload, duplicate, close the others), "Save image as" and "View page source", tooltips,
   full screen (F11); in Settings: what opens at start, a home page's address, the sites'
