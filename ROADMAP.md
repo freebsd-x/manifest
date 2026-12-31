@@ -1508,8 +1508,10 @@ app can be made to quit, and crashes are kept. What's missing, in the order it's
         a whole video whether its window is closed, it's killed or the desktop ends. e2e
         `apps-ended`. What's only typed (a sum, a search) goes, as anywhere.
   - [ ] The rest of the apps that aren't asked, one by one.
-  - [ ] An app that's made to quit is ended at once: first the close button's question with a
-        short time to answer, then the end, except when it's asked for a second time.
+  - [x] (2026-12-31) End Process in the Task Manager asks first: an app that asks before its
+        window is closed comes in front and asks, with no time limit (one would take the work
+        of who's still reading). Again within a minute, it offers to force it. Others are told
+        to end, as before. e2e `end-asks`.
 - [ ] **2. Back where it was.** An app can give the desktop a small state (which windows, which
       documents or tabs, where in them), and at the next sign-in, or after it crashed, the desktop
       opens what was open. The Browser's own tab session is to fit into this, not to be a second
