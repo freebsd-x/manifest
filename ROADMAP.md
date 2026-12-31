@@ -233,6 +233,15 @@ Graphics drivers are where it will break.
       times; dark by itself, 36 times, woken only by a key or the lid; Bluetooth earbuds
       paired and playing. By hand still: the battery, sleep from the menu, the keys, an
       external screen, the touchpad, headphones, Wi-Fi off and on, battery against plugged in)
+      (The logs of 2026-12-29 to 31 answer more. 1: unplugged and plugged in four times,
+      each told, but on the 30-second look: that desktop started at 20:21 on the 30th, before
+      the charger news from devd (07ae119, 23:21), which the installed package has; to be seen
+      at once after the next start. 5: dark by itself 18 times, woken 16 times, always by a key
+      or a monitor plugged in, never on its own. 10: the HDMI monitor woke the screen twice;
+      its sound is still to be heard. 15: on battery and plugged in each kept 62%, as nothing
+      was changed in between. 6 (heat) can't be read while builds run (71 °C at load 6); the
+      processor picks its own speed (Intel Speed Shift: one level listed, 2000), and the
+      profiles set its energy preference (epp 0 / 50 / 100), so they do change it.)
 - [ ] `packaging/ANOTHER-MACHINE.md` followed start to finish on an Intel and on a newer AMD machine
 - [ ] What's found, fixed; the remote-test suite (`scripts/remote-test`) run against each
 - [ ] The text console draws through xdrm, as Linux's fbcon does on a DRM driver's fbdev and
@@ -1611,6 +1620,44 @@ graphics driver.
 - [ ] **4. Hardware** — where a computer has a TPM 2.0, the device's key is kept in it. Without
   one (the 2011 iMac has none) the protection is only as strong as the operating system's own
   walls, and an owner with root can get past it: said plainly to whoever publishes with it.
+
+### Mobile internet: modem dongles now, phones and tablets later (asked for 2026-12-31)
+"we added GPS can you add modem for modem dongle or mobile and tablet in the future". Mobile
+data from a USB dongle (or a laptop's built-in modem), shown and set like Wi-Fi; the same
+service then serves the built-in modem of a phone or tablet. FreeBSD 15 has the drivers; the
+desktop has nothing for them yet. There are three kinds, which reach the internet in three ways:
+- A dongle that is a network card to the computer (most sold today, Huawei's "HiLink" and the
+  like, and a phone sharing its connection over USB): `cdce`, `urndis` or `ipheth` give an
+  Ethernet interface (`ue0`) and the dongle hands out an address. Only shown for what it is.
+- MBIM, the standard of newer dongles and of the modems built into laptops and tablets: `umb`
+  gives `umb0`; the SIM's PIN, the APN and roaming are set by `umbctl` (root: xsessiond).
+- Older ones speaking AT commands over a serial port (`u3g`, `uhso`: `/dev/cuaU*`): signal,
+  network and SIM by AT. Their data needs PPP, which FreeBSD 15 no longer has: later, and only
+  if a dongle like that is in use.
+Steps:
+- [x] **1. The modem service** (`com.freebsdx.Modem`, in xserver beside the GPS's): finds the
+  modems of all three kinds, says for each the SIM's state (ready, PIN needed, PUK needed, none),
+  the network's name, the signal in bars, LTE/3G, roaming, connected or not, its address. Parsers
+  apart and unit-tested (umbctl's status, AT replies); the root parts as privileged verbs
+  (`modem.pin`, `modem.connect` with the APN, `modem.disconnect`), the PIN never in a log.
+  A made-up modem for the tests (a pty that answers AT, a fake umbctl).
+  Done 2026-12-31 (xserver 0496d05, protocol dc75a6d): the three kinds found; the SIM, signal,
+  network and address told to every app; the PIN to umbctl on its input only. Its tests use a
+  made-up status file and stand-in tools, not a pty: unit `xserver modem_info`, e2e `modem`.
+  umbctl's PUK sends no new PIN, so a blocked SIM is unblocked in a phone.
+- [ ] **2. On the desktop:** a "Mobile network" page in Settings (on/off, the SIM's PIN asked
+  for when needed, the APN from a short list of providers or typed, roaming off by default,
+  data used), a Quick Settings button, signal bars in the taskbar beside Wi-Fi, and a notice
+  when the SIM asks for its PIN. Wi-Fi first when both are there.
+  Done 2026-12-31: Settings' Mobile Network (Settings a4af4c9), with the APN typed (no list:
+  a wrong APN guessed doesn't connect); Quick Settings' Mobile Data tile and the taskbar's
+  signal (xshell 948e3a0). Left: the data used, the SIM-PIN notice, and Wi-Fi chosen first
+  when both are on (now the first connected keeps the default route).
+- [ ] **3. More from the modem:** its GPS (many have one, with NMEA on a port of their own)
+  given to the GPS service; text messages (SMS) read and sent, by AT or MBIM.
+- [ ] **4. Phones and tablets:** the built-in modem (MBIM, or QMI on Qualcomm's: a driver to be
+  weighed then), calls and the lock screen's "emergency calls only" when that hardware is there.
+Tried on a real dongle when the user has one; which kind it is decides what comes first.
 
 ### Signing in with a PIN (asked for 2026-12-29)
 A short code of digits that unlocks this one computer in place of the account's password, as on
