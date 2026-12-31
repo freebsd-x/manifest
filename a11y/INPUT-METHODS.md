@@ -13,7 +13,7 @@ fields). Not tried with someone who types Japanese or Chinese.
 
 Steps 1 and 2 below are done (2026-12-16); 3 to 5 wait for someone who needs them.
 
-The Hangul key or Shift+Space switches a field between Latin and the default
+The Hangul key or Ctrl+Space switches a field between Latin and the default
 method, which Quick Settings picks.
 
 ## What was missing for Japanese and Chinese

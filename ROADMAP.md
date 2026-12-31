@@ -647,6 +647,16 @@ pushed with the user's OK.
 - [x] A page wider than the window scrolls sideways: Shift and the wheel, a touchpad, Left and
       Right, a bar along the bottom, and its scripts; Back comes to where it was (2026-12-31,
       xweb b801948, xkit 259c051; e2e `web-page-across`). Not tried on a real touchpad yet
+- [x] A press on the page takes the keyboard from the address field (2026-12-31, xweb 7f8c9b1;
+      e2e `web-page-keys-back`), and Korean is seen in a page as each letter is put together
+      (xweb a8bfdd6; e2e `web-korean-composing`)
+- [x] A video goes on while the page's scripts keep it busy: 20 to 30 pictures a second as a
+      YouTube page starts, mostly 2 to 12 before; the start itself ends some 3 s later
+      (2026-12-31, xweb 7c45b0b, xkit 0fe3f89; e2e `webvideo-busy`)
+- [x] Settings > Network: a long list of networks stays in its card (2026-12-31, xkit 6345c97;
+      e2e `settings-networks`)
+- [x] Shift+Space is a space; Ctrl+Space and the Hangul key switch the language (2026-12-31,
+      xserver b856bf2)
 - Not yet, beside Chromium: a new window and a private one, a favourites bar, a menu on a tab
   (reload, duplicate, close the others), "Save image as" and "View page source", tooltips,
   full screen (F11); in Settings: what opens at start, a home page's address, the sites'
@@ -1722,7 +1732,7 @@ session's); the Settings page and the lock screen's look go with the rest of tho
   disk doesn't help. Shares its TPM groundwork with Protected media step 4. (The 2011 iMac has
   none.)
 
-### The Browser's script engine: speed (measured 2026-12-29, not started)
+### The Browser's script engine: speed (measured 2026-12-29, started 2026-12-31)
 Pages built by their own scripts take long to be ready in our Browser. Measured on a YouTube
 watch page, on the iMac with nothing else running: the static page is shown at 1.3 s and the
 page's scripts have run by 3.8 s, but the page's own start-up then keeps the Browser at 2–4

@@ -81,7 +81,7 @@ test that would have caught it**; one without a test stays open. Newest last.
 |---|---|---|
 | Keyboard, touchpad, clicks | Confirmed | Daily use |
 | Key repeat (held key repeats) | Not checked (db8c2eb) | Hold a letter in Text Editor |
-| Korean input (한/영, Shift+Space) | Not checked | Toggle, type 한글 in Text Editor |
+| Korean input (한/영, Ctrl+Space) | Not checked | Toggle, type 한글 in Text Editor |
 | Hanja conversion (Hanja key or F9) | Not checked | Type 한 in Text Editor, press F9: a list by the cursor; a number, the arrows or a click picks one. Then in Terminal and the browser |
 | Touchpad swipe and pinch settings | Not checked | Settings > Keyboard and touchpad > Gestures: off stops three-finger swipes; a higher Swipe needs a shorter one |
 | Natural scrolling and touchpad on/off in Settings | Headless only | Toggle each: scrolling reverses; the touchpad stops |
