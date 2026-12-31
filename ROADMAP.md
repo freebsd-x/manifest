@@ -1476,12 +1476,28 @@ app can be made to quit, and crashes are kept. What's missing, in the order it's
       (nor a program running in a Terminal, nor a copy under way). Twelve of the 33 apps ask:
       Archive, Calendar, Code, Contacts, Files, Image Viewer, Mail, Music Player, Notes, PDF
       Viewer, Text Editor, Video Player.
-- [ ] **1b. What's left of ending politely.** The other apps are ended without a word: to look
-      at one by one for what they could lose (Chat's and Mail's half-written message, a form in
-      the Browser, Settings mid-change). An app that's made to quit is ended at once; first the
-      close button's question with a short time to answer, then the end, except when it's
-      asked for a second time. And a "you're ending" every app hears (not a question), which is
-      what (2) keeps its state at.
+- [ ] **1b. What's left of ending politely.**
+  - [x] (2026-12-31) A "you're ending" every app can hear: `XApplication::setOnEnding`, called
+        once just before `Run()` returns, whether the window closed, the desktop went, or the
+        system asked (SIGTERM, SIGHUP, which ended the process on the spot before). Not a question.
+  - [x] (2026-12-31) Chat: what's half written is kept for its room, over another room and over
+        an end and a start (in its private folder; gone with signing out). e2e in `chat`.
+  - [x] (2026-12-31) Mail already kept a draft a little after the last key and on closing;
+        ended from outside sooner than that, the last words went. Saved as it ends now. e2e
+        `mail-ended`.
+  - [ ] The Browser: what was typed into a page's form, kept with the tab's state and put back
+        when the tab is reopened, restored after a sudden end, or come back to (never passwords,
+        hidden fields, files, card numbers, or what a site marks as not to be remembered; only
+        into the same page). The engine's part (`formSnapshot`, `restoreFormSnapshot`) is asked
+        of the Browser session; then the view's. After that a page's own "leave this page?"
+        (`beforeunload`), which the engine doesn't send yet.
+  - [x] Settings: looked at 2026-12-31, nothing to do. Its switches take effect as they're
+        pressed; the few fields with a Save (proxy, name servers, an account's name) lose only
+        what's in the field, as anywhere.
+  - [ ] The other apps that aren't asked, one by one (Calculator, Clock, Maps, Weather, Camera,
+        Terminal's own rule aside): most have nothing to lose; not looked at yet.
+  - [ ] An app that's made to quit is ended at once: first the close button's question with a
+        short time to answer, then the end, except when it's asked for a second time.
 - [ ] **2. Back where it was.** An app can give the desktop a small state (which windows, which
       documents or tabs, where in them), and at the next sign-in, or after it crashed, the desktop
       opens what was open. The Browser's own tab session is to fit into this, not to be a second
