@@ -637,6 +637,12 @@ pushed with the user's OK.
       between, and nothing copied that isn't to be selected; scroll bars a page hides stay
       hidden; fields marked wrong only once answered (2026-12-31, xweb 72d1b3a; e2e `select`,
       `web-selection`)
+- [x] A page gives back the memory it's done with: removed elements are emptied and their
+      memory returned to the system, and shaped text is kept by its size, 8 MB at most, in
+      every app. A busy chat page after 100 s: 460 MB before, 351 MB after (2026-12-31, xweb
+      30a91ef, xkit d54ee6e). Next: malloc's retain:false (steady at 260-317 MB over minutes,
+      for about 2% more processor time; approved, to be pushed once tested again)
+- [x] A half filled form can be kept and put back: the engine's part (2026-12-31, xweb 30a91ef)
 - Not yet, beside Chromium: a new window and a private one, a favourites bar, a menu on a tab
   (reload, duplicate, close the others), "Save image as" and "View page source", tooltips,
   full screen (F11); in Settings: what opens at start, a home page's address, the sites'
