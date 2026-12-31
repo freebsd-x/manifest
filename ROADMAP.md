@@ -1502,8 +1502,12 @@ app can be made to quit, and crashes are kept. What's missing, in the order it's
   - [x] Settings: looked at 2026-12-31, nothing to do. Its switches take effect as they're
         pressed; the few fields with a Save (proxy, name servers, an account's name) lose only
         what's in the field, as anywhere.
-  - [ ] The other apps that aren't asked, one by one (Calculator, Clock, Maps, Weather, Camera,
-        Terminal's own rule aside): most have nothing to lose; not looked at yet.
+  - [x] Calculator, Clock, Maps, Weather, Camera: looked at 2026-12-31, nothing to change. The
+        first four keep each choice as it's made (only an app killed within 0.4 s of one loses
+        that one), alarms and timers are the desktop's, and a recording the Camera is making is
+        a whole video whether its window is closed, it's killed or the desktop ends. e2e
+        `apps-ended`. What's only typed (a sum, a search) goes, as anywhere.
+  - [ ] The rest of the apps that aren't asked, one by one.
   - [ ] An app that's made to quit is ended at once: first the close button's question with a
         short time to answer, then the end, except when it's asked for a second time.
 - [ ] **2. Back where it was.** An app can give the desktop a small state (which windows, which
