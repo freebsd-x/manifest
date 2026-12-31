@@ -1507,7 +1507,18 @@ app can be made to quit, and crashes are kept. What's missing, in the order it's
         that one), alarms and timers are the desktop's, and a recording the Camera is making is
         a whole video whether its window is closed, it's killed or the desktop ends. e2e
         `apps-ended`. What's only typed (a sum, a search) goes, as anywhere.
-  - [ ] The rest of the apps that aren't asked, one by one.
+  - [x] (2026-12-31) Notes: ended from outside, the words since the last pause went, and typing
+        on without a pause was never saved. Saved now as it ends, and every four seconds of
+        typing on. e2e `notes-ended`. Music, Video Player and PDF Viewer keep the place as they
+        end (it was up to ten seconds old).
+  - [x] The others: looked at 2026-12-31, nothing to change. Terminal's shells are the desktop's
+        and outlive its window; Files, Archive, Calendar, Contacts and Image Viewer ask before
+        they're closed; Disk Manager's formatting is the desktop's; Font Manager, Color Picker,
+        Welcome keep each choice as it's made.
+  - [ ] Assistant: a chat is kept after each answer, so ended in the middle of one, that
+        question and what was answered so far go.
+  - [ ] Text Editor and Code: what isn't saved goes if one crashes or is forced to end (closing
+        and signing out ask). Would need a copy of it kept aside and offered back: with 2.
   - [x] (2026-12-31) End Process in the Task Manager asks first: an app that asks before its
         window is closed comes in front and asks, with no time limit (one would take the work
         of who's still reading). Again within a minute, it offers to force it. Others are told
