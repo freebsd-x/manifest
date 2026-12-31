@@ -1491,12 +1491,14 @@ app can be made to quit, and crashes are kept. What's missing, in the order it's
   - [x] (2026-12-31) Mail already kept a draft a little after the last key and on closing;
         ended from outside sooner than that, the last words went. Saved as it ends now. e2e
         `mail-ended`.
-  - [ ] The Browser: what was typed into a page's form, kept with the tab's state and put back
-        when the tab is reopened, restored after a sudden end, or come back to (never passwords,
-        hidden fields, files, card numbers, or what a site marks as not to be remembered; only
-        into the same page). The engine's part (`formSnapshot`, `restoreFormSnapshot`) is asked
-        of the Browser session; then the view's. After that a page's own "leave this page?"
-        (`beforeunload`), which the engine doesn't send yet.
+  - [x] (2026-12-31) The Browser: what was typed into a page's form is kept with the tab's
+        state and put back when the tab is reopened or come back to (never passwords, hidden
+        fields, files, card numbers, or what a site marks as not to be remembered; only into
+        the same page). e2e `web-form-kept`. (After a sudden end: the same state, not tried.)
+  - [x] (2026-12-31) A page's own "leave this page?" (`beforeunload`), once something was done in
+        it: on going elsewhere (e2e `web-leave-asked`) and on closing its tab or window, every
+        tab of that that asks (`tab-close-asked`). A page that doesn't answer in two seconds is
+        closed. Not on signing out: the tabs come back then.
   - [x] Settings: looked at 2026-12-31, nothing to do. Its switches take effect as they're
         pressed; the few fields with a Save (proxy, name servers, an account's name) lose only
         what's in the field, as anywhere.
