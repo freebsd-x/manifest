@@ -612,6 +612,16 @@ pushed with the user's OK.
       Chromium's: New tab, Favourites, History, Downloads, Zoom, Find, Print, Settings, Open
       in Chromium; Settings is found there, and the word buttons left the toolbar
       (2026-12-27, xweb 07f0df0, xrender 2652076; the Browser's scenarios and layout-audit-200)
+- [x] Pages make their own sound: Web Audio (games, music tools), on our own mixer; sound
+      files decoded two at a time with bounds for each and for the page (2026-12-31, xweb
+      72d1b3a, xkit e1bfd75; e2e `web-synth`). Not yet: the microphone, a page's own video or
+      sound element in its graph, AudioWorklet
+- [x] Text as pages ask for it: justified to both edges, tab stops, words too long for their
+      line broken (overflow-wrap), word-spacing, wrapping and spaces kept apart, capitals in
+      every alphabet, a page's own quote marks; copied paragraphs whole with a blank line
+      between, and nothing copied that isn't to be selected; scroll bars a page hides stay
+      hidden; fields marked wrong only once answered (2026-12-31, xweb 72d1b3a; e2e `select`,
+      `web-selection`)
 - Not yet, beside Chromium: a new window and a private one, a favourites bar, a menu on a tab
   (reload, duplicate, close the others), "Save image as" and "View page source", tooltips,
   full screen (F11); in Settings: what opens at start, a home page's address, the sites'
@@ -1027,6 +1037,8 @@ most of the other GPL and LGPL packages with them.
             Its Opus says how far back a player must start to be right at a place (the
             "roll" group, 80 ms), and a recording was tried in Chromium: it loads, jumps to
             three places and plays, pictures and sound. (Firefox: not tried.)
+      - [ ] `xkit::decodeSound` (`xkit/media_file.h`, 2026-12-31, xkit e1bfd75): a whole sound
+            file to samples, for Web Audio. Reading and decoding are ffmpeg's there too.
       - [ ] `xkit/video_decoder` (the Browser's video), a part at a time. Reading and decoding
             stay ffmpeg's until there are decoders to put in their place.
         - [x] (2026-12-30) Its pictures by our colour conversion, when a frame keeps its size
