@@ -309,6 +309,14 @@ element when the *same widget object* comes back. What's missing is the rest:
       frame rebuilds that component's subtree only
 - [x] (2026-12-28, `xkit/ui.h`) A short way to write trees: `Column{ Text("Hi"), Button("OK", onOk) }.padding(16)`
       next to today's `make_shared<FlexColumn>(std::vector<…>{…})`, which keeps working
+- [ ] (added 2026-12-31) A rule for what a callback may hold, kept by the toolkit: today an
+      app's lambdas capture `this` freely, and one called after its owner went is a crash. A
+      callback belongs to its component and is dropped with it (or is reached by a handle that
+      says when it's gone); the guide says so, and a test ends a component with its callbacks
+      still waiting. Before Calculator is converted
+- [ ] (added 2026-12-31) Focus and keys as part of each control's contract, written down and
+      tested: whether it takes the keyboard, which keys it uses up (Space, Enter, the arrows,
+      Esc) and which it passes on, so a screen doesn't add exceptions of its own
 - [ ] Proven on Calculator (600 lines, and its layout is on the UI list anyway), then one
       Settings page: no hand-written `setText`, frame time no worse, its e2e unchanged
 - [ ] Then the Assistant, whose hand-kept cases it must cover: its Settings panel clears and
