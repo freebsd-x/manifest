@@ -1541,10 +1541,19 @@ app can be made to quit, and crashes are kept. What's missing, in the order it's
         window is closed comes in front and asks, with no time limit (one would take the work
         of who's still reading). Again within a minute, it offers to force it. Others are told
         to end, as before. e2e `end-asks`.
-- [ ] **2. Back where it was.** An app can give the desktop a small state (which windows, which
-      documents or tabs, where in them), and at the next sign-in, or after it crashed, the desktop
-      opens what was open. The Browser's own tab session is to fit into this, not to be a second
-      way beside it.
+- [ ] **2. Back where it was.** At the next sign-in, or after a crash, what was open is open again.
+      Looked at 2026-12-31: "Open the apps from last time" (Settings, off unless it's turned on)
+      opens the apps, without their documents or places; the Browser keeps its own tabs and asks
+      about them after a sudden end; windows' places aren't kept at all.
+  - [x] (2026-12-31) A crashed app's notice has "Open Again", on the file it was opened with (not
+        a Terminal's script, which would run again); so has one ended for want of memory. By a
+        press only, so one that crashes as it starts can't go round. e2e `open-again`.
+  - [ ] Documents: Text Editor, PDF Viewer, Image Viewer, Video Player and Files open what they
+        had open; Code its files' tabs. The desktop keeps which files the person opened in an
+        app, or gave it: never a path the app names, which would be a way out of its sandbox.
+        A file that's gone is passed over, and said in one line.
+  - [ ] Windows: size, place, workspace and screen; on the main one if that's gone.
+  - [ ] The Browser's tabs by the same setting, asked about once.
 - [ ] **3. Running with no window, by permission.** An app asks to keep a small part of itself
       going after its window is closed (Chat and Mail for their notifications, Music to go on
       playing); the person is asked once, and Settings lists which apps run so and stops any of
@@ -1556,8 +1565,6 @@ app can be made to quit, and crashes are kept. What's missing, in the order it's
 - [ ] Also: one running copy or several is each app's own choice today (a second start: a second
       window, or a second process); and nothing asks apps to give memory back before the system
       ends one for want of it.
-- [ ] Not looked at yet, before (2) is planned in steps: what the Browser's tab session keeps,
-      and how the apps that aren't asked are ended (their connection closed, or a signal).
 
 The toolkit, compositor and shell are the lead's; xsessiond (signing out, shutting down) is the
 laptop session's.
