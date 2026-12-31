@@ -1524,7 +1524,9 @@ app can be made to quit, and crashes are kept. What's missing, in the order it's
         file isn't opened by a name read from the app's own folder. In Code in the file's own tab,
         once its folder is open. A power cut may lose the last half minute. e2e `editor-kept`,
         `code-kept`.
-  - [ ] Image Viewer: edits of a picture that aren't saved go the same way.
+  - [x] (2026-12-31) Image Viewer: a picture's edits that aren't saved are kept the same way (the
+        steps, not the picture) and are back when the same picture is opened again; opened with
+        none, it says which one has some. e2e `viewer-kept`.
   - [x] (2026-12-31) End Process in the Task Manager asks first: an app that asks before its
         window is closed comes in front and asks, with no time limit (one would take the work
         of who's still reading). Again within a minute, it offers to force it. Others are told
