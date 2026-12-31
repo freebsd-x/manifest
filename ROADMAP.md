@@ -318,22 +318,20 @@ element when the *same widget object* comes back. What's missing is the rest:
       frame rebuilds that component's subtree only
 - [x] (2026-12-28, `xkit/ui.h`) A short way to write trees: `Column{ Text("Hi"), Button("OK", onOk) }.padding(16)`
       next to today's `make_shared<FlexColumn>(std::vector<…>{…})`, which keeps working
-- [ ] (added 2026-12-31) A rule for what a callback may hold, kept by the toolkit: today an
-      app's lambdas capture `this` freely, and one called after its owner went is a crash. A
-      callback belongs to its component and is dropped with it (or is reached by a handle that
-      says when it's gone); the guide says so, and a test ends a component with its callbacks
-      still waiting. Before Calculator is converted
-- [ ] (added 2026-12-31) Focus and keys as part of each control's contract, written down and
-      tested: whether it takes the keyboard, which keys it uses up (Space, Enter, the arrows,
-      Esc) and which it passes on, so a screen doesn't add exceptions of its own
-- [ ] Proven on Calculator (600 lines, and its layout is on the UI list anyway), then one
-      Settings page: no hand-written `setText`, frame time no worse, its e2e unchanged
-- [ ] Then the Assistant, whose hand-kept cases it must cover: its Settings panel clears and
-      re-adds every row to swap one field between a dropdown and a text box (focus and caret
-      lost); it copies saved settings into four fields by hand each time Settings opens or the
-      server changes; showing or hiding Settings rebuilds the whole window's column. (Its
-      transcript can already drop its shadow copy: a multi-line field can be read-only, xkit
-      62a4a98.)
+- [x] (2026-12-31) What a callback may hold: `Component::whileHere(fn)` and `fromAnywhere(fn)`
+      are `fn` while the component is there and nothing after, for whatever answers later (a
+      download, a thread, a timer); the guide says so, a test ends a component with its
+      callbacks still waiting, and Calculator's kept settings come in through it. (C++ can't
+      forbid a `[this]`: it's a tool and a rule, not the compiler's.)
+- [x] (2026-12-31) Focus and keys as each control's contract, in the guide ("Keys on controls")
+      and tested (`KeysOnControls`): a held Enter or Space is one press except on a number's −
+      and +; only plain Enter and Space press; Esc is a dialog's Cancel where it has one; a
+      section's header and radio buttons work from the keyboard; disabled ones do nothing.
+      Left: plain list rows aren't Tab stops (a switch in such a row would stop being one);
+      the arrows don't move among segments, tabs and table rows.
+- [ ] Proven on Calculator and one Settings page: both were written this way on 2026-12-26
+      (Calculator's window; Settings' Notifications page) and their e2e pass. Not shown yet:
+      that a frame takes no longer than before.
 - [ ] A guide in the SDK (written 2026-12-27, with both starter apps made this way); new apps use it, old ones move when they're next changed
 - [x] (2026-12-29, `Value<T>` in `xkit/component.h`) Values that have the screen said again by themselves when they change, over `setState()`
 - [ ] Maybe later: reloading an app's UI without restarting it (hot reload)
