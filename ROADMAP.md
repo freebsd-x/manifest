@@ -1656,8 +1656,9 @@ Steps:
   when the SIM asks for its PIN. Wi-Fi first when both are there.
   Done 2026-12-31: Settings' Mobile Network (Settings a4af4c9), with the APN typed (no list:
   a wrong APN guessed doesn't connect); Quick Settings' Mobile Data tile and the taskbar's
-  signal (xshell 948e3a0). Left: the data used, the SIM-PIN notice, and Wi-Fi chosen first
-  when both are on (now the first connected keeps the default route).
+  signal (xshell 948e3a0). Since then: a notice when the SIM is locked, the data used this
+  month and since connecting (Settings), and Wi-Fi with an address is the way out while the
+  modem is online (xsessiond's modem.route; the modem's DNS servers step aside meanwhile).
 - [ ] **3. More from the modem:** its GPS (many have one, with NMEA on a port of their own)
   given to the GPS service; text messages (SMS) read and sent, by AT or MBIM.
 - [ ] **4. Phones and tablets:** the built-in modem (MBIM, or QMI on Qualcomm's: a driver to be
