@@ -640,8 +640,9 @@ pushed with the user's OK.
 - [x] A page gives back the memory it's done with: removed elements are emptied and their
       memory returned to the system, and shaped text is kept by its size, 8 MB at most, in
       every app. A busy chat page after 100 s: 460 MB before, 351 MB after (2026-12-31, xweb
-      30a91ef, xkit d54ee6e). Next: malloc's retain:false (steady at 260-317 MB over minutes,
-      for about 2% more processor time; approved, to be pushed once tested again)
+      30a91ef, xkit d54ee6e). Freed memory isn't held either
+      (malloc's retain:false, xweb a01fe52): over minutes 260-317 MB, not 550, for about 2% more
+      processor time
 - [x] A half filled form can be kept and put back: the engine's part (2026-12-31, xweb 30a91ef)
 - Not yet, beside Chromium: a new window and a private one, a favourites bar, a menu on a tab
   (reload, duplicate, close the others), "Save image as" and "View page source", tooltips,
