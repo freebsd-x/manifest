@@ -1548,10 +1548,13 @@ app can be made to quit, and crashes are kept. What's missing, in the order it's
   - [x] (2026-12-31) A crashed app's notice has "Open Again", on the file it was opened with (not
         a Terminal's script, which would run again); so has one ended for want of memory. By a
         press only, so one that crashes as it starts can't go round. e2e `open-again`.
-  - [ ] Documents: Text Editor, PDF Viewer, Image Viewer, Video Player and Files open what they
-        had open; Code its files' tabs. The desktop keeps which files the person opened in an
-        app, or gave it: never a path the app names, which would be a way out of its sandbox.
-        A file that's gone is passed over, and said in one line.
+  - [x] (2027-01-01) Documents: Text Editor (every tab, the one in front too), PDF Viewer, Image
+        Viewer (the picture gone on to), Video Player (paused) and Files open what they had open,
+        each copy that ran. The desktop keeps which files the person opened in an app, or gave it:
+        never a path the app names, which would be a way out of its sandbox. Kept only while the
+        setting is on. A file that's gone is passed over, and said in one line. e2e
+        `back-where-it-was`.
+  - [ ] Code its files' tabs (it opens its folder again already, and may read all that's in it).
   - [ ] Windows: size, place, workspace and screen; on the main one if that's gone.
   - [ ] The Browser's tabs by the same setting, asked about once.
 - [ ] **3. Running with no window, by permission.** An app asks to keep a small part of itself
