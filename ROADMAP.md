@@ -1650,8 +1650,8 @@ yet. It becomes the wall once these are closed, for the locked profile only:
 - [ ] To be tried: Vulkan layers and drivers named in the home; Chromium's profile (native
       messaging hosts, PKCS#11 modules); `~/bin` at the end of PATH; `~/.ssh/authorized_keys`
       where remote login is on
-- [ ] For every account, on the desktop too: no app of the home may take a system app's name
-      (`com.freebsdx.*`) in the shell's list, as the compositor already refuses
+- [x] For every account, on the desktop too: no app of the home may take a system app's name
+      (`com.freebsdx.*`) in the shell's list, as the compositor already refuses (xshell 2b7f71e)
 
 *Done when:* on a tablet, an ordinary account with a terminal can run nothing outside its jail,
 tried by someone who means to.
