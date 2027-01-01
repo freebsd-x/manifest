@@ -1607,21 +1607,29 @@ the disk.
   the session's log: how long each stage took up to the taskbar, and once after each boot
   what the system started before the desktop and when (a gap is where the boot waited).
 
-### 31. Administrators and ordinary accounts; the locked profile for phones and tablets
-Decided by the user 2027-01-01. On the desktop an ordinary account is kept from the system and
-from other people by FreeBSD itself, and may run what it likes in its own home: that stays. The
-full sandbox, where a person runs nothing that wasn't installed for them, is for phones and
-tablets.
+### 31. The locked profile for phones and tablets; the desktop limits nobody
+Decided by the user 2027-01-01, and settled that night: on the desktop an ordinary account is
+kept from the system and from other people by FreeBSD itself, each app is in its own sandbox
+whoever started it, and the desktop adds no limits of its own. Limits tried that day for
+accounts that don't administer the computer (no Terminal, no consoles, Files kept to the
+account's own places) were taken out again (xserver 085afe1, scripts 2d0abca). The full
+sandbox, where a person runs nothing that wasn't installed for them, is for phones and tablets.
 
 **The desktop (done)**
+- [x] Every account: Terminal with its own shell, the consoles behind Ctrl+Alt+F1…F12,
+      Ctrl+Alt+Esc, and all of the computer in Files, read-only outside its own places; what
+      it can read there is what FreeBSD's permissions let it (xserver 71086b1, 085afe1, Files
+      299e58f; e2e `files-above-home`, `ordinary-account`)
+- [x] No app of the home may take a system app's name (`com.freebsdx.*`) in the shell's list,
+      as the compositor already refuses (xshell 2b7f71e)
+
+**Kept for the locked profile, doing nothing on the desktop**
 - [x] One rule for who administers: root, or the wheel group (`xserver/administers.h`)
-- [x] Files: an administrator may look at the whole disk, read-only outside their own places;
-      others keep their home, /tmp, drives and snapshots (xserver 71086b1, Files 299e58f;
-      e2e `files-above-home`)
-- [x] Terminal is for administrators; another account is told so (xserver fb90434, Terminal
-      c3d85b0; e2e `ordinary-account`)
-- [x] Ctrl+Alt+F1…F12 and Ctrl+Alt+Esc do nothing for an ordinary account once signed in
-- [ ] By hand: the two key rules, signed in as an ordinary account (no test reaches them)
+- [x] Terminal's words for an account that gets no shell, and the field that carries why
+      (protocol 31d6884, Terminal c3d85b0, xkit 7950583)
+- [ ] No Terminal but a jailed one, no consoles and no Ctrl+Alt+Esc for an account that
+      doesn't administer; Files kept to its own places (as xserver fb90434 had them, behind
+      the profile)
 
 **A shell in a jail (built, not connected)**
 - [x] The jail: only the system read-only, the account's home, a small /tmp and a handful of
@@ -1650,8 +1658,6 @@ yet. It becomes the wall once these are closed, for the locked profile only:
 - [ ] To be tried: Vulkan layers and drivers named in the home; Chromium's profile (native
       messaging hosts, PKCS#11 modules); `~/bin` at the end of PATH; `~/.ssh/authorized_keys`
       where remote login is on
-- [x] For every account, on the desktop too: no app of the home may take a system app's name
-      (`com.freebsdx.*`) in the shell's list, as the compositor already refuses (xshell 2b7f71e)
 
 *Done when:* on a tablet, an ordinary account with a terminal can run nothing outside its jail,
 tried by someone who means to.
