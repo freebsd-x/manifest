@@ -1607,6 +1607,55 @@ the disk.
   the session's log: how long each stage took up to the taskbar, and once after each boot
   what the system started before the desktop and when (a gap is where the boot waited).
 
+### 31. Administrators and ordinary accounts; the locked profile for phones and tablets
+Decided by the user 2027-01-01. On the desktop an ordinary account is kept from the system and
+from other people by FreeBSD itself, and may run what it likes in its own home: that stays. The
+full sandbox, where a person runs nothing that wasn't installed for them, is for phones and
+tablets.
+
+**The desktop (done)**
+- [x] One rule for who administers: root, or the wheel group (`xserver/administers.h`)
+- [x] Files: an administrator may look at the whole disk, read-only outside their own places;
+      others keep their home, /tmp, drives and snapshots (xserver 71086b1, Files 299e58f;
+      e2e `files-above-home`)
+- [x] Terminal is for administrators; another account is told so (xserver fb90434, Terminal
+      c3d85b0; e2e `ordinary-account`)
+- [x] Ctrl+Alt+F1…F12 and Ctrl+Alt+Esc do nothing for an ordinary account once signed in
+- [ ] By hand: the two key rules, signed in as an ordinary account (no test reaches them)
+
+**A shell in a jail (built, not connected)**
+- [x] The jail: only the system read-only, the account's home, a small /tmp and a handful of
+      devices; no network, no root rights, its own group alone. Made by xsessiond, one per
+      account per session (`jail_plan.h`, `jail_shell.cc`; xserver c0fce5e…43b58ee). Checked as
+      root on a real computer: 51 of 51 (`jail_shell_check`, not installed)
+- [ ] Terminal asking for it for an ordinary account (written, kept aside on the local branch
+      `jailed-terminal` of xserver), and xsessiond's side of the request (`JailShell`)
+- [ ] Network for it, account by account, switched on by an administrator in Settings
+      (`/var/db/freebsd-x/shell-network`)
+
+On the desktop this jail would be a limit, not a wall: the home is shared with the desktop
+outside it, so what the shell writes there the desktop may run. That is why it isn't connected
+yet. It becomes the wall once these are closed, for the locked profile only:
+
+**The locked profile (phones and tablets): the ways out through the home, found by reading 2027-01-01**
+- [ ] Autostart entries in the home start installed apps only, never a command
+      (`xshell/src/main.cc` runAutostart)
+- [ ] `~/.login_conf` gives the session no environment and no path (xsessiond's
+      `setusercontext` with everything)
+- [ ] `~/.config/freebsdx/environment` may not set LD_*, PATH or the variables that name a
+      program (FBX_BROWSER_ENGINE, FREEBSDX_LLAMA_SERVER, XMTP, XSMB, the helpers')
+- [ ] No app is started from the home's own apps folder; apps are installed for everyone by
+      an administrator. Nor from `~/out`
+- [ ] The local AI's server only from the system's place, not `~/.local/opt`
+- [ ] To be tried: Vulkan layers and drivers named in the home; Chromium's profile (native
+      messaging hosts, PKCS#11 modules); `~/bin` at the end of PATH; `~/.ssh/authorized_keys`
+      where remote login is on
+- [ ] For every account, on the desktop too: no app of the home may take a system app's name
+      (`com.freebsdx.*`) in the shell's list, as the compositor already refuses
+
+*Done when:* on a tablet, an ordinary account with a terminal can run nothing outside its jail,
+tried by someone who means to.
+
 ## Completed
 
 - [x] DRM/KMS direct display server (no X11)
