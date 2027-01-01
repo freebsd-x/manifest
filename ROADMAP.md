@@ -1821,6 +1821,21 @@ What would change it (each one large; none decided):
 - [ ] The slow page calls above (`dispatchEvent`, `classList`, listeners), which are separate
   and smaller.
 
+Compared with Chromium 159 on the laptop (2027-01-01, same YouTube page, fresh profile):
+Chromium's video moves at 2.5 s and its title and list are there at about 6 s, for 5.5 s of
+main-thread work; ours needs about 10 s of it. Our compiled code is a tenth of that time; the
+rest is the engine's helpers around it, spread thin.
+- [x] **A response read as it arrives** (2027-01-01) — `fetch()` gives a page the answer's
+  head and then its body piece by piece (`kFetchStream`, `shared/fetch_stream.h`, xfetch,
+  `scriptWebStreamBlocking`, `Host::fetch_pieces`). YouTube's server sends a video's first
+  290 KB at once and the rest of that answer over two seconds: the first video data reaches
+  the page at 3.5 s, not 5.5 s. Not yet: a GET (asked for whole, it may come from the kept
+  files), and an aborted request's transfer stopping.
+- [x] The Browser's toolbar (2027-01-01) — its buttons are only icons till the pointer is on
+  them; Back and Forward are grey with nowhere to go.
+- Tried on 2027-01-01, no help: drawing the page between promise jobs, holding back idle
+  work, one lookup table for the whole runtime, the allocator keeping memory mapped.
+
 How it was measured, for whoever goes on: `sudo kldload hwpmc`, then
 `pmcstat -P cpu_clk_unhalted.thread -t <pid> -O out.pmc sleep 26` on a Browser of a test
 desktop and `pmcstat -R out.pmc -G out.graph`; `pmcstat -p inst_retired.any` on
