@@ -1572,6 +1572,41 @@ app can be made to quit, and crashes are kept. What's missing, in the order it's
 The toolkit, compositor and shell are the lead's; xsessiond (signing out, shutting down) is the
 laptop session's.
 
+### 30. Starting up: the screen first, and nothing waits for the disk or the network
+
+*Asked for by the user, 2027-01-01.* Measured on the iMac (hard disk, Wi-Fi) that day: the
+kernel and file systems take 19 s; setting up Wi-Fi another 15 s, during which everything else
+waits; webcam, Tailscale and the clock 8 s more; only then, 43 s in, may the session service
+start. FreeBSD starts its services one after another, and ours comes after the network. Then,
+with nothing of the desktop in memory yet, the sign-in screen takes 7 to 13 s to draw (0.5 s
+when the files are in memory), and the desktop stood still for 2 to 4 s while it waited for
+the disk.
+
+- [ ] **The screen first** (laptop session: xsessiond's rc script, the installer). The sign-in
+  screen needs the file systems and the graphics driver, nothing more: xsessiond asks for
+  those instead of `DAEMON`, and so comes before the network.
+- [ ] **Nothing waits for the network** (laptop session). Wi-Fi and its address, the clock,
+  Tailscale, the webcam and Bluetooth start behind the sign-in screen; an installed FreeBSD-X
+  is set up that way. Which part of the Wi-Fi set-up takes the 15 s isn't known yet: the
+  boot report below is to say.
+- [ ] **A shorter boot menu** (laptop session, the installer): the loader's countdown before
+  the kernel starts.
+- [x] **Read ahead while the password is typed** (lead session, 2027-01-01; not yet measured
+  after a real restart). The desktop keeps a list of the programs, libraries and fonts it and
+  its apps used while starting (`xserver/start_up.h`; nothing of the person's own); at the
+  next start a helper thread reads them through from the first moment, so the sign-in screen
+  and signing in find them in memory. To come: xsessiond doing it before the desktop begins.
+- [ ] **The desktop server never reads the disk where it draws** (lead session): file types,
+  the apps' folders and the like are read by a helper thread, and the screen and pointer go
+  on. Done 2027-01-01: the window titles' fonts (the 2 s stop with the first window). What
+  else there is, the report below is to show. (Section 5, "Nothing blocks the desktop", for what happens at the start.)
+- [ ] **Late starters** (AI session): the Assistant's model and voices, 1.2 GB, are loaded
+  once the desktop is idle, not when signing in, where they take the disk from the taskbar
+  and the first app.
+- [x] **A boot report** (lead session, 2027-01-01): every start writes `Start-up:` lines to
+  the session's log: how long each stage took up to the taskbar, and once after each boot
+  what the system started before the desktop and when (a gap is where the boot waited).
+
 ## Completed
 
 - [x] DRM/KMS direct display server (no X11)
